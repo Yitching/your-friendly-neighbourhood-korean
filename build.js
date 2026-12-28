@@ -16,8 +16,8 @@ if(!base.includes(FET))throw Error('clip loader changed');
 const PER=300,packs=[];for(const f of fs.readdirSync(p('docs/audio')))(packs[+f.slice(1,-4)/PER|0]??={})['audio/'+f]=fs.readFileSync(p('docs/audio/'+f)).toString('base64');
 packs.forEach((x,i)=>fs.writeFileSync(p(`artifact/audio${i}.json`),JSON.stringify(x).replace(/","/g,'",\n"')));
 const PACK="(cache['pack'+(i/300|0)]??=fetch('audio'+(i/300|0)+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete cache['pack'+(i/300|0)];throw e})).then(p=>Uint8Array.from(atob(p[f]),c=>c.charCodeAt(0)).buffer)";
-fs.writeFileSync(p('artifact/index.html'),base.replace(FET,()=>PACK).replace('<!--HEAD-->','').replace('<!--CHECK-->','').replace('/*PWA*/',''));
-fs.writeFileSync(p('docs/index.html'),base.replace('<!--HEAD-->',head).replace('<!--CHECK-->','<p>Do you speak Korean well? <a href="check.html">Help check our Korean</a>.</p>').replace('/*PWA*/',()=>pwa));
+fs.writeFileSync(p('artifact/index.html'),base.replace(FET,()=>PACK).replace('<!--HEAD-->','').replace('<!--SHEET-->','https://your-friendly-neighbourhood-korean.vercel.app/grammar.html').replace('<!--CHECK-->','').replace('/*PWA*/',''));
+fs.writeFileSync(p('docs/index.html'),base.replace('<!--HEAD-->',head).replace('<!--SHEET-->','grammar.html').replace('<!--CHECK-->','<p>Do you speak Korean well? <a href="check.html">Help check our Korean</a>.</p>').replace('/*PWA*/',()=>pwa));
 fs.writeFileSync(p('docs/manifest.webmanifest'),JSON.stringify({id:'./',name:'Dongne: speak Korean',short_name:'Dongne',description:'Learn Korean by using it in real situations.',start_url:'./',scope:'./',display:'standalone',background_color:'#fff6f3',theme_color:'#ffc4cc',icons:[192,512].flatMap(n=>['any','maskable'].map(purpose=>({src:`icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png',purpose})))},null,1));
 // check.html: every spoken line with its meaning, for a native speaker to go through.
 const {SCENES,joinTiles}=require('./src/scenes.js'),{won}=require('./src/logic.js'),X=require('./src/extras-data.js'),K=require('./src/course.js'),en=new Map(),put=(k,v)=>en.has(k)||en.set(k,v);
@@ -31,9 +31,10 @@ for(const [k,e] of Object.entries({냉면:'naengmyeon',떡볶이:'tteokbokki',�
 for(const s of[...K.steps,...K.packs.map(x=>({d:x[1]}))])s.d.forEach(x=>put(x[0],x[1]));K.scenes.forEach(s=>s.d.forEach(x=>put(x[1],x[2])));
 const LN=require('./src/lines.js'),host=Object.fromEntries(Object.values(SCENES).map(c=>[c.who,`${c.host}, ${c.name}`]));let sec='';const firstK=LN.findIndex(l=>l[0]==='r'&&l[1]==='안녕하세요');const firstX=LN.findIndex(l=>l[1]===X.lines[0]&&l[0]==='r');
 const rows=LN.map(([w,t],i)=>{const s=i>=firstK?'First steps, words and short scenes':i>=firstX+X.lines.length?'Answers learners give':i>=firstX?'Reading, numbers and urgent phrases':w==='o'?sec:host[w];const h=s!==sec?`<h2>${sec=s}</h2>`:'';return `${h}<div class="l" data-i="${i}"><button class="p" aria-label="Play">▶</button><p><span lang="ko">${t}</span><small>${(en.get(t)||'').replace(/</g,'&lt;')}</small></p><button class="f" aria-pressed="false">Fix</button></div>`}).join('');
+fs.writeFileSync(p('docs/grammar.html'),require('./src/sheet.js')());
 fs.writeFileSync(p('docs/check.html'),rd('src/check.html').replace('<!--ROWS-->',()=>rows).replace('<!--COUNT-->',LN.length));
 console.log('lines without a meaning on check.html:',LN.filter(l=>!en.has(l[1])).map(l=>l[1]).join(' | ')||'none');
-const files=['./','manifest.webmanifest','icon-192.png','icon-512.png'],audio=fs.readdirSync(p('docs/audio')).map(f=>'audio/'+f);
+const files=['./','manifest.webmanifest','icon-192.png','icon-512.png','grammar.html','grammar.pdf'],audio=fs.readdirSync(p('docs/audio')).map(f=>'audio/'+f);
 const h=require('crypto').createHash('sha1');for(const f of files)h.update(fs.readFileSync(p('docs/'+(f==='./'?'index.html':f))));
 fs.writeFileSync(p('docs/sw.js'),`// Saves the whole app on first visit so it opens offline. Built by build.js.
 // Audio has its own cache, so an update only downloads new clips. If existing clips ever change, raise the number in AUDIO.
