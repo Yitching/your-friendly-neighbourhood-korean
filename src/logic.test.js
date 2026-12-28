@@ -97,6 +97,9 @@ for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
 for(const l of K.lines){need(l[1]);a(/^[a-z ,.!?'\-]+$/i.test(rm(l[1])),l[1]+rm(l[1]))}
 for(const[k,v]of Object.entries({감사합니다:'gam-sa-ham-ni-da',못해요:'mo-tae-yo',읽어요:'il-geo-yo',괜찮아요:'gwaen-cha-na-yo',박물관:'bang-mul-gwan',같이:'ga-chi',없어요:'eop-sseo-yo',연락:'yeol-lak','할 수 있어요':'hal ssu i-sseo-yo'}))a.equal(rm(k),v);
 {globalThis.COURSE=K;const P=blank();for(let i=0;i<12;i++)V.learn(P,`pack2-w${i}`,i===3,100);a.equal(V.due(P,SC,101).length,12);const c=V.learned(P,SC)[3];a.equal(c.kind,'hear');a.equal(new Set([c.en,...c.wrong]).size,3);P.rev['pack2-w3'].b=2;a.equal(V.learned(P,SC)[3].kind,'build');delete globalThis.COURSE}
+{const G=require('./particles.js');a.equal(G.rounds.length,6);const sim=(x,y)=>{const p=s=>s.replace(/[^가-힣0-9]/g,'');x=p(x);y=p(y);let n=0;for(const c of new Set(y))if(x.includes(c))n++;return n/new Set(y).size>=.6};
+for(const r of G.rounds.slice(0,5)){a(r.q.length>=12);a.equal(new Set(r.q.map(q=>q.ko)).size,r.q.length);for(const q of r.q){need(q.ko);a(q.why&&!q.wrong.includes(q.ans),q.ko);a.equal(G.said(q.ko,q,sim),'yes',q.ko);if(!q.fix)a.notEqual(G.said(q.s.replace(/\[.+?\]/,q.wrong[0]),q,sim),'yes',q.ko+' accepts '+q.wrong[0]);else a.notEqual(G.said(q.s.replace(/\[.+?\]/,q.wrong[0]),q,sim),'yes',q.ko)}}
+a.equal(G.said('바나나',G.rounds[1].q[0],sim),'no');const P={rev:{}};for(const q of G.rounds[1].q)P.rev[q.id]={b:3,d:0};P.rev['part1-q4'].b=0;for(let i=0;i<20;i++)a(G.pick(P,1,5).some(q=>q.id==='part1-q4'))}
 console.log('extras ok');
 
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----

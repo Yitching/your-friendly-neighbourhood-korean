@@ -25,6 +25,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs
 - **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)
+- **Particles:** six rounds on 은/는, 이/가, 을/를, 에/에서 and common mistakes, with the reason after every answer and a round to say them out loud
 - **Phrasebook:** search, play, save, or show a phrase in large type. Includes urgent phrases.
 - **[Grammar sheet](https://your-friendly-neighbourhood-korean.vercel.app/grammar.html):** a printable page of every pattern, the particles people mix up and common mistakes
 - **Grammar guide, Local manners, Backup** and a daily plan with a trip countdown
@@ -39,6 +40,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
+- `src/particles.js`: the particle game
 - `src/roman.js`: writes Korean the way it sounds
 - `src/extras.js`, `src/extras-data.js`: the home screen, games, phrasebook and backup
 - `src/sheet.js`: the printable grammar sheet. After changing it or a pattern, build, run `node print.js` to remake the PDF, then build again.

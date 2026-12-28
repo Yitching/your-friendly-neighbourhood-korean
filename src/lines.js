@@ -37,5 +37,7 @@ for(const c of Object.values(SCENES))for(const[t]of Object.values(c.talk.HINTS).
 // The beginner course, word packs and short scenes. Dialogue lines need their own voice; single words reuse any recording.
 const by=new Set(all.map(l=>l.join('|').replace(/[.!]$/,''))),single=K.lines.length-K.scenes.flatMap(s=>s.d).length;
 K.lines.forEach(([w,t],i)=>{const k=t.replace(/[.!]$/,'');if(i<single?have.has(k):by.has(w+'|'+k))return;have.add(k);by.add(w+'|'+k);all.push([w,t])});
+// The particle game reuses any recording of the same sentence.
+for(const l of require('./particles.js').lines){const k=l[1].replace(/[.!]$/,'');if(!have.has(k)){have.add(k);all.push(l)}}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

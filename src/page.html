@@ -394,11 +394,11 @@ async function respond(text,via){
 function listen(){
   if(listening){rec?.stop();return}
   hush();note();const c=S.conv,mode=P.mode,q=P.run?.q[0],turn=T?.turn;let sent=false,err='';
-  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='talks'?T?.turn===turn:S.step===3&&S.conv===c);
+  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='talks'||mode==='parts'?T?.turn===turn:S.step===3&&S.conv===c);
   rec=new SR();Object.assign(rec,{lang:'ko-KR',interimResults:true,maxAlternatives:5,continuous:false});
   rec.onresult=e=>{const x=e.results[e.results.length-1],alts=[...x].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)return;
     if($('live'))$('live').textContent=alts[0];
-    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='talks')roleCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts[0],'voice')}};
+    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='talks'||mode==='parts')playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts[0],'voice')}};
   rec.onerror=e=>err=e.error;
   rec.onend=()=>{listening=false;if(sent)return;
     if(err==='not-allowed'||err==='service-not-allowed'){micOff=true;note('The microphone is blocked here. If you just allowed it, reload the page.')}
@@ -441,7 +441,7 @@ const ACT={...EXTRAACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:''});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('say')?.value;if(!v)return;$('say').value='';if(P.mode==='talks')roleCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('say')?.value;if(!v)return;$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){
