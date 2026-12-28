@@ -16,7 +16,12 @@ To install it, use Chrome or Edge and choose "Install Dongne on this device". On
 
 **Review** mixes sentences from every place and brings each one back after 1, 3, 7, 14 and then 30 days. Anything you miss comes back the next day.
 
+## New to Korean?
+Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
+
 ## Also in the app
+- **Word packs:** 144 everyday words in 12 themes, which then come back in Review
+- **Short scenes:** ten more situations, such as a market, hotel, pharmacy and subway. Listen, then play a part.
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs
 - **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)
@@ -32,6 +37,8 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 - `src/scenes.js`: the lesson content for each place
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
+- `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
+- `src/roman.js`: writes Korean the way it sounds
 - `src/extras.js`, `src/extras-data.js`: the home screen, games, phrasebook and backup
 - `src/check.html`: the page for checking the Korean
 - `src/lines.js`: lists every line that needs audio

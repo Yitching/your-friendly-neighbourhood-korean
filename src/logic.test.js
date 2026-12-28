@@ -90,6 +90,13 @@ console.log('review ok');
 const X=require('./extras-data.js'),{joinTiles:J}=require('./scenes.js'),voiced=new Set([...said].map(t=>t.replace(/[.!]$/,''))),need=t=>a(voiced.has(t.replace(/[.!]$/,'')),'not recorded: '+t);
 for(const c of Object.values(SC)){a.equal(c.pantry.length,c.grammar.length,c.name);c.grammar.forEach(g=>a.equal(g.d.length,4,g.name));c.phrases.forEach(x=>need(x[0]));Object.values(c.talk.HINTS).flat().forEach(h=>need(h[0]));c.grammar.forEach(g=>g.d.forEach(d=>need(J(d[1]))))}
 for(const l of X.read){a(l.d.length>=5);a.equal(new Set(l.d.map(x=>x[l.signs?3:2])).size,l.d.length)}a.equal(new Set(X.times.map(x=>x[1])).size,X.times.length);
+const K=require('./course.js'),rm=require('./roman.js');
+for(const s of K.steps){a.equal(s.d.length,6);a.equal(new Set(s.d.map(x=>x[1])).size,6,s.name);for(const t of s.try){a.equal(new Set(t.slice(1,4)).size,3);for(const x of t.slice(1,4))a(s.d.some(y=>y[0]===x),x)}}
+for(const[n,d]of K.packs){a.equal(d.length,12,n);a.equal(new Set(d.map(x=>x[0])).size,12,n);a.equal(new Set(d.map(x=>x[1])).size,12,n)}
+for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
+for(const l of K.lines){need(l[1]);a(/^[a-z ,.!?'\-]+$/i.test(rm(l[1])),l[1]+rm(l[1]))}
+for(const[k,v]of Object.entries({감사합니다:'gam-sa-ham-ni-da',못해요:'mo-tae-yo',읽어요:'il-geo-yo',괜찮아요:'gwaen-cha-na-yo',박물관:'bang-mul-gwan',같이:'ga-chi',없어요:'eop-sseo-yo',연락:'yeol-lak','할 수 있어요':'hal ssu i-sseo-yo'}))a.equal(rm(k),v);
+{globalThis.COURSE=K;const P=blank();for(let i=0;i<12;i++)V.learn(P,`pack2-w${i}`,i===3,100);a.equal(V.due(P,SC,101).length,12);const c=V.learned(P,SC)[3];a.equal(c.kind,'hear');a.equal(new Set([c.en,...c.wrong]).size,3);P.rev['pack2-w3'].b=2;a.equal(V.learned(P,SC)[3].kind,'build');delete globalThis.COURSE}
 console.log('extras ok');
 
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----

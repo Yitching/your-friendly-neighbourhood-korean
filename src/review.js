@@ -13,6 +13,12 @@ const REVIEW = (() => {
       for (const g of SCENES[k].grammar) for (const d of g.d) { if (n < at.g || P.rev[`${k}-d${n}`]) out.push({ id: `${k}-d${n}`, scene: k, kind: 'build', en: d[0], ans: d[1], odd: d[2], why: d[3] }); n++; }
       if (at.done.includes(2)) SCENES[k].questions.forEach((q, i) => out.push({ id: `${k}-q${i}`, scene: k, kind: 'hear', ko: q[0], en: q[1], wrong: q[2] }));
     }
+    // Words from the first steps and the word packs, once played.
+    if (typeof COURSE !== 'undefined') for (const [key, sets] of [['step', COURSE.steps.map(s => s.d)], ['pack', COURSE.packs.map(p => p[1])]]) sets.forEach((d, i) => d.forEach((x, j) => {
+      const id = `${key}${i}-w${j}`, s = P.rev[id]; if (!s) return;
+      const o = [1, 2, 3, 4, 5].map(n => d[(j + n) % d.length]).filter(y => y[1] !== x[1]), recall = P.run?.q?.[0] === id && P.run.recall !== undefined ? P.run.recall : s.b >= 2;
+      out.push({ id, scene: 'cafe', word: true, kind: recall ? 'build' : 'hear', ko: x[0], en: x[1], wrong: [o[0][1], o[1][1]], ans: [x[0]], odd: o[0][0], why: key === 'step' ? x[2] : '' });
+    }));
     return out;
   }
   const state = (P, id) => P.rev[id] || { b: 1, d: 0 };

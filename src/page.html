@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dongne: speak Korean</title><!--HEAD-->
-<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi, a penguin's convenience store, a grandma bear's restaurant, a street guide dog and a cat who becomes your friend. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop, eat out or ask the way by speaking, typing or tapping, with a surprise. There's also Hangul reading, number and listening games, a phrasebook, a grammar guide, and a review mode that brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
+<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi, a penguin's convenience store, a grandma bear's restaurant, a street guide dog and a cat who becomes your friend. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop, eat out or ask the way by speaking, typing or tapping, with a surprise. Complete beginners start with ten first lessons and can switch on pronunciation in English letters. There's also Hangul reading, word packs, short scenes, number and listening games, a phrasebook, a grammar guide, and a review mode that brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@ h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1}
 .face{width:84px;height:84px}.face.off{opacity:.45;filter:grayscale(1)}.town,.tools,.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}.town button,.tools button,.letters button{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;padding:12px 8px}.tools button{justify-items:start;text-align:left;padding:12px 16px}.town b,.tools b{font-weight:400;font-size:19px}small{font:14px/1.4 "Nanum Gothic",sans-serif}.town .gold{background:var(--butter)}.big{font-size:34px;line-height:1.2}
 .week{display:flex;gap:6px}.week span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px dashed #c98a97;font-size:14px}.week .got{background:var(--red);color:#fff;border:2px solid var(--ink)}
 .goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}.goals li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center}.goals svg{width:32px;height:32px;display:block}
-.ex{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%}.ex .ko{font-size:19px;display:block}.ex small{display:block}.guide{display:grid;gap:8px}details{background:var(--soft);border-radius:18px;padding:4px 16px}details[open]{padding-bottom:14px}details .ex{margin-top:8px}summary{cursor:pointer;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 0;list-style:none}summary::-webkit-details-marker{display:none}summary .ko{font-size:19px}summary small{grid-column:2}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#fff}.dot.got{background:var(--butter)}.dot.used{background:var(--red)}summary:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%}.ex .ko{font-size:19px;display:block}.ex small{display:block}.guide{display:grid;gap:8px}details{background:var(--soft);border-radius:18px;padding:4px 16px}details[open]{padding-bottom:14px}details .ex{margin-top:8px}summary{cursor:pointer;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 0;list-style:none}summary::-webkit-details-marker{display:none}summary .ko{font-size:19px}summary small{grid-column:2}@media(max-width:480px){#speeds{gap:6px}#speeds button{padding-left:10px;padding-right:10px;font-size:15px}}.rm{display:block;font:14px/1.4 "Nanum Gothic",sans-serif!important;color:#8f1f38;word-break:normal}.go .rm,.sign .rm{color:inherit}.mid{font-size:24px;line-height:1.25}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#fff}.dot.got{background:var(--butter)}.dot.used{background:var(--red)}summary:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .book{display:grid;gap:10px;margin-top:8px}.book>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.book button:not(.ex){font:800 14px "Nanum Gothic",sans-serif;padding:8px 12px}.chip{font:800 14px "Nanum Gothic",sans-serif;min-height:44px;padding:6px 12px}#find{width:100%}
 .sign{font:46px/1.2 Jua,sans-serif;background:#2f7a55;color:#fff;border-radius:18px;padding:26px 16px;text-align:center}textarea{width:100%;font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;word-break:break-all;resize:vertical}
 dialog{border:3px solid var(--ink);border-radius:28px;background:var(--milk);color:var(--ink);width:min(720px,92vw);padding:32px 24px;text-align:center}dialog::backdrop{background:#4b1a2acc}dialog .ko{font-size:clamp(38px,9vw,72px);line-height:1.2;margin-bottom:14px}dialog .row{justify-content:center;margin-top:24px}
@@ -225,8 +225,9 @@ const CLIPS=/*CLIPS*/[],KEY={slow:'s',normal:'n',cafe:'f'};
 let ac,src,utter,choice='';const cache={};
 const unlock=()=>{try{ac??=new AudioContext();if(ac.state!=='running')ac.resume()}catch{}};
 for(const t of['pointerdown','keydown'])addEventListener(t,unlock,true);
+const bare=t=>t.replace(/[.!]$/,'');
 async function clip(text,who,speed){
-  let i=CLIPS.findIndex(c=>c[0]===who&&c[1]===text);if(i<0)i=CLIPS.findIndex(c=>c[1]===text);if(i<0)throw Error('no clip');
+  let i=CLIPS.findIndex(c=>c[0]===who&&c[1]===text);if(i<0)i=CLIPS.findIndex(c=>c[1]===text);if(i<0)i=CLIPS.findIndex(c=>bare(c[1])===bare(text));if(i<0)throw Error('no clip');
   const me=run,f=`audio/${KEY[speed]}${i}.mp3`;unlock();
   cache[f]??=fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(e=>{delete cache[f];throw e});
   const b=await cache[f];if(me!==run)return;
@@ -267,7 +268,7 @@ function hush(){run++;try{src?.stop()}catch{}try{speechSynthesis.cancel()}catch{
 // ---------- view ----------
 const note=t=>$('note').textContent=t||'';
 const face=m=>{mood=m;for(const x of['idle','happy','confused','sorry'])art().classList.toggle(x,x===m)};
-function bubble(ko,en){const b=$('bub');b.hidden=!ko&&!en;b.innerHTML=(ko?`<span class="ko" lang="ko">${esc(ko)}</span>`:'')+(en?`<small>${esc(en)}</small>`:'')}
+function bubble(ko,en){const b=$('bub');b.hidden=!ko&&!en;b.innerHTML=(ko?`<span class="ko" lang="ko">${esc(ko)}</span>`:'')+(en?`<small>${esc(en)}</small>`:'');sounds()}
 const play='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#d92b4b"/><path fill="#fff" d="M11 8l9 6-9 6z"/></svg>';
 const bean=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${on?'#d92b4b':'#fff6f3'}" stroke="#4b1a2a" stroke-width="2.5" ${on?'':'stroke-dasharray="4 4"'}/>${on?'<path fill="#fff" d="M14 20q-6-14-1-15 5 0 5 13h4q0-13 5-13 5 1-1 15 4 12-6 12t-6-12z"/>':''}</svg>`;
 function save(){try{localStorage.setItem('dongne-progress',JSON.stringify(P))}catch{}}
@@ -277,7 +278,7 @@ function chrome(){
   $('stops').innerHTML=`<button data-a="mode" data-v="home" class="${home?'on':''}" ${home?'aria-current="page"':''}>Home</button>`+Object.entries(SCENES).map(([k,c])=>`<button data-a="stop" data-v="${k}" class="${k===P.scene&&!any?'on':''}" ${k===P.scene&&!any?'aria-current="page"':''}>${c.name}</button>`).join('')+`<button data-a="review" class="${rev?'on':''}" ${rev?'aria-current="page"':''}>Review${n?` <b class="due" aria-label="${n} due">${n}</b>`:''}</button>`;
   $('card').hidden=any;const nav=$('stops'),cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;
   $('app').classList.toggle('tool',home&&P.mode!=='home');$('speeds').hidden=['home','backup','manners'].includes(P.mode);$('speeds').setAttribute('aria-label',C.host+"'s speaking speed");
-  $('speeds').innerHTML=[['slow','Slow'],['normal','Normal'],['cafe','Real speed']].map(([k,n])=>`<button data-a="speed" data-v="${k}" class="${P.speed===k?'on':''}" aria-pressed="${P.speed===k}">${n}</button>`).join('');
+  $('speeds').innerHTML=[['slow','Slow'],['normal','Normal'],['cafe','Real speed']].map(([k,n])=>`<button data-a="speed" data-v="${k}" class="${P.speed===k?'on':''}" aria-pressed="${P.speed===k}">${n}</button>`).join('')+`<button data-a="roman" class="${P.roman?'on':''}" aria-pressed="${!!P.roman}">Sounds</button>`;
 }
 const stamp=i=>{if(!S.done.includes(i))S.done.push(i)};
 const list=(a,act)=>`<div class="list">${a.map((p,i)=>`<button data-a="${act}" data-v="${i}">${play}<span><span class="ko" lang="ko">${p[0]}</span>${p.slice(1).map(x=>`<small>${x}</small>`).join('')}</span></button>`).join('')}</div>`;
@@ -330,9 +331,9 @@ function reviewView(){
     const bars=[['New or shaky',box[0]],['Getting there',box[1]],['Solid',box[2]]].map(([t,v])=>`<div><span>${t}</span><i><b style="width:${v/all.size*100}%"></b></i><span>${v}</span></div>`).join('');
     const intro=R?`<h2>That's this round done</h2><p>${R.miss.length?`${R.total-R.miss.length} of ${R.total} right first time. The ones you missed will be back tomorrow.`:`All ${R.total} right first time.`}</p>`:`<h2>${n?'Ready for a quick mix?':'All caught up'}</h2><p>${n?'Up to 10 sentences from everywhere you\'ve been, weakest first. Newer ones use tiles. Once you know one better, say it from memory.':'Nothing is due today. You can still practise if you like.'}</p>`;
     return `${intro}<div class="row"><button class="go" data-a="${n?'rstart':'rextra'}">${n?`Review ${Math.min(n,10)} now`:'Practise anyway'}</button></div><h3 class="ko">How well you know them</h3><div class="bars">${bars}</div>`}
-  const c=all.get(R.q[0]),left=`<p>${R.q.length} to go, from the ${PLACE(c.scene)}</p>`;
+  const c=all.get(R.q[0]),left=`<p>${R.q.length} to go, from ${c.word?'your words':'the '+PLACE(c.scene)}</p>`;
   if(c.kind==='hear'){const o=[c.en,...c.wrong],k=c.id.charCodeAt(c.id.length-1)%3,opts=[...o.slice(k),...o.slice(0,k)];
-    return `${left}<h2>What is ${C.host} asking?</h2><button class="go" data-a="rhear">Play the question</button><div class="opts list">${opts.map(t=>`<button data-a="rpick" data-v="${t}" ${R.res?'disabled':''} class="${R.res?(t===c.en?'good':t===R.said?'bad':''):''}">${t}</button>`).join('')}</div>${R.res?`<p><b>${R.res==='yes'?'Caught it.':'Not this one.'}</b> ${C.host} said:</p><p class="ko" lang="ko" style="font-size:22px">${c.ko}</p><button class="go" data-a="rnext">Next</button>`:''}`}
+    return `${left}<h2>${c.word?'What does it mean?':`What is ${C.host} asking?`}</h2><button class="go" data-a="rhear">${c.word?'Play it again':'Play the question'}</button><div class="opts list">${opts.map(t=>`<button data-a="rpick" data-v="${t}" ${R.res?'disabled':''} class="${R.res?(t===c.en?'good':t===R.said?'bad':''):''}">${t}</button>`).join('')}</div>${R.res?`<p><b>${R.res==='yes'?'Caught it.':'Not this one.'}</b>${c.word?'':` ${C.host} said:`}</p><p class="ko" lang="ko" style="font-size:22px">${c.ko}</p><button class="go" data-a="rnext">Next</button>`:''}`}
   const talk=REVIEW.state(P,c.id).b>=2&&!R.tiles,mic=SR&&!micOff,over=R.res==='yes'||R.res==='shown';
   const end=over?`<div class="tray yes" lang="ko">${join(c.ans)}</div><p><b>${R.res==='yes'?'Yes.':'Here it is.'}</b> ${c.why}</p><div class="row"><button class="go" data-a="rnext">Next</button><button data-a="rsay">Hear it</button></div>`:'';
   if(talk)return `${left}<h2>${c.en}</h2>${over?end:`<p>Say it in Korean, from memory.</p><div class="talk">${mic?micBtn():''}<p id="live">${listening?'Listening\u2026':R.said?`Heard: <span class="ko" lang="ko">${esc(R.said)}</span>. Not quite the same. Try again?`:mic?'Tap the mic and say it':'Voice input isn\'t available here, so type it.'}</p></div><form id="f"><input id="say" lang="ko" autocomplete="off" aria-label="Type it in Korean" placeholder="Or type in Korean"><button>Check</button></form><div class="row"><button data-a="rtiles">Use tiles</button><button data-a="rshow">Show me</button></div>`}`;
@@ -347,11 +348,14 @@ function rwin(res){const R=P.run,c=rcard();R.res=res;
 function rcheck(alts){const R=P.run,c=rcard();if(!R||!c||R.res)return;const hit=alts.find(a=>REVIEW.said(a,c.ans));
   if(hit)return rwin('yes');R.said=alts[0];R.tries++;if(R.tries>1)rmiss();face('confused');render()}
 function rgo(extra){const q=REVIEW.pick(P,SCENES,REVIEW.today(),extra);P.run={q,total:q.length,miss:[],put:[],said:'',res:'',tries:0,tiles:false};rshow1()}
-function rshow1(){const c=rcard();if(c)go(c.scene);face('idle');note();render();scrollTo(0,0);if(c?.kind==='hear')say(c.ko)}
+function rshow1(){const c=rcard();if(c){go(c.scene);P.run.recall=REVIEW.state(P,c.id).b>=2}face('idle');note();render();scrollTo(0,0);if(c?.kind==='hear')say(c.ko)}
 
 function render(){
   if(P.mode==='review'&&P.run?.q.length&&!rcard())P.run=null;
+  // Keep what someone is typing if the page redraws under them, such as when a local stops talking.
+  const box=$('say'),typed=box?.value,at=[P.mode,P.scene,S.step,T?.turn,P.run?.q[0]].join(),focus=box&&document.activeElement===box;
   chrome();$('body').innerHTML=P.mode==='review'?reviewView():P.mode?MODES[P.mode]():VIEW[S.step]();
+  const next=$('say');if(next){next.dataset.at=at;if(typed&&box.dataset.at===at){next.value=typed;if(focus)next.focus()}}
   for(const k in SCENES)$('art-'+k).toggleAttribute('hidden',k!==P.scene);$('scene').className=P.scene;$('scene').setAttribute('aria-label',C.host+', '+C.name);
   const a=art().classList,c=S.conv;const rev=!!P.mode;a.toggle('with',!rev&&S.step===0);a.toggle('served',!rev&&(S.step===3||S.step===4)&&c?.st==='end'&&!c.o.left);
   if(P.mode==='home')bubble('어디 갈까요?','Where shall we go?');
@@ -360,7 +364,7 @@ function render(){
   else if(S.step===4)bubble(...C.bye);
   else if(S.step===1||S.step===2||S.step===5)bubble(S.step===1?'화이팅!':'',S.step===1?'You can do it!':'');
   else if(!S.shown)bubble(...C.hello);
-  save();
+  sounds();save();
 }
 
 // ---------- conversation ----------
@@ -389,12 +393,12 @@ async function respond(text,via){
 }
 function listen(){
   if(listening){rec?.stop();return}
-  hush();note();const c=S.conv,mode=P.mode,q=P.run?.q[0];let sent=false,err='';
-  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:S.step===3&&S.conv===c);
+  hush();note();const c=S.conv,mode=P.mode,q=P.run?.q[0],turn=T?.turn;let sent=false,err='';
+  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='talks'?T?.turn===turn:S.step===3&&S.conv===c);
   rec=new SR();Object.assign(rec,{lang:'ko-KR',interimResults:true,maxAlternatives:5,continuous:false});
   rec.onresult=e=>{const x=e.results[e.results.length-1],alts=[...x].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)return;
     if($('live'))$('live').textContent=alts[0];
-    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts[0],'voice')}};
+    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='talks')roleCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts[0],'voice')}};
   rec.onerror=e=>err=e.error;
   rec.onend=()=>{listening=false;if(sent)return;
     if(err==='not-allowed'||err==='service-not-allowed'){micOff=true;note('The microphone is blocked here. If you just allowed it, reload the page.')}
@@ -410,6 +414,7 @@ async function eaves(){
   render();$('body').querySelector('.opts')?.scrollIntoView({block:'nearest'});
 }
 let sure=false;
+/*LESSONS*/
 /*EXTRAS*/
 const ACT={...EXTRAACT,
   help:()=>{S.conv.real=false;S.conv.hint=true;render()},
@@ -436,7 +441,7 @@ const ACT={...EXTRAACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:''});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('say')?.value;if(!v)return;if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('say')?.value;if(!v)return;$('say').value='';if(P.mode==='talks')roleCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){
