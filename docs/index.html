@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dongne: speak Korean</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffc4cc"><meta name="apple-mobile-web-app-title" content="Dongne">
-<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit barista's café and a tiger's taxi. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee or direct a taxi by speaking, typing or tapping, with a surprise. Language learning game, café roleplay, Duolingo alternative prototype.">
+<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi and a penguin's convenience store. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi or shop by speaking, typing or tapping, with a surprise. Language learning game, café roleplay, Duolingo alternative prototype.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@ h1,h2,button,.ko{font-family:Jua,"Nanum Gothic",sans-serif;font-weight:400}
 h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1}
 #app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 #scene{position:relative;background:var(--pink);height:100vh;position:sticky;top:0;overflow:hidden}
-#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}#stops button{font:800 15px "Nanum Gothic",sans-serif;padding:6px 14px;min-height:44px}
+#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}#scene.store{background:#cfe9f2}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}#stops button{font:800 15px "Nanum Gothic",sans-serif;padding:6px 14px;min-height:44px}
 #bub{position:absolute;left:16px;right:16px;bottom:22px;margin:auto;max-width:440px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:12px 18px;text-align:center}
 #bub:before{content:"";position:absolute;top:-13px;left:50%;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:3px 0 0 3px;transform:translateX(-50%) rotate(45deg)}
 #bub .ko{font-size:21px;line-height:1.3}#bub small{font-size:14px;display:block}
@@ -104,6 +104,25 @@ button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h
 <path class="mouth" fill="#8f1f38" d="M289 302q11 13 22 0z"/><path class="sweat" fill="#8fd0e8" d="M410 214q16 24 0 32-16-8 0-32z"/></g>
 <path fill="#4a7fa5" d="M196 500q0-146 104-146t104 146z"/><path fill="#3a6a8e" d="M362 372q42 34 42 128h-50q26-70 8-128z"/><path fill="#fff" d="M262 360l38 34 38-34-10-8h-56z"/><path fill="#d92b4b" d="M291 388h18l8 74-17 18-17-18z"/>
 <path fill="#c8553d" d="M-400 490h1400v400H-400z"/><path fill="#a8432f" d="M-400 490h1400v12H-400z"/><rect x="16" y="430" width="130" height="90" rx="26" fill="#c8553d"/><rect x="454" y="430" width="130" height="90" rx="26" fill="#c8553d"/>
+<g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#b8775b"/><circle cx="64" cy="398" r="12" fill="#8a4f3b"/><circle cx="186" cy="398" r="12" fill="#8a4f3b"/><path fill="#9a5b44" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
+</svg>
+<svg id="art-store" class="art idle" hidden viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#cfe9f2" d="M-400-400h1400v1200H-400z"/><path fill="#b7dbe8" d="M-400 350h1400v140H-400z"/>
+<path fill="#4a7fa5" d="M-400-400h1400V84H-400z"/><path fill="#ffe08a" d="M-400 84h1400v10H-400z"/><rect x="190" y="18" width="220" height="50" rx="25" fill="#fff6f3"/><text x="300" y="52" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="#d92b4b">동네 편의점</text>
+<rect x="8" y="118" width="154" height="252" rx="10" fill="#fff6f3"/><path fill="#e3f6fb" d="M20 130h130v228H20z"/><path fill="#5fb4d6" d="M30 164q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M30 172h18v10h-18z"/><path fill="#5fb4d6" d="M54 164q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M54 172h18v10h-18z"/><path fill="#8fd0e8" d="M78 164q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M78 172h18v10h-18z"/><path fill="#8fd0e8" d="M102 164q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M102 172h18v10h-18z"/><path fill="#5fb4d6" d="M126 164q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M126 172h18v10h-18z"/><path fill="#d92b4b" d="M30 236q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M30 244h18v10h-18z"/><path fill="#d92b4b" d="M54 236q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M54 244h18v10h-18z"/><path fill="#f6a43c" d="M78 236q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M78 244h18v10h-18z"/><path fill="#f6a43c" d="M102 236q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M102 244h18v10h-18z"/><path fill="#d92b4b" d="M126 236q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M126 244h18v10h-18z"/><path fill="#fff1b8" d="M30 308q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M30 316h18v10h-18z"/><path fill="#fff1b8" d="M54 308q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M54 316h18v10h-18z"/><path fill="#b98ad0" d="M78 308q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M78 316h18v10h-18z"/><path fill="#b98ad0" d="M102 308q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M102 316h18v10h-18z"/><path fill="#fff1b8" d="M126 308q0-6 5-8v-8h8v8q5 2 5 8v30h-18z"/><path fill="#fff" d="M126 316h18v10h-18z"/><path fill="#9cc4d4" d="M20 196h130v6H20zM20 268h130v6H20zM20 340h130v6H20z"/><path fill="#fff" opacity=".45" d="M100 130h30L70 358H40z"/>
+<rect x="418" y="118" width="190" height="252" rx="6" fill="#fff6f3"/><path fill="#e3cfd6" d="M426 126h182v58H426z"/><path fill="#9cc4d4" d="M418 184h190v8H418zM418 260h190v8H418zM418 332h190v8H418z"/><path fill="#fff" d="M430 182l17-30 17 30z"/><path fill="#2f3a4f" d="M439 166h16l9 16h-34z"/><path fill="#fff" d="M468 182l17-30 17 30z"/><path fill="#2f3a4f" d="M477 166h16l9 16h-34z"/><path fill="#fff" d="M506 182l17-30 17 30z"/><path fill="#2f3a4f" d="M515 166h16l9 16h-34z"/><path fill="#fff" d="M544 182l17-30 17 30z"/><path fill="#2f3a4f" d="M553 166h16l9 16h-34z"/><rect x="430" y="226" width="26" height="34" rx="3" fill="#d92b4b"/><path fill="#fff" d="M434 236h18v8h-18z"/><rect x="462" y="226" width="26" height="34" rx="3" fill="#f6a43c"/><path fill="#fff" d="M466 236h18v8h-18z"/><rect x="494" y="226" width="26" height="34" rx="3" fill="#d92b4b"/><path fill="#fff" d="M498 236h18v8h-18z"/><rect x="526" y="226" width="26" height="34" rx="3" fill="#b98ad0"/><path fill="#fff" d="M530 236h18v8h-18z"/><rect x="558" y="226" width="26" height="34" rx="3" fill="#f6a43c"/><path fill="#fff" d="M562 236h18v8h-18z"/><path fill="#d92b4b" d="M430 304h32l-4 28h-24z"/><path fill="#fff" d="M430 304h32v6h-32z"/><path fill="#ffe08a" d="M470 304h32l-4 28h-24z"/><path fill="#fff" d="M470 304h32v6h-32z"/><path fill="#d92b4b" d="M510 304h32l-4 28h-24z"/><path fill="#fff" d="M510 304h32v6h-32z"/><path fill="#ffe08a" d="M550 304h32l-4 28h-24z"/><path fill="#fff" d="M550 304h32v6h-32z"/><g fill="#d92b4b"><rect x="424" y="193" width="44" height="17" rx="4"/></g><text x="446" y="207" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#fff">1+1</text>
+<g class="head"><path fill="#26344f" d="M196 292q-6-128 104-128t104 128q-6 66-104 66t-104-66z"/><path fill="#1c2840" d="M350 180q58 32 54 112-6 60-78 65 60-20 60-76 0-62-36-101z"/>
+<path fill="#fff" d="M300 240q-20-36-54-28-32 10-30 60 2 66 84 70 82-4 84-70 2-50-30-60-34-8-54 28z"/>
+<path fill="#d92b4b" d="M214 208q12-54 86-54t86 54q-86-24-172 0z"/><path fill="#b91f3c" d="M206 212q94-34 188 0-16 12-94 10t-94-10z"/><rect x="278" y="172" width="44" height="22" rx="6" fill="#ffe08a"/><text x="300" y="189" text-anchor="middle" font-family="Jua,sans-serif" font-size="16" fill="#4b1a2a">24</text>
+<ellipse cx="238" cy="300" rx="15" ry="10" fill="#ffb3be"/><ellipse cx="362" cy="300" rx="15" ry="10" fill="#ffb3be"/>
+<g class="f f-idle"><circle cx="262" cy="268" r="10" fill="#4b1a2a"/><circle cx="338" cy="268" r="10" fill="#4b1a2a"/><circle cx="265" cy="264" r="3.5" fill="#fff"/><circle cx="341" cy="264" r="3.5" fill="#fff"/></g>
+<g class="f f-happy" fill="none" stroke="#4b1a2a" stroke-width="6" stroke-linecap="round"><path d="M250 272q12-16 24 0M326 272q12-16 24 0"/></g>
+<g class="f f-conf"><circle cx="262" cy="270" r="8" fill="#4b1a2a"/><circle cx="338" cy="270" r="8" fill="#4b1a2a"/><path fill="none" stroke="#4b1a2a" stroke-width="5" stroke-linecap="round" d="M248 252l20-8M352 252l-20-8"/></g>
+<path class="mouth" fill="#c96f16" d="M284 299q16 18 32 0z"/><path fill="#f6a43c" d="M278 298q22-26 44 0-22 10-44 0z"/><path class="sweat" fill="#5fb4d6" d="M412 206q16 24 0 32-16-8 0-32z"/></g>
+<path fill="#26344f" d="M196 500q0-146 104-146t104 146z"/><path fill="#fff" d="M250 500q-6-120 50-124 56 4 50 124z"/><path fill="#ffe08a" d="M214 500q-6-90 34-132l26 132zM386 500q6-90-34-132l-26 132z"/><path fill="#f0c95c" d="M386 500q6-90-34-132l-4 20q22 40 18 112z"/><rect x="336" y="430" width="40" height="22" rx="5" fill="#fff"/><text x="356" y="446" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#4b1a2a">펭귄</text>
+<path fill="#2f3a4f" d="M452 400h112v64H452z"/><path fill="#8fe0c0" d="M462 410h92v32h-92z"/><path fill="#46556f" d="M496 464h24v10h-24z"/>
+<path fill="#fff6f3" d="M-400 468h1400v22H-400z"/><path fill="#4a7fa5" d="M-400 490h1400v400H-400z"/><path fill="#3a6a8e" d="M-400 490h1400v12H-400z"/>
+<g class="cup"><path fill="#fff" d="M160 392h66l6 78h-78z"/><path fill="none" stroke="#fff" stroke-width="6" d="M178 394q0-24 15-24t15 24"/><path fill="#d92b4b" d="M193 446q-20-14-12-24 7-5 12 4 5-9 12-4 8 10-12 24z"/></g>
 <g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#b8775b"/><circle cx="64" cy="398" r="12" fill="#8a4f3b"/><circle cx="186" cy="398" r="12" fill="#8a4f3b"/><path fill="#9a5b44" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
 </svg><div id="bub" aria-live="polite" hidden></div></section>
 <main id="panel"><header><div class="row"><h1>Dongne</h1><nav class="row" id="stops" aria-label="Places"></nav></div><div class="row" id="speeds" role="group"></div><label class="vo" hidden>Voice <select id="voice"></select></label></header>
@@ -350,7 +369,117 @@ const TAXI = (() => {
   return { newOrder, nextState, line, answer, HINTS, TIPS, PLACES };
 })();
 
-// Lesson content for each stop. Conversation rules live in logic.js (café) and taxi.js.
+// Convenience store conversation logic. Shares parse() and won() with the café in logic.js.
+const STORE = (() => {
+  // name: [price, topic form, English, how to spot it once spaces are removed]
+  const ITEMS = {
+    삼각김밥: [1500, '삼각김밥은', 'triangle kimbap', /삼각김밥/], 김밥: [3000, '김밥은', 'kimbap', /(^|[^각])김밥/],
+    물: [1000, '물은', 'water', /(^|[^건선])물(?![건티])|생수/], 우유: [2000, '우유는', 'milk', /우유/], 커피: [2000, '커피는', 'coffee', /커피/],
+    과자: [2000, '과자는', 'snacks', /과자/], 라면: [1500, '라면은', 'ramyeon', /라면/], 우산: [8000, '우산은', 'an umbrella', /우산/], 충전기: [12000, '충전기는', 'a charger', /충전기/],
+  };
+  const total = o => o.items.reduce((s, k) => s + ITEMS[k][0], 0);
+  const newOrder = twist => ({ twist, items: [] });
+  const soldOut = o => o.twist === 'soldout' && !o.twistDone && o.items.includes('삼각김밥');
+
+  function nextState(o) {
+    if (o.left) return 'end';
+    if (soldOut(o)) return 'soldout';
+    if (!o.items.length) return 'ask';
+    if (!o.enough && o.items.length < 2) return 'more';
+    if (!o.heat && o.items.some(k => /김밥/.test(k))) return 'heat';
+    // If the sold-out surprise never came up, the two-for-one offer takes its place.
+    if (!o.twistDone && o.twist !== 'card') return 'offer';
+    return !o.bag ? 'bag' : !o.paid ? o.card ? 'nocard' : 'pay' : !o.receipt ? 'receipt' : 'end';
+  }
+
+  const found = k => [`네, ${ITEMS[k][1]} 저기 있어요.`, `Yes, the ${ITEMS[k][2].replace(/^an? /, '')} is over there.`];
+  const line = (o, st) => ({
+    ask: o.what ? ['네, 뭐 찾으세요?', 'Sure, what are you looking for?'] : ['어서 오세요. 찾으시는 거 있으세요?', 'Welcome! Are you looking for anything?'],
+    more: o.what ? ['네, 뭐 찾으세요?', 'Sure, what are you looking for?'] : ['더 필요하신 거 있으세요?', 'Do you need anything else?'],
+    soldout: ['죄송한데, 삼각김밥은 다 떨어졌어요. 김밥은 어떠세요?', "Sorry, the triangle kimbap is sold out. How about a kimbap roll?"],
+    heat: ['데워 드릴까요?', 'Shall I heat it up for you?'],
+    offer: ['이거 원 플러스 원이에요. 하나 더 가져오세요!', "This is buy one, get one free. Go and grab another!"],
+    bag: ['봉투 필요하세요?', 'Do you need a bag?'],
+    pay: [`네, ${won(total(o))}입니다.`, `Okay, that's ${total(o).toLocaleString('en')} won.`],
+    nocard: ['죄송한데, 이 카드가 안 돼요. 다른 카드 있으세요?', "Sorry, this card isn't working. Do you have another one?"],
+    receipt: ['영수증 드릴까요?', 'Would you like the receipt?'],
+    end: o.left ? ['네, 안녕히 가세요!', 'Okay, goodbye!'] : ['감사합니다. 안녕히 가세요!', 'Thank you. Goodbye!'],
+  }[st]);
+
+  function answer(order, st, text) {
+    const p = parse(text), o = { ...order, items: [...order.items] }, r = { casual: p.casual }, t = text.replace(/[\s.,!?~]/g, ''), has = x => x.test(t);
+    if (p.rescue) return { ...r, ok: true, rescue: true, meaning: p.meaning, o: order };
+    if (p.leave) { o.left = true; return { ...r, ok: true, o }; }
+    delete o.what;
+    let ok = false, reply;
+    const yes = (p.yes || has(/좋아요|부탁|주세요/)) && !p.no, no = p.no || p.fine || has(/필요없|됐어요/);
+    switch (st) {
+      case 'ask': case 'more': {
+        const want = Object.keys(ITEMS).filter(k => ITEMS[k][3].test(t)).sort((a, b) => t.search(ITEMS[a][3]) - t.search(ITEMS[b][3])), fresh = want.filter(k => !o.items.includes(k));
+        if (want.length) {
+          ok = true;
+          const room = 2 - o.items.length, took = fresh.slice(0, room);
+          o.items.push(...took);
+          const here = took.filter(k => !(k === '삼각김밥' && soldOut(o)));
+          if (fresh.length > room) reply = ['죄송해요, 한 번에 두 가지만 도와드릴 수 있어요.', 'Sorry, I can only help with two things at a time.'];
+          else if (has(/(두|세|네|다섯|[2-9])(개|병|잔|봉지)/)) reply = ['죄송해요, 지금은 하나씩만 있어요.', "Sorry, there's only one of each right now."];
+          else if (here.length === 2) reply = ['네, 둘 다 저기 있어요.', "Yes, they're both over there."];
+          else if (here.length) reply = found(here[0]);
+          else if (!took.length) reply = found(want[0]);
+        } else if (st === 'more' && (no || has(/^없어요|다예요|이것만|이거만/))) o.enough = ok = true;
+        else if (st === 'ask' && no) { o.what = ok = true; reply = ['네, 천천히 보세요.', 'Okay, take your time.']; }
+        else if (/^(네|예)?(있어요)?$/.test(t) && t) o.what = ok = true;
+        else if (has(/있어요|있나요|주세요|찾/)) { ok = true; reply = ['죄송해요, 그건 없어요.', "Sorry, we don't have that."]; }
+        break;
+      }
+      case 'soldout':
+        if (no && !has(/김밥/)) { o.items = o.items.filter(k => k !== '삼각김밥'); o.twistDone = ok = true; }
+        else if (yes || has(/김밥/)) { o.items = o.items.map(k => k === '삼각김밥' ? '김밥' : k); o.twistDone = ok = true; }
+        break;
+      case 'heat': if (yes || no || has(/데워/)) o.heat = ok = true; break;
+      case 'offer': if (yes || no || has(/감사|고마|가져올|하나더|정말/)) o.twistDone = ok = true; break;
+      case 'bag': if (yes || no || has(/봉투|필요/)) o.bag = ok = true; break;
+      case 'pay':
+        if (has(/얼마/)) ok = true;
+        else if (has(/[천만백0]원/) && !p.pay) { ok = true; reply = ['네, 맞아요.', "Yes, that's right."]; }
+        else if (has(/현금|cash/i)) o.paid = ok = true;
+        else if (p.pay || p.yes) { ok = true; if (o.twist === 'card') o.card = true; else o.paid = true; }
+        break;
+      case 'nocard':
+        if (no || has(/없어/) && !has(/현금/)) { o.paid = ok = true; reply = ['그럼 현금으로 하셔도 돼요.', 'Then you can pay in cash.']; }
+        else if (yes || has(/있어|현금|여기/)) o.paid = ok = true;
+        break;
+      case 'receipt': if (yes || no || has(/버려/)) o.receipt = ok = true; break;
+    }
+    return { ...r, ok, o, reply };
+  }
+
+  const HINTS = {
+    ask: [['물 있어요?', 'Do you have water?'], ['삼각김밥하고 물 주세요', 'A triangle kimbap and water, please']],
+    more: [['삼각김밥도 있어요?', 'Do you have triangle kimbap too?'], ['아니요, 이게 다예요', "No, that's everything"]],
+    soldout: [['네, 김밥 주세요', "Yes, I'll take the kimbap"], ['아니요, 괜찮아요', "No, that's okay"]],
+    heat: [['네, 데워 주세요', 'Yes, please heat it up'], ['아니요, 괜찮아요', "No, that's okay"]],
+    offer: [['네, 가져올게요', "Okay, I'll get one"], ['아니요, 하나만 할게요', "No, I'll just take one"]],
+    bag: [['네, 봉투 주세요', 'Yes, a bag please'], ['봉투는 괜찮아요', 'No bag, thanks']],
+    pay: [['카드로 할게요', "I'll pay by card"], ['현금으로 할게요', "I'll pay in cash"]],
+    nocard: [['네, 있어요', 'Yes, I do'], ['아니요, 없어요', "No, I don't"]],
+    receipt: [['네, 주세요', 'Yes, please'], ['아니요, 괜찮아요', "No, I'm fine"]],
+  };
+  const TIPS = {
+    ask: ['물 어디 있어요?', 'Add 어디 (where) to ask where something is.'],
+    more: ['아니요, 그게 다예요', '"No, that\'s all."'],
+    soldout: ['그럼 김밥 하나 주세요', '그럼 ("in that case") is the word you used when Rabbit ran out of ice.'],
+    heat: ['네, 데워 주세요', 'Same pattern as in the taxi: verb + 아/어 주세요.'],
+    offer: ['아, 정말요? 감사합니다!', '"Oh, really? Thank you!" You\'ll also see 1+1 and 2+1 on shelf labels.'],
+    bag: ['아니요, 봉투는 괜찮아요', 'Shops usually charge a little for a bag, so they ask first.'],
+    pay: ['천오백 원이요?', 'Repeat the price with 이요? to check that you heard it right.'],
+    nocard: ['잠깐만요', '"Just a moment." It buys you time while you look for another card.'],
+    receipt: ['영수증은 버려 주세요', '"Please throw the receipt away."'],
+  };
+  return { newOrder, nextState, line, answer, HINTS, TIPS, ITEMS, found };
+})();
+
+// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js and store.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
 const SCENES = {
 cafe: {
@@ -419,11 +548,56 @@ grammar: [
 ['Please take a photo',['사진','찍어','주세요'],'찍아','The vowel in 찍 is ㅣ, so it takes 어.']]}],
 pantry: ['(으)로 가 주세요', '에서', '-아/어 주세요'],
 },
+store: {
+name: 'Store', host: 'Penguin', who: 'p', talk: STORE, twists: ['soldout', 'card', 'offer'], sorry: ['soldout', 'nocard'],
+hello: ['어서 오세요!', 'Welcome!'], bye: ['또 오세요!', 'Come again!'],
+listen: 'Follow Otter to the store', listenQ: "It's late and it's raining. What does Otter buy?",
+quiz: ['An umbrella, coffee and snacks, with no bag', 'An umbrella, water and snacks, with a bag', 'A charger, coffee and snacks, with no bag'],
+goal: 'buy a triangle kimbap and some water', turn: 'Your turn to shop', begin: 'Go into the store', again: 'Shop again with a new surprise',
+done: 'You bought a late-night snack in Korean', left: 'You left with nothing, but Penguin understood you perfectly.', can: 'ask if a shop has something, buy two things at once, understand prices', tryIt: '이거하고 저거 주세요',
+dialog: [['p','어서 오세요. 찾으시는 거 있으세요?','Welcome! Are you looking for anything?'],['o','우산 있어요?','Do you have umbrellas?'],['p','네, 우산은 저기 있어요.','Yes, the umbrellas are over there.'],['p','더 필요하신 거 있으세요?','Do you need anything else?'],['o','커피하고 과자 주세요.','Coffee and snacks, please.'],['p','봉투 필요하세요?','Do you need a bag?'],['o','아니요, 괜찮아요.',"No, I'm fine."],['p','네, 만이천 원입니다.',"Okay, that's 12,000 won."],['o','카드로 할게요.',"I'll pay by card."]],
+phrases: [['물 있어요?','mul i-sseo-yo','Do you have water?'],['삼각김밥하고 물 주세요','sam-gak-gim-ba-pa-go mul ju-se-yo','A triangle kimbap and water, please'],['네, 데워 주세요','ne, de-wo ju-se-yo','Yes, please heat it up'],['봉투는 괜찮아요','bong-tu-neun gwaen-cha-na-yo','No bag, thanks'],['한 번 더 말해 주세요','han beon deo mal-hae ju-se-yo','Please say that one more time (your rescue phrase)']],
+parts: [[['물','water'],['있어요?','is there? do you have?']],
+[['삼각김밥','triangle kimbap: 삼각 is triangle'],['하고','and'],['물','water'],['주세요','please give me']],
+[['네','yes'],['데워','heat, from 데우다'],['주세요','after a verb: please do it']],
+[['봉투는','봉투 "bag" + 는 "as for"'],['괜찮아요',"it's fine, used here for \"no thanks\""]],
+[['한 번','one time'],['더','more'],['말해','speak, from 말하다'],['주세요','please do it']]],
+questions: [['찾으시는 거 있으세요?','Are you looking for something?',['Do you need a bag?','Do you live near here?']],['더 필요하신 거 있으세요?','Do you need anything else?',['Do you have another card?','Shall I heat it up?']],['데워 드릴까요?','Shall I heat it up?',['Shall I throw it away?','Do you need anything else?']],['봉투 필요하세요?','Do you need a bag?',['Do you need a receipt?','Do you need chopsticks?']],['다른 카드 있으세요?','Do you have another card?',['Do you have cash?','Do you have a points card?']]],
+grammar: [
+{name:"Have and don't have",form:'noun + 있어요 / 없어요',why:"있어요 means there is, or I have. 없어요 means there isn't, or I don't have. Let your voice rise at the end and the same word becomes a question.",d:[
+['Do you have water?',['물','있어요?'],'있다','있다 is the dictionary form. In polite speech it becomes 있어요.'],
+['Do you have a charger?',['충전기','있어요?'],'없어요','없어요 would mean there is no charger.'],
+["I don't have a card",['카드','없어요'],'안 있어요','있어요 has its own opposite, 없어요. People don\'t say 안 있어요 for "don\'t have".'],
+['Do you have a big one?',['큰','거','있어요?'],'크다','Before a noun, 크다 becomes 큰, as in the café. 거 is "one" or "thing".']]},
+{name:'Marking what you mean',form:'noun + 이/가',why:'이/가 marks the thing that is there, missing or being described. Use 이 after a consonant and 가 after a vowel. In quick speech people often drop it, so 물 있어요? is fine too.',d:[
+["There's no water",['물','+이','없어요'],'+가','물 ends in the consonant ㄹ, so it takes 이.'],
+["There's no bag",['봉투','+가','없어요'],'+이','봉투 ends in a vowel, so it takes 가.'],
+["The card isn't working",['카드','+가','안 돼요'],'+이','카드 ends in a vowel, so it takes 가.'],
+['This ramyeon is tasty',['이 라면','+이','맛있어요'],'+가','라면 ends in the consonant ㄴ, so it takes 이.']]},
+{name:'This and that',form:'noun + 하고 + noun',why:'하고 joins two things, like "and". It never changes shape, whatever comes before it.',d:[
+['Water and coffee, please',['물','+하고','커피','주세요'],'그리고','그리고 also means "and", but it usually joins sentences. 하고 joins nouns.'],
+['A triangle kimbap and ramyeon, please',['삼각김밥','+하고','라면','주세요'],'+이','이 marks one thing. 하고 is what joins two.'],
+['Do you have umbrellas and chargers?',['우산','+하고','충전기','있어요?'],'없어요','없어요 would mean there are none.'],
+['This and that, please',['이거','+하고','저거','주세요'],'+가','Point and use 이거 (this) and 저거 (that) when you don\'t know the word.']]},
+{name:'Prices',form:'천 = 1,000, 만 = 10,000',why:'Prices use 일, 이, 삼, 사, 오. Korean counts big numbers in ten-thousands, so 20,000 is "two 만": 이만. For 1,000 and 10,000, just say 천 and 만.',d:[
+['3,000 won',['삼','+천','원'],'셋','셋 is for counting things. Prices use 삼.'],
+['1,500 won',['천','+오백','원'],'일천','1,000 is usually just 천, without 일.'],
+['12,000 won',['만','+이천','원'],'십이천','Split it at 만: 10,000 + 2,000 is 만 + 이천.'],
+['20,000 won',['이','+만','원'],'이십천','20,000 is two 만, so 이만.']]}],
+pantry: ['있어요 / 없어요', '이/가', '하고', 'prices: 천, 만'],
+},
+};
+// Two things joined with 하고 can go in either order.
+const isRight = (put, ans) => {
+  const i = ans.indexOf('+하고'), alt = [...ans];
+  if (i > 0) [alt[i - 1], alt[i + 1]] = [alt[i + 1], alt[i - 1]];
+  return [ans, alt].some(a => joinTiles(a) === joinTiles(put));
 };
 const joinTiles = a => a.reduce((s, x) => x[0] === '+' ? s + x.slice(1) : s ? s + ' ' + x : x, '');
 // Patterns the app can spot in something the learner said or typed.
 const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세|네)\s*잔/], ['-(으)ㄴ + noun', /(작은|큰|따뜻한|차가운)\s*[가-힣]/], ['(으)로', /[가-힣]로\s*(주세요|할게요|부탁|가)/], ['-(으)ㄹ게요', /[가-힣]게요/],
-  ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/]];
+  ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/],
+  ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/]];
 
 </script>
 <script>
@@ -454,7 +628,7 @@ const ttsReady=Promise.resolve(window.claude?.use?.('tts')).then(t=>tts=t).catch
 const RATE={slow:.8,normal:1,cafe:1.15};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Built-in audio: one file per line and speed (s, n, f), made by make_audio.py from lines.json.
-const CLIPS=[["r","안녕하세요. 주문하시겠어요?"],["r","네? 다시 한번 말씀해 주세요."],["r","어서 오세요. 주문하시겠어요?"],["r","사이즈는 어떻게 해 드릴까요?"],["r","드시고 가세요?"],["r","네, 오천 원입니다."],["r","아이스 아메리카노 한 잔 주세요"],["r","작은 걸로 주세요"],["r","아니요, 가져갈게요"],["r","그럼 따뜻한 걸로 주세요"],["r","천천히 말해 주세요"],["r","영수증 드릴까요?"],["r","포장해 드릴까요?"],["r","적립하시겠어요?"],["r","작은 컵"],["r","큰 컵"],["r","따뜻한 물"],["r","차가운 커피"],["r","작은 컵으로 주세요"],["r","라떼로 주세요"],["r","따뜻한 물로 주세요"],["r","큰 걸로 주세요"],["r","카드로 할게요"],["r","여기서 기다릴게요"],["r","여기서 먹을게요"],["r","지금 갈게요"],["r","따뜻한 걸로 드릴까요, 차가운 걸로 드릴까요?"],["r","죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?"],["r","죄송한데, 작은 컵이 다 떨어졌어요. 큰 걸로 괜찮으세요?"],["r","지금 주문이 많아서 십 분 정도 걸려요. 괜찮으세요?"],["r","맛있게 드세요!"],["r","저희는 아메리카노랑 라떼만 있어요. 어떤 걸로 드릴까요?"],["r","네, 어떤 음료로 드릴까요?"],["r","따뜻한 걸로 드릴까요?"],["r","네, 다음에 또 오세요!"],["r","맛있게 드세요. 안녕히 가세요!"],["r","네, 사천오백 원입니다."],["r","네, 구천 원입니다."],["r","네, 만삼천오백 원입니다."],["r","네, 만팔천 원입니다."],["r","네, 만 원입니다."],["r","네, 만오천 원입니다."],["r","네, 이만 원입니다."],["r","네, 오천오백 원입니다."],["r","네, 만천 원입니다."],["r","네, 만육천오백 원입니다."],["r","네, 이만이천 원입니다."],["o","아이스 라떼 한 잔 주세요."],["o","작은 걸로 주세요."],["o","아니요, 가져갈게요."],["o","카드로 할게요."],["t","네? 다시 한번 말씀해 주세요."],["t","안녕하세요. 어디로 가세요?"],["t","몇 번 출구로 갈까요?"],["t","거의 다 왔어요. 어디에서 세워 드릴까요?"],["t","네, 만삼천오백 원입니다."],["t","서울역으로 가 주세요"],["t","일 번 출구로 가 주세요"],["t","캐나다에서 왔어요"],["t","여기서 세워 주세요"],["t","다시 말해 주세요"],["t","어디로 가세요?"],["t","어느 나라에서 오셨어요?"],["t","어디에서 세워 드릴까요?"],["t","현금 있으세요?"],["t","홍대로 가 주세요"],["t","호텔로 가 주세요"],["t","싱가포르에서 왔어요"],["t","호텔 앞에서 세워 주세요"],["t","서울역에서 내릴게요"],["t","잠깐만 기다려 주세요"],["t","창문 열어 주세요"],["t","천천히 가 주세요"],["t","사진 찍어 주세요"],["t","한국에는 처음이세요?"],["t","앞에 사고가 났어요. 좀 돌아서 가도 괜찮으세요?"],["t","어, 지나쳤네요. 유턴할까요?"],["t","죄송한데, 카드 기계가 고장 났어요. 현금 있으세요?"],["t","그럼 편의점에 잠깐 들를까요? 거기서 현금을 찾으실 수 있어요."],["t","영수증 드릴까요?"],["t","좋은 하루 보내세요. 안녕히 가세요!"],["t","죄송한데, 거기는 잘 몰라요. 서울역, 명동, 홍대, 강남 중에 어디로 갈까요?"],["t","네, 알겠습니다. 안녕히 가세요!"],["t","네, 만이천 원입니다."],["t","네, 만육천오백 원입니다."],["t","네, 만팔천 원입니다."],["t","네, 천천히 갈게요."],["t","아, 그래요? 여행 재미있게 하세요!"],["t","또 오셨네요. 반가워요!"],["t","네, 그냥 갈게요."],["t","그럼 계좌 이체도 돼요."],["o","명동역으로 가 주세요."],["o","삼 번 출구로 가 주세요."],["o","저기 편의점 앞에서 세워 주세요."],["o","카드로 할게요."]],KEY={slow:'s',normal:'n',cafe:'f'};
+const CLIPS=[["r","안녕하세요. 주문하시겠어요?"],["r","네? 다시 한번 말씀해 주세요."],["r","어서 오세요. 주문하시겠어요?"],["r","사이즈는 어떻게 해 드릴까요?"],["r","드시고 가세요?"],["r","네, 오천 원입니다."],["r","아이스 아메리카노 한 잔 주세요"],["r","작은 걸로 주세요"],["r","아니요, 가져갈게요"],["r","그럼 따뜻한 걸로 주세요"],["r","천천히 말해 주세요"],["r","영수증 드릴까요?"],["r","포장해 드릴까요?"],["r","적립하시겠어요?"],["r","작은 컵"],["r","큰 컵"],["r","따뜻한 물"],["r","차가운 커피"],["r","작은 컵으로 주세요"],["r","라떼로 주세요"],["r","따뜻한 물로 주세요"],["r","큰 걸로 주세요"],["r","카드로 할게요"],["r","여기서 기다릴게요"],["r","여기서 먹을게요"],["r","지금 갈게요"],["r","따뜻한 걸로 드릴까요, 차가운 걸로 드릴까요?"],["r","죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?"],["r","죄송한데, 작은 컵이 다 떨어졌어요. 큰 걸로 괜찮으세요?"],["r","지금 주문이 많아서 십 분 정도 걸려요. 괜찮으세요?"],["r","맛있게 드세요!"],["r","저희는 아메리카노랑 라떼만 있어요. 어떤 걸로 드릴까요?"],["r","네, 어떤 음료로 드릴까요?"],["r","따뜻한 걸로 드릴까요?"],["r","네, 다음에 또 오세요!"],["r","맛있게 드세요. 안녕히 가세요!"],["r","네, 사천오백 원입니다."],["r","네, 구천 원입니다."],["r","네, 만삼천오백 원입니다."],["r","네, 만팔천 원입니다."],["r","네, 만 원입니다."],["r","네, 만오천 원입니다."],["r","네, 이만 원입니다."],["r","네, 오천오백 원입니다."],["r","네, 만천 원입니다."],["r","네, 만육천오백 원입니다."],["r","네, 이만이천 원입니다."],["o","아이스 라떼 한 잔 주세요."],["o","작은 걸로 주세요."],["o","아니요, 가져갈게요."],["o","카드로 할게요."],["t","네? 다시 한번 말씀해 주세요."],["t","안녕하세요. 어디로 가세요?"],["t","몇 번 출구로 갈까요?"],["t","거의 다 왔어요. 어디에서 세워 드릴까요?"],["t","네, 만삼천오백 원입니다."],["t","서울역으로 가 주세요"],["t","일 번 출구로 가 주세요"],["t","캐나다에서 왔어요"],["t","여기서 세워 주세요"],["t","다시 말해 주세요"],["t","어디로 가세요?"],["t","어느 나라에서 오셨어요?"],["t","어디에서 세워 드릴까요?"],["t","현금 있으세요?"],["t","홍대로 가 주세요"],["t","호텔로 가 주세요"],["t","싱가포르에서 왔어요"],["t","호텔 앞에서 세워 주세요"],["t","서울역에서 내릴게요"],["t","잠깐만 기다려 주세요"],["t","창문 열어 주세요"],["t","천천히 가 주세요"],["t","사진 찍어 주세요"],["t","한국에는 처음이세요?"],["t","앞에 사고가 났어요. 좀 돌아서 가도 괜찮으세요?"],["t","어, 지나쳤네요. 유턴할까요?"],["t","죄송한데, 카드 기계가 고장 났어요. 현금 있으세요?"],["t","그럼 편의점에 잠깐 들를까요? 거기서 현금을 찾으실 수 있어요."],["t","영수증 드릴까요?"],["t","좋은 하루 보내세요. 안녕히 가세요!"],["t","죄송한데, 거기는 잘 몰라요. 서울역, 명동, 홍대, 강남 중에 어디로 갈까요?"],["t","네, 알겠습니다. 안녕히 가세요!"],["t","네, 만이천 원입니다."],["t","네, 만육천오백 원입니다."],["t","네, 만팔천 원입니다."],["t","네, 천천히 갈게요."],["t","아, 그래요? 여행 재미있게 하세요!"],["t","또 오셨네요. 반가워요!"],["t","네, 그냥 갈게요."],["t","그럼 계좌 이체도 돼요."],["o","명동역으로 가 주세요."],["o","삼 번 출구로 가 주세요."],["o","저기 편의점 앞에서 세워 주세요."],["o","카드로 할게요."],["p","네? 다시 한번 말씀해 주세요."],["p","어서 오세요. 찾으시는 거 있으세요?"],["p","네, 우산은 저기 있어요."],["p","더 필요하신 거 있으세요?"],["p","봉투 필요하세요?"],["p","네, 만이천 원입니다."],["p","물 있어요?"],["p","삼각김밥하고 물 주세요"],["p","네, 데워 주세요"],["p","봉투는 괜찮아요"],["p","한 번 더 말해 주세요"],["p","찾으시는 거 있으세요?"],["p","데워 드릴까요?"],["p","다른 카드 있으세요?"],["p","충전기 있어요?"],["p","카드 없어요"],["p","큰 거 있어요?"],["p","물이 없어요"],["p","봉투가 없어요"],["p","카드가 안 돼요"],["p","이 라면이 맛있어요"],["p","물하고 커피 주세요"],["p","삼각김밥하고 라면 주세요"],["p","우산하고 충전기 있어요?"],["p","이거하고 저거 주세요"],["p","삼천 원"],["p","천오백 원"],["p","만이천 원"],["p","이만 원"],["p","죄송한데, 삼각김밥은 다 떨어졌어요. 김밥은 어떠세요?"],["p","이거 원 플러스 원이에요. 하나 더 가져오세요!"],["p","죄송한데, 이 카드가 안 돼요. 다른 카드 있으세요?"],["p","영수증 드릴까요?"],["p","감사합니다. 안녕히 가세요!"],["p","네, 뭐 찾으세요?"],["p","네, 안녕히 가세요!"],["p","네, 삼각김밥은 저기 있어요."],["p","네, 김밥은 저기 있어요."],["p","네, 물은 저기 있어요."],["p","네, 우유는 저기 있어요."],["p","네, 커피는 저기 있어요."],["p","네, 과자는 저기 있어요."],["p","네, 라면은 저기 있어요."],["p","네, 충전기는 저기 있어요."],["p","네, 천오백 원입니다."],["p","네, 사천오백 원입니다."],["p","네, 이천오백 원입니다."],["p","네, 삼천오백 원입니다."],["p","네, 삼천 원입니다."],["p","네, 구천오백 원입니다."],["p","네, 만삼천오백 원입니다."],["p","네, 사천 원입니다."],["p","네, 오천 원입니다."],["p","네, 만천 원입니다."],["p","네, 만오천 원입니다."],["p","네, 천 원입니다."],["p","네, 구천 원입니다."],["p","네, 만삼천 원입니다."],["p","네, 이천 원입니다."],["p","네, 만 원입니다."],["p","네, 만사천 원입니다."],["p","네, 팔천 원입니다."],["p","네, 이만 원입니다."],["p","죄송해요, 한 번에 두 가지만 도와드릴 수 있어요."],["p","죄송해요, 지금은 하나씩만 있어요."],["p","네, 둘 다 저기 있어요."],["p","네, 천천히 보세요."],["p","죄송해요, 그건 없어요."],["p","네, 맞아요."],["p","그럼 현금으로 하셔도 돼요."],["o","우산 있어요?"],["o","커피하고 과자 주세요."],["o","아니요, 괜찮아요."],["o","카드로 할게요."]],KEY={slow:'s',normal:'n',cafe:'f'};
 let ac,src,utter,choice='';const cache={};
 const unlock=()=>{try{ac??=new AudioContext();if(ac.state!=='running')ac.resume()}catch{}};
 for(const t of['pointerdown','keydown'])addEventListener(t,unlock,true);
@@ -487,7 +661,7 @@ async function say(text,who=C.who,speed=P.speed){
   const rate=RATE[speed],me=run;let done=false;
   if(who!=='o')art().classList.add('talking');
   for(const x of sources()){
-    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery'}[who]});done=true;break}
+    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery',p:'glassy'}[who]});done=true;break}
     catch{if(me!==run)return}
   }
   if(me!==run)return;
@@ -543,8 +717,8 @@ return `<h2>How it went</h2><div class="goal"><b>You can now:</b> ${C.can}${c.lo
 ${v.length?`<p><b>Speech check:</b> ${C.host} understood ${good} of ${v.length} spoken ${v.length===1?'try':'tries'}.</p>`:''}
 ${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to staff or drivers.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
 <button class="go" data-a="start">${C.again}</button>${pantry()}<button data-a="reset" style="justify-self:start">Start this place over</button>`},
-()=>{const d=DRILLS[S.g];if(!d)return `<h2>You can build your own now</h2><p>Three patterns, twelve sentences. Try one of them on ${C.host}, such as <span class="ko" lang="ko">${C.tryIt}</span>.</p><div class="row"><button class="go" data-a="step" data-v="2">Next: catch the questions</button><button data-a="regram">Practise again</button></div>${pantry()}`;
-const full=S.put.length===d.ans.length,ok=full&&join(S.put)===join(d.ans);
+()=>{const d=DRILLS[S.g];if(!d)return `<h2>You can build your own now</h2><p>${C.grammar.length} patterns, ${DRILLS.length} sentences. Try one of them on ${C.host}, such as <span class="ko" lang="ko">${C.tryIt}</span>.</p><div class="row"><button class="go" data-a="step" data-v="2">Next: catch the questions</button><button data-a="regram">Practise again</button></div>${pantry()}`;
+const full=S.put.length===d.ans.length,ok=full&&isRight(S.put,d.ans);
 return `<h2>${d.g.name}</h2><div class="goal"><b class="ko" lang="ko">${d.g.form}</b><p>${d.g.why}</p></div>
 <p>${S.g%4+1} of 4. Build: <b>${d.en}</b></p><div class="tray ${full?(ok?'yes':'nope'):''}" lang="ko" aria-live="polite">${join(S.put)||'&nbsp;'}</div>
 <div class="row">${tiles(d).map(t=>`<button class="ko" lang="ko" data-a="tile" data-v="${t}" ${S.put.includes(t)||full?'disabled':''}>${t.replace('+','~')}</button>`).join('')}${S.put.length&&!ok?'<button data-a="clear">Start over</button>':''}</div>
@@ -616,7 +790,7 @@ const ACT={
   again:v=>{hush();say(C.questions[v][0])},hearq:()=>{hush();const q=C.questions[S.q[0]][0];say(q).then(()=>{if(noVoice&&S.step===2&&S.q.length&&C.questions[S.q[0]][0]===q)bubble(q)})},
   pick:v=>{const ok=v===C.questions[S.q[0]][1];S.pick=v;face(ok?'happy':'confused');render()},
   nextq:()=>{const i=S.q.shift();if(S.pick!==C.questions[i][1])S.q.push(i);S.pick=null;face('idle');if(!S.q.length){stamp(2);render()}else{render();ACT.hearq()}},
-  tile:v=>{const d=DRILLS[S.g];S.put.push(v);if(S.put.length===d.ans.length){const ok=join(S.put)===join(d.ans);face(ok?'happy':'confused');if(ok){hush();say(join(d.ans))}}render()},
+  tile:v=>{const d=DRILLS[S.g];S.put.push(v);if(S.put.length===d.ans.length){const ok=isRight(S.put,d.ans);face(ok?'happy':'confused');if(ok){hush();say(join(d.ans))}}render()},
   clear:()=>{S.put=[];face('idle');render()},sayg:()=>{hush();say(join(DRILLS[S.g].ans))},
   nextg:()=>{hush();S.g++;S.put=[];face('idle');if(S.g>=DRILLS.length)stamp(5);render()},regram:()=>{S.g=0;S.put=[];render()},
   start,mic:listen,repeat:()=>{hush();ask()},text:()=>{S.conv.text=!S.conv.text;render()},en:()=>{S.conv.en=!S.conv.en;render()},hint:()=>{S.conv.hint=!S.conv.hint;render()},

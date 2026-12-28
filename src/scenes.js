@@ -1,6 +1,6 @@
-// Lesson content for each stop. Conversation rules live in logic.js (café) and taxi.js.
+// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js and store.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
-if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js');
+if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js');
 const SCENES = {
 cafe: {
 name: 'Café', host: 'Rabbit', who: 'r', talk: CAFE, twists: ['ice', 'small', 'wait'], sorry: ['ice', 'small', 'wait'],
@@ -68,9 +68,54 @@ grammar: [
 ['Please take a photo',['사진','찍어','주세요'],'찍아','The vowel in 찍 is ㅣ, so it takes 어.']]}],
 pantry: ['(으)로 가 주세요', '에서', '-아/어 주세요'],
 },
+store: {
+name: 'Store', host: 'Penguin', who: 'p', talk: STORE, twists: ['soldout', 'card', 'offer'], sorry: ['soldout', 'nocard'],
+hello: ['어서 오세요!', 'Welcome!'], bye: ['또 오세요!', 'Come again!'],
+listen: 'Follow Otter to the store', listenQ: "It's late and it's raining. What does Otter buy?",
+quiz: ['An umbrella, coffee and snacks, with no bag', 'An umbrella, water and snacks, with a bag', 'A charger, coffee and snacks, with no bag'],
+goal: 'buy a triangle kimbap and some water', turn: 'Your turn to shop', begin: 'Go into the store', again: 'Shop again with a new surprise',
+done: 'You bought a late-night snack in Korean', left: 'You left with nothing, but Penguin understood you perfectly.', can: 'ask if a shop has something, buy two things at once, understand prices', tryIt: '이거하고 저거 주세요',
+dialog: [['p','어서 오세요. 찾으시는 거 있으세요?','Welcome! Are you looking for anything?'],['o','우산 있어요?','Do you have umbrellas?'],['p','네, 우산은 저기 있어요.','Yes, the umbrellas are over there.'],['p','더 필요하신 거 있으세요?','Do you need anything else?'],['o','커피하고 과자 주세요.','Coffee and snacks, please.'],['p','봉투 필요하세요?','Do you need a bag?'],['o','아니요, 괜찮아요.',"No, I'm fine."],['p','네, 만이천 원입니다.',"Okay, that's 12,000 won."],['o','카드로 할게요.',"I'll pay by card."]],
+phrases: [['물 있어요?','mul i-sseo-yo','Do you have water?'],['삼각김밥하고 물 주세요','sam-gak-gim-ba-pa-go mul ju-se-yo','A triangle kimbap and water, please'],['네, 데워 주세요','ne, de-wo ju-se-yo','Yes, please heat it up'],['봉투는 괜찮아요','bong-tu-neun gwaen-cha-na-yo','No bag, thanks'],['한 번 더 말해 주세요','han beon deo mal-hae ju-se-yo','Please say that one more time (your rescue phrase)']],
+parts: [[['물','water'],['있어요?','is there? do you have?']],
+[['삼각김밥','triangle kimbap: 삼각 is triangle'],['하고','and'],['물','water'],['주세요','please give me']],
+[['네','yes'],['데워','heat, from 데우다'],['주세요','after a verb: please do it']],
+[['봉투는','봉투 "bag" + 는 "as for"'],['괜찮아요',"it's fine, used here for \"no thanks\""]],
+[['한 번','one time'],['더','more'],['말해','speak, from 말하다'],['주세요','please do it']]],
+questions: [['찾으시는 거 있으세요?','Are you looking for something?',['Do you need a bag?','Do you live near here?']],['더 필요하신 거 있으세요?','Do you need anything else?',['Do you have another card?','Shall I heat it up?']],['데워 드릴까요?','Shall I heat it up?',['Shall I throw it away?','Do you need anything else?']],['봉투 필요하세요?','Do you need a bag?',['Do you need a receipt?','Do you need chopsticks?']],['다른 카드 있으세요?','Do you have another card?',['Do you have cash?','Do you have a points card?']]],
+grammar: [
+{name:"Have and don't have",form:'noun + 있어요 / 없어요',why:"있어요 means there is, or I have. 없어요 means there isn't, or I don't have. Let your voice rise at the end and the same word becomes a question.",d:[
+['Do you have water?',['물','있어요?'],'있다','있다 is the dictionary form. In polite speech it becomes 있어요.'],
+['Do you have a charger?',['충전기','있어요?'],'없어요','없어요 would mean there is no charger.'],
+["I don't have a card",['카드','없어요'],'안 있어요','있어요 has its own opposite, 없어요. People don\'t say 안 있어요 for "don\'t have".'],
+['Do you have a big one?',['큰','거','있어요?'],'크다','Before a noun, 크다 becomes 큰, as in the café. 거 is "one" or "thing".']]},
+{name:'Marking what you mean',form:'noun + 이/가',why:'이/가 marks the thing that is there, missing or being described. Use 이 after a consonant and 가 after a vowel. In quick speech people often drop it, so 물 있어요? is fine too.',d:[
+["There's no water",['물','+이','없어요'],'+가','물 ends in the consonant ㄹ, so it takes 이.'],
+["There's no bag",['봉투','+가','없어요'],'+이','봉투 ends in a vowel, so it takes 가.'],
+["The card isn't working",['카드','+가','안 돼요'],'+이','카드 ends in a vowel, so it takes 가.'],
+['This ramyeon is tasty',['이 라면','+이','맛있어요'],'+가','라면 ends in the consonant ㄴ, so it takes 이.']]},
+{name:'This and that',form:'noun + 하고 + noun',why:'하고 joins two things, like "and". It never changes shape, whatever comes before it.',d:[
+['Water and coffee, please',['물','+하고','커피','주세요'],'그리고','그리고 also means "and", but it usually joins sentences. 하고 joins nouns.'],
+['A triangle kimbap and ramyeon, please',['삼각김밥','+하고','라면','주세요'],'+이','이 marks one thing. 하고 is what joins two.'],
+['Do you have umbrellas and chargers?',['우산','+하고','충전기','있어요?'],'없어요','없어요 would mean there are none.'],
+['This and that, please',['이거','+하고','저거','주세요'],'+가','Point and use 이거 (this) and 저거 (that) when you don\'t know the word.']]},
+{name:'Prices',form:'천 = 1,000, 만 = 10,000',why:'Prices use 일, 이, 삼, 사, 오. Korean counts big numbers in ten-thousands, so 20,000 is "two 만": 이만. For 1,000 and 10,000, just say 천 and 만.',d:[
+['3,000 won',['삼','+천','원'],'셋','셋 is for counting things. Prices use 삼.'],
+['1,500 won',['천','+오백','원'],'일천','1,000 is usually just 천, without 일.'],
+['12,000 won',['만','+이천','원'],'십이천','Split it at 만: 10,000 + 2,000 is 만 + 이천.'],
+['20,000 won',['이','+만','원'],'이십천','20,000 is two 만, so 이만.']]}],
+pantry: ['있어요 / 없어요', '이/가', '하고', 'prices: 천, 만'],
+},
+};
+// Two things joined with 하고 can go in either order.
+const isRight = (put, ans) => {
+  const i = ans.indexOf('+하고'), alt = [...ans];
+  if (i > 0) [alt[i - 1], alt[i + 1]] = [alt[i + 1], alt[i - 1]];
+  return [ans, alt].some(a => joinTiles(a) === joinTiles(put));
 };
 const joinTiles = a => a.reduce((s, x) => x[0] === '+' ? s + x.slice(1) : s ? s + ' ' + x : x, '');
 // Patterns the app can spot in something the learner said or typed.
 const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세|네)\s*잔/], ['-(으)ㄴ + noun', /(작은|큰|따뜻한|차가운)\s*[가-힣]/], ['(으)로', /[가-힣]로\s*(주세요|할게요|부탁|가)/], ['-(으)ㄹ게요', /[가-힣]게요/],
-  ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/]];
-if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, PATTERNS };
+  ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/],
+  ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/]];
+if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };

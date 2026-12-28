@@ -1,6 +1,6 @@
 # Your friendly neighbourhood Korean
 
-Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café and take a ride in Tiger's taxi.
+Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi and shop at Penguin's convenience store.
 
 **Open the app:** https://your-friendly-neighbourhood-korean.vercel.app
 
@@ -19,7 +19,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 ## Working on it
 - `src/page.html`: the page, its artwork and styles
 - `src/scenes.js`: the lesson content for each place
-- `src/logic.js`, `src/taxi.js`: how Rabbit and Tiger understand you
+- `src/logic.js`, `src/taxi.js`, `src/store.js`: how Rabbit, Tiger and Penguin understand you
 - `src/lines.js`: lists every line that needs audio
 - `voice/`: makes the Korean audio
 - `docs/`: the built app that Vercel serves (set in `vercel.json`). Don't edit `docs/index.html` or `docs/sw.js` by hand.

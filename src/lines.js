@@ -1,6 +1,6 @@
 // Lists every line the app can speak, straight from the lesson content, so audio never drifts from the text.
 // Audio files are numbered by position here: only ever add new stops at the end.
-const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),{SCENES,joinTiles}=require('./scenes.js');
+const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),{SCENES,joinTiles}=require('./scenes.js');
 function stop(c,extra){
   const host=new Set(extra.slice(0,2)),otter=new Set();
   c.dialog.forEach(d=>(d[0]==='o'?otter:host).add(d[1]));c.phrases.forEach(p=>host.add(p[0]));c.questions.forEach(q=>host.add(q[0]));c.grammar.forEach(g=>g.d.forEach(d=>host.add(joinTiles(d[1]))));
@@ -14,6 +14,12 @@ const taxi=['네? 다시 한번 말씀해 주세요.','안녕하세요. 어디�
 for(const x of[{},{other:1},{left:1}])for(const st of['dest','exit','from','first','detour','uturn','stop','cash','atm','receipt','end'])taxi.push(T.line(x,st)[0]);
 for(const dest in T.PLACES)taxi.push(T.line({dest},'pay')[0]);
 taxi.push('네, 천천히 갈게요.','아, 그래요? 여행 재미있게 하세요!','또 오셨네요. 반가워요!','네, 그냥 갈게요.','그럼 계좌 이체도 돼요.');
-const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi)];
+const store=['네? 다시 한번 말씀해 주세요.','어서 오세요. 찾으시는 거 있으세요?'];
+for(const x of[{},{what:1},{left:1}])for(const st of['ask','more','soldout','heat','offer','bag','nocard','receipt','end'])store.push(M.line({items:[],...x},st)[0]);
+const names=Object.keys(M.ITEMS);
+for(const k of names)store.push(M.found(k)[0]);
+for(const x of names)for(const y of names)store.push(M.line({items:x===y?[x]:[x,y]},'pay')[0]);
+store.push('죄송해요, 한 번에 두 가지만 도와드릴 수 있어요.','죄송해요, 지금은 하나씩만 있어요.','네, 둘 다 저기 있어요.','네, 천천히 보세요.','죄송해요, 그건 없어요.','네, 맞아요.','그럼 현금으로 하셔도 돼요.');
+const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store)];
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

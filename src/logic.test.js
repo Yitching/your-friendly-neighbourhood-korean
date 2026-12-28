@@ -25,6 +25,19 @@ for(const tw of['detour','cash','uturn'])for(const pl of[0,1])for(const i of[0,1
 q('detour',0,['서울역','일본 출구로 가 주세요','일본에서 왔어요'],'dest exit from > detour');
 console.log('taxi ok');
 
+// ---- store ----
+const M=require('./store.js'),said=new Set(require('./lines.js').map(l=>l[1])),heard=x=>{if(x)a(said.has(x[0]),'not recorded: '+x[0])};
+function shop(tw,says){let o=M.newOrder(tw),path=[];for(const s of says){const st=M.nextState(o);heard(M.line(o,st));const r=M.answer(o,st,s);heard(r.reply);path.push(st+(r.rescue?'?':r.ok?'':'!'));o=r.o}return path.join(' ')+' > '+M.nextState(o)+' '+o.items.join('+')}
+const m=(tw,says,want)=>a.equal(shop(tw,says),want);
+m('soldout',['삼각김밥하고 물 주세요','네, 김밥 주세요','네, 데워 주세요','봉투는 괜찮아요','사천 원이요?','카드로 할게요','아니요'],'ask soldout heat bag pay pay receipt > end 김밥+물');
+m('soldout',['삼각김밥 있어요?','아니요, 괜찮아요','물 있어요?','아니요, 이게 다예요'],'ask soldout ask more > bag 물');
+m('card',['네','맥주 있어요?','건물 있어요?','물 두 병 주세요','한 번 더 말해 주세요','삼각 김밥도 있어요?','아니요','네, 주세요','여기요','아니요, 없어요','버려 주세요'],'ask ask ask ask more? more heat bag pay nocard receipt > end 물+삼각김밥');
+m('offer',['바나나','우산하고 충전기하고 라면 주세요','감사합니다','봉투 주세요','얼마예요?','현금이요'],'ask! ask offer bag pay pay > receipt 우산+충전기');
+m('card',['아니요','커피 주세요','커피 주세요','없어요'],'ask ask more more > bag 커피');
+for(const tw of['soldout','card','offer'])for(const i of[0,1]){let o=M.newOrder(tw),n=0;while(M.nextState(o)!=='end'&&n++<15){const s=M.nextState(o),r=M.answer(o,s,M.HINTS[s][i][0]);a(r.ok&&!r.rescue,s+i);a(M.TIPS[s]);o=r.o}a(n<15,tw+i)}
+const{isRight}=require('./scenes.js');a(isRight(['커피','+하고','물','주세요'],['물','+하고','커피','주세요']));a(!isRight(['물','커피','+하고','주세요'],['물','+하고','커피','주세요']));
+console.log('store ok');
+
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----
 const fs=require('fs'),lines=require('./lines.js'),{SCENES}=require('./scenes.js');
 lines.forEach((l,i)=>{for(const k of'snf')a(fs.existsSync(`${__dirname}/../docs/audio/${k}${i}.mp3`),`no audio ${k}${i}: ${l[1]}`)});
