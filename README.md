@@ -2,8 +2,6 @@
 
 Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. The first stop is Dongne café, run by Rabbit.
 
-**Open the app:** https://yitching.github.io/your-friendly-neighbourhood-korean/
-
 To install it, use Chrome or Edge and choose "Install Dongne on this device". On an iPhone, open it in Safari and use Share, then Add to Home Screen.
 
 ## How a mission works
@@ -21,7 +19,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 - `src/logic.js`: how Rabbit understands an order
 - `src/lines.js`: lists every line that needs audio
 - `voice/`: makes the Korean audio
-- `docs/`: the built app that GitHub Pages serves. Don't edit `docs/index.html` or `docs/sw.js` by hand.
+- `docs/`: the built app that Vercel serves (set in `vercel.json`). Don't edit `docs/index.html` or `docs/sw.js` by hand.
 
 No packages to install. Check and build with Node:
 

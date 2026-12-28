@@ -1,4 +1,4 @@
-// Builds docs/ (the installable web app GitHub Pages serves) and artifact/ (single-page version) from src/.
+// Builds docs/ (the installable web app that gets deployed) and artifact/ (single-page version) from src/.
 const fs=require('fs'),p=f=>__dirname+'/'+f,rd=f=>fs.readFileSync(p(f),'utf8');
 const base=rd('src/page.html').replace('/*LOGIC*/',()=>rd('src/logic.js').replace(/if \(typeof module.*\n/,'')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
 const head='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffc4cc"><meta name="apple-mobile-web-app-title" content="Dongne">';
