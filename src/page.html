@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dongne: speak Korean</title><!--HEAD-->
-<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi a penguin's convenience store and a grandma bear's restaurant. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop or eat out by speaking, typing or tapping, with a surprise. A review mode brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
+<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi, a penguin's convenience store, a grandma bear's restaurant and a street guide dog. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop, eat out or ask the way by speaking, typing or tapping, with a surprise. A review mode brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@ h1,h2,button,.ko{font-family:Jua,"Nanum Gothic",sans-serif;font-weight:400}
 h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1}
 #app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 #scene{position:relative;background:var(--pink);height:100vh;position:sticky;top:0;overflow:hidden}
-#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}#scene.store{background:#cfe9f2}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}.due{display:inline-block;background:var(--red);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;margin-left:4px;font-size:14px;text-align:center}.card[hidden]{display:none}#scene.food{background:#ecc58f}.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:10px;align-items:center}.bars i{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.bars i b{display:block;height:100%;background:var(--red);border-radius:9px}
+#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}#scene.store{background:#cfe9f2}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}.due{display:inline-block;background:var(--red);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;margin-left:4px;font-size:14px;text-align:center}.card[hidden]{display:none}#scene.food{background:#ecc58f}#scene.street{background:#bfe3ee}.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:10px;align-items:center}.bars i{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.bars i b{display:block;height:100%;background:var(--red);border-radius:9px}
 #stops button{font:800 15px "Nanum Gothic",sans-serif;padding:6px 14px;min-height:44px}
 #bub{position:absolute;left:16px;right:16px;bottom:22px;margin:auto;max-width:440px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:12px 18px;text-align:center}
 #bub:before{content:"";position:absolute;top:-13px;left:50%;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:3px 0 0 3px;transform:translateX(-50%) rotate(45deg)}
@@ -144,6 +144,24 @@ button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h
 <path fill="#fff6f3" d="M-400 468h1400v22H-400z"/><path fill="#a65a3a" d="M-400 490h1400v400H-400z"/><path fill="#8c4a2f" d="M-400 490h1400v12H-400z"/>
 <g class="cup"><path fill="#4b2a24" d="M420 424h116q4 46-26 46h-64q-30 0-26-46z"/><ellipse cx="478" cy="424" rx="62" ry="13" fill="#5e3a30"/><ellipse cx="478" cy="424" rx="50" ry="9" fill="#d9542e"/><g fill="#fff6f3"><circle cx="462" cy="422" r="6"/><circle cx="492" cy="426" r="5"/></g><path stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" d="M456 402q-10-14 0-28M480 402q-10-14 0-28M504 402q-10-14 0-28"/></g>
 <g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#8f5a45"/><circle cx="64" cy="398" r="12" fill="#6f4333"/><circle cx="186" cy="398" r="12" fill="#6f4333"/><path fill="#7a4a38" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
+</svg>
+<svg id="art-street" class="art idle" hidden viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#bfe3ee" d="M-400-400h1400v1200H-400z"/><g fill="#fff"><path d="M60 70q8-26 34-18 20-24 42 0 28-4 28 18z"/><path d="M440 50q8-24 32-16 20-20 38 2 24-2 24 14z"/></g>
+<path fill="#8cb37a" d="M-400 300q200-120 400-60 160-110 330-40 130-60 270 10 200-50 400 60v300H-400z"/>
+<g><path fill="#f4e6cf" d="M-60 330h720v90H-60z"/><path fill="#c9b79c" d="M-60 372h720v6H-60z"/><path fill="#4d6670" d="M-70 318h740v16H-70z"/><path fill="#c8503f" d="M90 236h420v90H90z"/><g fill="#3f7d6e"><path d="M112 236h22v90h-22zM466 236h22v90h-22z"/></g><path fill="#3f7d6e" d="M80 214h440v24H80z"/><g fill="#e9b949"><circle cx="112" cy="226" r="6"/><circle cx="152" cy="226" r="6"/><circle cx="448" cy="226" r="6"/><circle cx="488" cy="226" r="6"/></g><path fill="#4d6670" d="M36 214q60-14 92-72h344q32 58 92 72z"/><path fill="#3b515a" d="M120 134h360v14H120z"/></g>
+<path fill="#d9cbb8" d="M-400 420h1400v400H-400z"/><path stroke="#c7b69f" stroke-width="5" d="M-400 470h1400M-400 540h1400"/>
+<g transform="translate(86 106) scale(.76)"><path fill="#6b7a80" d="M508 190h12v250h-12z"/><path fill="#2f7a55" d="M430 196h126l22 21-22 21H430z"/><path fill="#8a5a34" d="M594 252H470l-20 21 20 21h124z"/><g font-family="Jua,sans-serif" font-size="22" fill="#fff" text-anchor="middle"><text x="496" y="225">지하철역</text><text x="530" y="281">경복궁</text></g></g>
+<g class="head"><path fill="#d99a4e" d="M204 224q-14-86 18-112 46 26 62 74z"/><path fill="#c08340" d="M396 224q14-86-18-112-46 26-62 74z"/><path fill="#f6c9b2" d="M218 206q-8-46 8-66 24 18 34 44z"/><path fill="#f6c9b2" d="M382 206q8-46-8-66-24 18-34 44z"/>
+<ellipse cx="300" cy="268" rx="106" ry="88" fill="#e5ac60"/><path fill="#d09646" d="M377 207q56 70-20 128-34 20-64 21 84-18 98-74 8-38-14-75z"/><path fill="#fff3e0" d="M300 254q30-26 62-4 22 32-4 68-26 34-58 34t-58-34q-26-36-4-68 32-22 62 4z"/>
+<path fill="#d92b4b" d="M212 206q4-62 88-62t88 62q-88-32-176 0z"/><path fill="#b01f3b" d="M200 212q100-42 200 0-8 12-22 8-78-24-156 0-14 4-22-8z"/><circle cx="300" cy="174" r="15" fill="#fff6f3"/><text x="300" y="182" text-anchor="middle" font-family="Jua,sans-serif" font-size="23" fill="#d92b4b">i</text>
+<ellipse cx="226" cy="304" rx="15" ry="9" fill="#f39a94"/><ellipse cx="374" cy="304" rx="15" ry="9" fill="#f39a94"/><path fill="#4b1a2a" d="M285 282q15-10 30 0-4 15-15 15t-15-15z"/>
+<g class="f f-idle"><circle cx="260" cy="266" r="10" fill="#4b1a2a"/><circle cx="340" cy="266" r="10" fill="#4b1a2a"/><circle cx="263" cy="262" r="3.500" fill="#fff"/><circle cx="343" cy="262" r="3.500" fill="#fff"/></g>
+<g class="f f-happy" fill="none" stroke="#4b1a2a" stroke-width="6" stroke-linecap="round"><path d="M248 270q12-16 24 0M328 270q12-16 24 0"/></g>
+<g class="f f-conf"><circle cx="260" cy="268" r="8" fill="#4b1a2a"/><circle cx="340" cy="268" r="8" fill="#4b1a2a"/><path fill="none" stroke="#4b1a2a" stroke-width="5" stroke-linecap="round" d="M246 242l22-8M354 242l-22-8"/></g>
+<path class="mouth" fill="#8f1f38" d="M288 304q12 15 24 0z"/><path class="sweat" fill="#5fb4d6" d="M414 214q16 24 0 32-16-8 0-32z"/></g>
+<path fill="#d92b4b" d="M186 520q0-166 114-166t114 166v160H186z"/><path fill="#b01f3b" d="M368 374q46 40 46 146v160h-54q30-190 8-306z"/><path fill="#fff6f3" d="M262 356l38 34 38-34-10-8h-56z"/><path stroke="#fff6f3" stroke-width="5" d="M300 390v290"/><g><rect x="326" y="428" width="50" height="34" rx="6" fill="#fff6f3"/><text x="351" y="452" text-anchor="middle" font-family="Jua,sans-serif" font-size="20" fill="#d92b4b">안내</text></g>
+<g class="cup"><g transform="rotate(-8 430 440)"><path fill="#fff6f3" d="M370 396l40-12 40 12 40-12v96l-40 12-40-12-40 12z"/><path fill="#e8dcd2" d="M410 384l40 12v96l-40-12z"/><path fill="none" stroke="#2f7a55" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12" d="M382 472q20-40 46-30t44-34"/><path fill="#d92b4b" d="M472 392q12 0 12 11 0 8-12 20-12-12-12-20 0-11 12-11z"/></g></g>
+<g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#8f5a45"/><circle cx="64" cy="398" r="12" fill="#6f4333"/><circle cx="186" cy="398" r="12" fill="#6f4333"/><path fill="#7a4a38" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
 </svg><div id="bub" aria-live="polite" hidden></div></section>
 <main id="panel"><header><div class="row top"><h1>Dongne</h1><nav class="row" id="stops" aria-label="Places"></nav></div><div class="row" id="speeds" role="group"></div></header>
 <nav class="card" id="card" aria-label="Mission steps"></nav><div id="body" style="display:grid;gap:16px"></div><label class="vo" hidden>Voice <select id="voice"></select></label><button id="install" hidden>Install Dongne on this device</button><p id="note" role="status"></p></main></div>
@@ -211,7 +229,7 @@ async function say(text,who=C.who,speed=P.speed){
   const rate=RATE[speed],me=run;let done=false;
   if(who!=='o')art().classList.add('talking');
   for(const x of sources()){
-    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery',p:'glassy',b:'buttery'}[who]});done=true;break}
+    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery',p:'glassy',b:'buttery',j:'rounded'}[who]});done=true;break}
     catch{if(me!==run)return}
   }
   if(me!==run)return;
@@ -239,7 +257,7 @@ function chrome(){
 const stamp=i=>{if(!S.done.includes(i))S.done.push(i)};
 const list=(a,act)=>`<div class="list">${a.map((p,i)=>`<button data-a="${act}" data-v="${i}">${play}<span><span class="ko" lang="ko">${p[0]}</span>${p.slice(1).map(x=>`<small>${x}</small>`).join('')}</span></button>`).join('')}</div>`;
 const micBtn=()=>`<button class="mic ${listening?'live':''}" data-a="mic" aria-label="${listening?'Stop listening':'Speak Korean'}"><svg viewBox="0 0 40 48"><rect x="12" y="2" width="16" height="28" rx="8" fill="#fff"/><path d="M5 22q0 15 15 15t15-15M20 37v9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></button>`;
-const hints=c=>[...C.talk.HINTS[c.st],[C.phrases[4][0],C.phrases[4][2].replace(/ \(.*/,'')]];
+const hints=c=>[...(C.talk.hints?C.talk.hints(c.o,c.st):C.talk.HINTS[c.st]),[C.phrases[4][0],C.phrases[4][2].replace(/ \(.*/,'')]];
 const VIEW=[
 ()=>{const all=S.shown>=C.dialog.length;return `<h2>${C.listen}</h2><p>${C.listenQ}</p>
 <button class="go" data-a="eaves">${S.shown?'Play it again':'Play the conversation'}</button>
@@ -268,7 +286,7 @@ ${c.hint?`<p>Say one of these, or tap to use it.</p>${list(hints(c),'use')}`:''}
 const v=c.log.filter(x=>x.via==='voice'),good=v.filter(x=>x.ok&&!x.wrong).length;
 return `<h2>How it went</h2><div class="goal"><b>You can now:</b> ${C.can}${c.log.some(x=>x.rescue)?', ask someone to slow down':''} and cope when the plan changes.</div>
 ${v.length?`<p><b>Speech check:</b> ${C.host} understood ${good} of ${v.length} spoken ${v.length===1?'try':'tries'}.</p>`:''}
-${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to staff or drivers.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
+${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.note?x.note:x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to people you don\'t know.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
 <button class="go" data-a="start">${C.again}</button>${pantry()}<button data-a="reset" style="justify-self:start">Start this place over</button>`},
 ()=>{const d=DRILLS[S.g];if(!d)return `<h2>You can build your own now</h2><p>${C.grammar.length} patterns, ${DRILLS.length} sentences. Try one of them on ${C.host}, such as <span class="ko" lang="ko">${C.tryIt}</span>.</p><div class="row"><button class="go" data-a="step" data-v="2">Next: catch the questions</button><button data-a="regram">Practise again</button></div>${pantry()}`;
 const full=S.put.length===d.ans.length,ok=full&&isRight(S.put,d.ans);
@@ -330,7 +348,7 @@ function start(){const o=C.talk.newOrder(C.twists[S.plays%3],S.plays);S.plays++;
 async function respond(text,via){
   const c=S.conv;if(!text.trim()||!c||c.st==='end')return;hush();note();
   const r=C.talk.answer(c.o,c.st,text),before={o:c.o,st:c.st,miss:c.miss};
-  c.log.push({st:c.st,enq:C.talk.line(c.o,c.st)[1],text,via,ok:r.ok,rescue:r.rescue,casual:r.casual});
+  c.log.push({st:c.st,enq:C.talk.line(c.o,c.st)[1],text,via,ok:r.ok,rescue:r.rescue,casual:r.casual,note:r.note});
   c.last=text;c.via=via;c.prev=before;
   if(r.rescue){c.text=true;if(r.meaning)c.en=true;face('happy');return ask('slow')}
   if(!r.ok){c.miss++;if(c.miss>1)c.hint=true;const me=++run;face('confused');render();
@@ -339,8 +357,9 @@ async function respond(text,via){
   if(via!=='tap')for(const[n,x]of PATTERNS)if(x.test(text)&&!P.used.includes(n)){P.used.push(n);(c.found??=[]).push(n)}
   c.o=r.o;c.st=C.talk.nextState(r.o);c.miss=0;c.text=c.en=c.hint=false;
   if(c.st==='end')stamp(3);
-  if(r.reply){const me=++run;face('happy');render();bubble(...r.reply);await say(r.reply[0]);if(me!==run)return}
-  ask();
+  if(r.note)c.text=true;
+  if(r.reply){const me=++run;face(r.note?'confused':'happy');render();bubble(...r.reply);await say(r.reply[0]);if(me!==run)return}
+  ask(r.note?'slow':undefined);
 }
 function listen(){
   if(listening){rec?.stop();return}

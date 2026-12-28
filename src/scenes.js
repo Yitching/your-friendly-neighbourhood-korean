@@ -1,6 +1,6 @@
-// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js and restaurant.js.
+// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js, restaurant.js and street.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
-if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js');
+if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js'), STREET = require('./street.js');
 const SCENES = {
 cafe: {
 name: 'Café', host: 'Rabbit', who: 'r', talk: CAFE, twists: ['ice', 'small', 'wait'], sorry: ['ice', 'small', 'wait'],
@@ -144,6 +144,44 @@ grammar: [
 ['Enjoy your meal',['맛있게','드세요'],'먹으세요','먹다 has its own respectful word, 드시다, so staff say 드세요.']]}],
 pantry: ['을/를', '안 + verb', '-고 싶어요', '-(으)세요'],
 },
+street: {
+name: 'Street', host: 'Jindo', who: 'j', talk: STREET, twists: ['closed', 'far', 'together'], sorry: ['closed', 'far'],
+hello: ['안녕하세요!', 'Hello!'], bye: ['화이팅!', 'You can do it!'],
+listen: 'Otter needs the toilet', listenQ: 'Jindo helps visitors find their way. Where is the toilet?',
+quiz: ['Next to the bank, one minute on foot', 'Next to the pharmacy, one minute on foot', 'Next to the bank, ten minutes on foot'],
+goal: 'ask the way to Gyeongbokgung Palace, and follow the directions', turn: 'Your turn to ask the way', begin: 'Walk up to Jindo', again: 'Ask again with a new surprise',
+done: 'You found your way in Korean', left: 'You walked on, but Jindo understood you perfectly.', can: 'ask where something is, follow directions, say what you have to do', tryIt: '화장실 어디예요?',
+dialog: [['j','안녕하세요. 뭐 도와드릴까요?','Hello. How can I help you?'],['o','화장실 어디예요?','Where is the toilet?'],['j','쭉 가면 은행이 있어요. 은행 옆에 있어요.',"If you go straight, there's a bank. It's next to the bank."],['o','멀어요?','Is it far?'],['j','아니요, 걸어서 일 분이에요.',"No, it's one minute on foot."],['o','감사합니다!','Thank you!'],['j','네, 조심히 가세요!','Okay, take care on your way!']],
+phrases: [['경복궁 어디예요?','gyeong-bok-kkung eo-di-ye-yo','Where is Gyeongbokgung Palace?'],['어떻게 가야 돼요?','eo-tteo-ke ga-ya dwae-yo','How do I get there?'],['걸어서 갈 수 있어요?','geo-reo-seo gal ssu i-sseo-yo','Can I walk there?'],['길을 잃었어요','gi-reul i-reo-sseo-yo',"I'm lost"],['천천히 다시 말해 주세요','cheon-cheon-hi da-si mal-hae ju-se-yo','Please say that again slowly (your rescue phrase)']],
+parts: [[['경복궁','Gyeongbokgung, the big palace in Seoul'],['어디','where'],['예요?','is it?']],
+[['어떻게','how'],['가야','have to go, from 가다'],['돼요?','finishes "have to"']],
+[['걸어서','on foot, from 걷다'],['갈 수','able to go'],['있어요?','is it possible?']],
+[['길을','길 "way, road" + 을'],['잃었어요','lost, from 잃다']],
+[['천천히','slowly'],['다시','again'],['말해 주세요','please say it']]],
+questions: [['뭐 도와드릴까요?','How can I help you?',['What are you looking at?','Where are you from?']],['쭉 가면 왼쪽에 있어요.',"Go straight, and it's on the left",["Go straight, and it's on the right",'Turn left, then go straight']],['교통카드 있으세요?','Do you have a transit card?',['Do you have a map?','Do you have a credit card?']],['같이 갈까요?','Shall we go together?',['Shall I call a taxi?','Are you going alone?']],['어디에서 배우셨어요?','Where did you learn it?',['Where did you buy it?','Where are you staying?']]],
+grammar: [
+{name:'Asking where it is',form:'noun + 예요 / 이에요',why:'예요 and 이에요 both mean "is". Use 예요 after a vowel and 이에요 after a consonant. 어디 (where) ends in a vowel, so "where is it?" is 어디예요?',d:[
+['Where is the toilet?',['화장실','어디예요?'],'어디이에요?','어디 ends in a vowel, so it takes 예요.'],
+['Where am I?',['여기','+가','어디예요?'],'+이','Literally "where is here?" 여기 ends in a vowel, so it takes 가.'],
+["It's a pharmacy",['약국','+이에요'],'+예요','약국 ends in the consonant ㄱ, so it takes 이에요.'],
+["It's my friend",['제 친구','+예요'],'+이에요','친구 ends in a vowel, so it takes 예요.']]},
+{name:'In, on, to and at a time',form:'place or time + 에',why:'에 marks where something is, where you are going, or when. Save 에서 for doing something in a place, or coming from it, as in the taxi.',d:[
+["It's on the left",['왼쪽','+에','있어요'],'+에서','Something simply being there takes 에.'],
+["I'm going to Gyeongbokgung",['경복궁','+에','가요'],'+에서','Where you are going takes 에. 에서 would mean you are coming from there.'],
+['What time does it close?',['몇 시','+에','닫아요?'],'+에서','Times take 에 as well.'],
+["It's next to the bank",['은행','옆','+에','있어요'],'+에서','옆 (beside) goes after the noun: bank, beside, at.']]},
+{name:'If and when',form:'verb + -(으)면',why:'-(으)면 means "if" or "when". Drop 다. Add 면 after a vowel or ㄹ, or 으면 after another consonant. Directions are full of it: 쭉 가면 is "if you go straight".',d:[
+["If you go straight, there's a bank",['쭉','가면','은행이','있어요'],'가으면','가 ends in a vowel, so it takes 면.'],
+["If you cross the road, it's right in front",['길을','건너면','바로 앞에','있어요'],'건너으면','건너 ends in a vowel, so it takes 면.'],
+["If it's far, I'll take a taxi",['멀면','택시를','탈게요'],'멀으면','멀 ends in ㄹ, so it takes 면 with no 으.'],
+["If you have time, let's go together",['시간이','있으면','같이','가요'],'있면','있 ends in a consonant, so it takes 으면.']]},
+{name:'What you have to do',form:'verb + -아/어야 돼요',why:'This means "have to". It uses the same verb form as 주세요: 기다려 주세요 (please wait) → 기다려야 돼요 (I have to wait).',d:[
+['I have to take the bus',['버스를','타야','돼요'],'타다','타다 → 타 + 야. The ㅏ is already there.'],
+['Where do I have to go?',['어디로','가야','돼요?'],'가어야','가 already ends in ㅏ, so just add 야.'],
+['I have to get off here',['여기서','내려야','돼요'],'내리야','내리 + 어야 squeezes together into 내려야.'],
+['I have to wait ten minutes',['십 분','기다려야','돼요'],'기다리야','기다리 + 어야 squeezes together into 기다려야.']]}],
+pantry: ['어디예요?', '에', '-(으)면', '-아/어야 돼요'],
+},
 };
 // Two things joined with 하고 can go in either order.
 const isRight = (put, ans) => {
@@ -156,5 +194,6 @@ const joinTiles = a => a.reduce((s, x) => x[0] === '+' ? s + x.slice(1) : s ? s 
 const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세|네)\s*잔/], ['-(으)ㄴ + noun', /(작은|큰|따뜻한|차가운)\s*[가-힣]/], ['(으)로', /[가-힣]로\s*(주세요|할게요|부탁|가)/], ['-(으)ㄹ게요', /[가-힣]게요/],
   ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/],
   ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/],
-  ['을/를', /[가-힣](을|를)\s*[가-힣]/], ['안 + verb', /(^|\s)안\s?(매|맵|시켰|시킬|먹|가|돼|필요)/], ['-고 싶어요', /고\s*싶어요/], ['-(으)세요', /(드|계|앉으|받으|가|오|기다리)세요/]];
+  ['을/를', /[가-힣](을|를)\s*[가-힣]/], ['안 + verb', /(^|\s)안\s?(매|맵|시켰|시킬|먹|가|돼|필요)/], ['-고 싶어요', /고\s*싶어요/], ['-(으)세요', /(드|계|앉으|받으|가|오|기다리)세요/],
+  ['어디예요?', /어디\s*(예요|에요|있어요|에 있어요)/], ['에', /[가-힣]에\s*(가|갈|있|닫|열)/], ['-(으)면', /(가|타|건너|내리|돌|으|하|멀)면(\s|$)/], ['-아/어야 돼요', /야\s*(돼|되|해)요?/]];
 if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };

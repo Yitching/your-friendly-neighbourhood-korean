@@ -1,6 +1,6 @@
 // Lists every line the app can speak, straight from the lesson content, so audio never drifts from the text.
 // Audio files are numbered by position here: only ever add new stops at the end.
-const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),F=require('./restaurant.js'),{SCENES,joinTiles}=require('./scenes.js');
+const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),F=require('./restaurant.js'),R=require('./street.js'),{SCENES,joinTiles}=require('./scenes.js');
 function stop(c,extra){
   const host=new Set(extra.slice(0,2)),otter=new Set();
   c.dialog.forEach(d=>(d[0]==='o'?otter:host).add(d[1]));c.phrases.forEach(p=>host.add(p[0]));c.questions.forEach(q=>host.add(q[0]));c.grammar.forEach(g=>g.d.forEach(d=>host.add(joinTiles(d[1]))));
@@ -24,8 +24,12 @@ const food=['네? 다시 한번 말씀해 주세요.','어서 오세요. 몇 분
 for(const x of[{},{nudge:1},{left:1},{dishes:[['냉면',1]]},{dishes:[['냉면',1],['떡볶이',1]]}])for(const st of['people','wait','order','min','spicy','more','mixup','banchan','enjoy','bye','end'])food.push(F.line({dishes:[],...x},st)[0]);
 const all1=Object.keys(F.DISHES).flatMap(k=>[[k,1],[k,2]]);
 for(const x of all1)for(const y of[null,...all1])if(!y||y[0]!==x[0])food.push(F.line({dishes:y?[x,y]:[x]},'pay')[0]);
-// Replies are written in restaurant.js as reply = ['Korean', 'English'].
-for(const m of require('fs').readFileSync(__dirname+'/restaurant.js','utf8').split('const HINTS')[0].matchAll(/(?:reply = |\? |: )\['([^']+)', ["']/g))food.push(m[1]);
-const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store),...stop(SCENES.food,food)];
+// Replies are written in the logic files as reply = ['Korean', 'English'].
+const replies=f=>[...require('fs').readFileSync(__dirname+'/'+f,'utf8').split('function answer')[1].split('const HINTS')[0].matchAll(/(?:reply = |reply: |walk = |\? |: |\()\(?\[?'([^']*[가-힣][^']*)', ["']/g)].map(m=>m[1]);
+food.push(...replies('restaurant.js'));
+const street=['네? 다시 한번 말씀해 주세요.','안녕하세요. 뭐 도와드릴까요?'];
+for(const x of[{},{lost:1},{left:1},{way:1},{way:2}])for(const st of['place','way','check','closed','far','together','praise','more','bye','end'])street.push(R.line(x,st)[0]);
+street.push(...replies('street.js'));
+const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store),...stop(SCENES.food,food),...stop(SCENES.street,street)];
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

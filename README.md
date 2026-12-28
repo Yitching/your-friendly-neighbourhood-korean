@@ -1,6 +1,6 @@
 # Your friendly neighbourhood Korean
 
-Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store and eat at Grandma Bear's restaurant.
+Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store, eat at Grandma Bear's restaurant and ask Jindo for directions.
 
 **Open the app:** https://your-friendly-neighbourhood-korean.vercel.app
 
@@ -21,7 +21,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 ## Working on it
 - `src/page.html`: the page, its artwork and styles
 - `src/scenes.js`: the lesson content for each place
-- `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`: how each character understands you
+- `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
 - `src/lines.js`: lists every line that needs audio
 - `voice/`: makes the Korean audio

@@ -49,6 +49,17 @@ f('mixup',['바나나','세 명','냉면 하나 주세요','없어요','감사�
 for(const tw of['mixup','two','wait'])for(const i of[0,1]){let o=F.newOrder(tw),n=0;while(F.nextState(o)!=='end'&&n++<20){const s=F.nextState(o),k=s==='order'&&n>3?0:i,r=F.answer(o,s,F.HINTS[s][k][0]);a(r.ok&&!r.rescue,s+i);a(F.TIPS[s]);o=r.o}a(n<20,tw+i)}
 console.log('restaurant ok');
 
+// ---- street ----
+const R=require('./street.js');
+function askway(tw,n,says){let o=R.newOrder(tw,n),path=[];for(const s of says){const st=R.nextState(o);heard(R.line(o,st));const r=R.answer(o,st,s);heard(r.reply);path.push(st+(r.rescue?'?':r.note?'~':r.ok?'':'!'));o=r.o}return path.join(' ')+' > '+R.nextState(o)}
+const w=(tw,n,says,want)=>a.equal(askway(tw,n,says),want);
+w('closed',0,['경복궁 어디예요?','네, 감사합니다','오른쪽으로 가야 돼요','천천히 다시 말해 주세요','왼쪽으로 가면 돼요?','그럼 내일 갈게요','앱으로 배웠어요','몇 시에 닫아요?','아니요, 없어요','감사합니다'],'place way check~ way? way closed praise more more bye > end');
+w('far',1,['길을 잃었어요','경복궁에 가고 싶어요','걸어서 갈 수 있어요?','네','은행','뭐라고 하셨어요?','네','오른쪽이요','아니요, 없어요'],'place place way way check! check? way check far > praise');
+w('closed',2,['화장실이 어디예요?','네','횡단보도를 건너야 돼요','아니요 괜찮아요','아니에요'],'place way check together praise > more');
+w('far',0,['바나나','에펠탑 어디예요?','약국 어디 있어요?','멀어요?','네'],'place! place place way way > check');
+for(const tw of['closed','far','together'])for(const n of[0,1,2,3])for(const i of[0,1]){let o=R.newOrder(tw,n),k=0;while(R.nextState(o)!=='end'&&k++<20){const s=R.nextState(o),h=R.hints(o,s),j=['way','more'].includes(s)&&k>4+i?s==='way'?0:1:i,r=R.answer(o,s,(h[j]||h[0])[0]);a(r.ok&&!r.rescue&&!r.note,s+i);a(R.TIPS[s]);o=r.o}a(k<20,tw+n+i)}
+console.log('street ok');
+
 // ---- review ----
 const V=require('./review.js'),{SCENES:SC}=require('./scenes.js'),blank=()=>({at:Object.fromEntries(Object.keys(SC).map(k=>[k,{g:0,done:[]}])),rev:{}});
 {const P=blank();a.equal(V.due(P,SC,100).length,0);P.at.cafe.g=12;P.at.taxi.g=4;P.at.taxi.done=[2];

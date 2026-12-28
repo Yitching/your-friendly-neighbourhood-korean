@@ -11,8 +11,8 @@ for i,who,text,k,v in jobs:
     f=f'{H}/docs/audio/{k}{i}.mp3'
     if os.path.exists(f):continue
     best=None
-    for ease in(1,.92,.85,.8): # fast short lines can lose their ending, so ease off if a clip isn't understood
-        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',{'r':1,'o':8,'t':7,'p':4,'b':2}[who],v*ease,10)
+    for ease in(1,.92,.85,.8,1.1,1.15,.75,.7): # fast short lines can lose their ending, so ease off if a clip isn't understood
+        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',{'r':1,'o':8,'t':7,'p':4,'b':2,'j':5}[who],v*ease,10)
         loud=np.where(np.abs(a)>.01)[0];a=a[max(0,loud[0]-sr//30):loud[-1]+sr//10].copy()
         n0=sr//100;a[:n0]*=np.linspace(0,1,n0);a[-n0:]*=np.linspace(1,0,n0)
         act=a[np.abs(a)>.02];a*=min(.12/np.sqrt((act**2).mean()),.89/np.abs(a).max())
