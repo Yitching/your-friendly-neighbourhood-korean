@@ -123,4 +123,5 @@ const TIPS = {
   pay: ['카드로 할게요', 'Or hand the card over and say 여기요.'],
   receipt: ['버려 주세요', '"Please throw it away." A very common answer.'],
 };
-if (typeof module !== 'undefined') module.exports = { parse, won, price, newOrder, nextState, line, answer, HINTS };
+const CAFE = { newOrder, nextState, line, answer, HINTS, TIPS };
+if (typeof module !== 'undefined') module.exports = { parse, won, price, newOrder, nextState, line, answer, HINTS, CAFE };

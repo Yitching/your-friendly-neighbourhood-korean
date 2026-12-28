@@ -1,6 +1,7 @@
 // Builds docs/ (the installable web app that gets deployed) and artifact/ (single-page version) from src/.
 const fs=require('fs'),p=f=>__dirname+'/'+f,rd=f=>fs.readFileSync(p(f),'utf8');
-const base=rd('src/page.html').replace('/*LOGIC*/',()=>rd('src/logic.js').replace(/if \(typeof module.*\n/,'')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
+const plain=f=>rd(f).replace(/^if \(typeof (module|require).*\n/gm,'');
+const base=rd('src/page.html').replace('/*LOGIC*/',()=>['src/logic.js','src/taxi.js','src/scenes.js'].map(plain).join('\n')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
 const head='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffc4cc"><meta name="apple-mobile-web-app-title" content="Dongne">';
 const pwa=`let ask1;const ib=$('install');
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -16,7 +17,7 @@ fs.writeFileSync(p('artifact/audio.json'),JSON.stringify(Object.fromEntries(fs.r
 const PACK="(cache.pack??=fetch('audio.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete cache.pack;throw e})).then(p=>Uint8Array.from(atob(p[f]),c=>c.charCodeAt(0)).buffer)";
 fs.writeFileSync(p('artifact/index.html'),base.replace(FET,()=>PACK).replace('<!--HEAD-->','').replace('/*PWA*/',''));
 fs.writeFileSync(p('docs/index.html'),base.replace('<!--HEAD-->',head).replace('/*PWA*/',()=>pwa));
-fs.writeFileSync(p('docs/manifest.webmanifest'),JSON.stringify({id:'./',name:'Dongne: Korean café',short_name:'Dongne',description:'Learn Korean by using it in real situations.',start_url:'./',scope:'./',display:'standalone',background_color:'#fff6f3',theme_color:'#ffc4cc',icons:[192,512].flatMap(n=>['any','maskable'].map(purpose=>({src:`icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png',purpose})))},null,1));
+fs.writeFileSync(p('docs/manifest.webmanifest'),JSON.stringify({id:'./',name:'Dongne: speak Korean',short_name:'Dongne',description:'Learn Korean by using it in real situations.',start_url:'./',scope:'./',display:'standalone',background_color:'#fff6f3',theme_color:'#ffc4cc',icons:[192,512].flatMap(n=>['any','maskable'].map(purpose=>({src:`icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png',purpose})))},null,1));
 const files=['./','manifest.webmanifest','icon-192.png','icon-512.png',...fs.readdirSync(p('docs/audio')).map(f=>'audio/'+f)];
 const h=require('crypto').createHash('sha1');for(const f of files)h.update(fs.readFileSync(p('docs/'+(f==='./'?'index.html':f))));
 fs.writeFileSync(p('docs/sw.js'),`// Saves the whole app on first visit so it opens offline. Built by build.js.

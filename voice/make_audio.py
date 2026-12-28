@@ -1,7 +1,7 @@
 # Usage: MODELS=/path/to/models python3 voice/make_audio.py [WORKER WORKERS]
 # Voices every line the app speaks and checks each clip with two speech recognisers.
-# Files are numbered by position in src/lines.js, so if lines are added or reordered,
-# delete docs/audio/*.mp3 and make them all again, then run node build.js.
+# Files are numbered by position in src/lines.js, so add new places
+# at the end. Only missing files are made. Afterwards, run node build.js.
 import sys,json,subprocess,os,numpy as np
 from models import *
 w,W=map(int,sys.argv[1:3] or (0,1));H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +12,7 @@ for i,who,text,k,v in jobs:
     if os.path.exists(f):continue
     best=None
     for _ in range(3):
-        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',1 if who=='r' else 8,v,10)
+        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',{'r':1,'o':8,'t':7}[who],v,10)
         loud=np.where(np.abs(a)>.01)[0];a=a[max(0,loud[0]-sr//30):loud[-1]+sr//10].copy()
         n0=sr//100;a[:n0]*=np.linspace(0,1,n0);a[-n0:]*=np.linspace(1,0,n0)
         act=a[np.abs(a)>.02];a*=min(.12/np.sqrt((act**2).mean()),.89/np.abs(a).max())

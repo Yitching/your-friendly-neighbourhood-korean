@@ -11,3 +11,22 @@ for(const tw of['ice','small','wait']){for(const i of[0,1]){let o=L.newOrder(tw)
 a.equal(L.won(4500),'사천오백 원');a.equal(L.won(5000),'오천 원');a.equal(L.won(11000),'만천 원');
 a(L.parse('아메리카노 줘').casual);a(!L.parse('가져갈게요').casual);
 console.log('logic ok');
+
+// ---- taxi ----
+const T=require('./taxi.js');
+function ride(tw,plays,says){let o=T.newOrder(tw,plays),path=[];for(const s of says){const st=T.nextState(o),r=T.answer(o,st,s);path.push(st+(r.rescue?'?':r.ok?'':'!'));o=r.o}return path.join(' ')+' > '+T.nextState(o)}
+const q=(tw,n,says,want)=>a.equal(ride(tw,n,says),want);
+q('detour',0,['서울역으로 가 주세요','1번 출구로 가 주세요','싱가포르에서 왔어요.','네, 괜찮아요','여기서 세워 주세요','카드로 할게요','아니요 괜찮아요'],'dest exit from detour stop pay receipt > end');
+q('cash',1,['서울역 삼 번 출구로 가 주세요','이번이 처음이에요','저기 앞에서요','카드요','아니요, 없어요','네','네'],'dest first stop pay cash atm receipt > end');
+q('uturn',1,['경복궁이요','강남이요','천천히 가 주세요','다시 말해 주세요','바나나','십일 번이요','아니요, 두 번째예요','아니요, 여기서 내릴게요','현금이요'],'dest dest exit exit? exit! exit first uturn pay > receipt');
+q('cash',0,['홍대','아무 데나 괜찮아요','여기서 내릴게요','현금으로 할게요'],'dest exit from pay > receipt');
+q('detour',0,['명동','2번','아니 강남으로 가 주세요'],'dest exit from > exit');
+for(const tw of['detour','cash','uturn'])for(const pl of[0,1])for(const i of[0,1]){let o=T.newOrder(tw,pl),n=0;while(T.nextState(o)!=='end'&&n++<15){const s=T.nextState(o),r=T.answer(o,s,T.HINTS[s][i][0]);a(r.ok&&!r.rescue,s+i);a(T.TIPS[s]);o=r.o}a(n<15)}
+q('detour',0,['서울역','일본 출구로 가 주세요','일본에서 왔어요'],'dest exit from > detour');
+console.log('taxi ok');
+
+// ---- every line needs its three audio files, and every tile set needs unique tiles ----
+const fs=require('fs'),lines=require('./lines.js'),{SCENES}=require('./scenes.js');
+lines.forEach((l,i)=>{for(const k of'snf')a(fs.existsSync(`${__dirname}/../docs/audio/${k}${i}.mp3`),`no audio ${k}${i}: ${l[1]}`)});
+for(const c of Object.values(SCENES))for(const g of c.grammar)for(const d of g.d)a.equal(new Set([...d[1],d[2]]).size,d[1].length+1,d[0]);
+console.log('audio ok');
