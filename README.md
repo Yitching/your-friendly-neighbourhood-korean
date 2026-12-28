@@ -2,6 +2,8 @@
 
 Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. The first stop is Dongne café, run by Rabbit.
 
+**Open the app:** https://your-friendly-neighbourhood-korean.vercel.app
+
 To install it, use Chrome or Edge and choose "Install Dongne on this device". On an iPhone, open it in Safari and use Share, then Add to Home Screen.
 
 ## How a mission works
