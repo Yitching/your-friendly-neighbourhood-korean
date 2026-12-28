@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dongne: speak Korean</title><!--HEAD-->
-<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi, a penguin's convenience store, a grandma bear's restaurant and a street guide dog. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop, eat out or ask the way by speaking, typing or tapping, with a surprise. A review mode brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
+<meta name="claude:search" content="A playable Korean speaking lesson set in a cute neighbourhood with a rabbit's café, a tiger's taxi, a penguin's convenience store, a grandma bear's restaurant, a street guide dog and a cat who becomes your friend. You eavesdrop on an order, take five phrases apart, build your own with grammar tiles, catch real staff questions by ear, then order a coffee, direct a taxi, shop, eat out or ask the way by speaking, typing or tapping, with a surprise. There's also Hangul reading, number and listening games, a phrasebook, a grammar guide, and a review mode that brings older sentences back over days, like flashcards. Language learning game, café roleplay, Duolingo alternative prototype.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,14 @@ h1,h2,button,.ko{font-family:Jua,"Nanum Gothic",sans-serif;font-weight:400}
 h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1}
 #app{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
 #scene{position:relative;background:var(--pink);height:100vh;position:sticky;top:0;overflow:hidden}
-#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}#scene.store{background:#cfe9f2}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}.due{display:inline-block;background:var(--red);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;margin-left:4px;font-size:14px;text-align:center}.card[hidden]{display:none}#scene.food{background:#ecc58f}#scene.street{background:#bfe3ee}.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:10px;align-items:center}.bars i{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.bars i b{display:block;height:100%;background:var(--red);border-radius:9px}
+#scene svg{width:100%;height:100%;display:block}#scene svg[hidden]{display:none}#scene.taxi{background:#f6a43c}#scene.store{background:#cfe9f2}.talking .road,.happy .road{animation:road 1s linear infinite}@keyframes road{to{stroke-dashoffset:-60}}.due{display:inline-block;background:var(--red);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;margin-left:4px;font-size:14px;text-align:center}.card[hidden]{display:none}#scene.food{background:#ecc58f}#scene.street{background:#bfe3ee}.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:10px;align-items:center}.bars i{height:18px;border-radius:9px;background:var(--soft);overflow:hidden}.bars i b{display:block;height:100%;background:var(--red);border-radius:9px}#scene.river{background:#ffcfae}
+.face{width:84px;height:84px}.face.off{opacity:.45;filter:grayscale(1)}.town,.tools,.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}.town button,.tools button,.letters button{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;padding:12px 8px}.tools button{justify-items:start;text-align:left;padding:12px 16px}.town b,.tools b{font-weight:400;font-size:19px}small{font:14px/1.4 "Nanum Gothic",sans-serif}.town .gold{background:var(--butter)}.big{font-size:34px;line-height:1.2}
+.week{display:flex;gap:6px}.week span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px dashed #c98a97;font-size:14px}.week .got{background:var(--red);color:#fff;border:2px solid var(--ink)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}.goals li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center}.goals svg{width:32px;height:32px;display:block}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%}.ex .ko{font-size:19px;display:block}.ex small{display:block}.guide{display:grid;gap:8px}details{background:var(--soft);border-radius:18px;padding:4px 16px}details[open]{padding-bottom:14px}details .ex{margin-top:8px}summary{cursor:pointer;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 0;list-style:none}summary::-webkit-details-marker{display:none}summary .ko{font-size:19px}summary small{grid-column:2}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#fff}.dot.got{background:var(--butter)}.dot.used{background:var(--red)}summary:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.book{display:grid;gap:10px;margin-top:8px}.book>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.book button:not(.ex){font:800 14px "Nanum Gothic",sans-serif;padding:8px 12px}.chip{font:800 14px "Nanum Gothic",sans-serif;min-height:44px;padding:6px 12px}#find{width:100%}
+.sign{font:46px/1.2 Jua,sans-serif;background:#2f7a55;color:#fff;border-radius:18px;padding:26px 16px;text-align:center}textarea{width:100%;font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;word-break:break-all;resize:vertical}
+dialog{border:3px solid var(--ink);border-radius:28px;background:var(--milk);color:var(--ink);width:min(720px,92vw);padding:32px 24px;text-align:center}dialog::backdrop{background:#4b1a2acc}dialog .ko{font-size:clamp(38px,9vw,72px);line-height:1.2;margin-bottom:14px}dialog .row{justify-content:center;margin-top:24px}
 #stops button{font:800 15px "Nanum Gothic",sans-serif;padding:6px 14px;min-height:44px}
 #bub{position:absolute;left:16px;right:16px;bottom:22px;margin:auto;max-width:440px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:12px 18px;text-align:center}
 #bub:before{content:"";position:absolute;top:-13px;left:50%;width:20px;height:20px;background:#fff;border:solid var(--ink);border-width:3px 0 0 3px;transform:translateX(-50%) rotate(45deg)}
@@ -45,9 +52,9 @@ form{display:flex;gap:8px}input{flex:1;font:16px "Nanum Gothic",sans-serif;color
 .rev{display:grid;gap:14px}.rev>div{border-bottom:2px dashed #e9aab3;padding-bottom:14px}.rev .ko{font-size:19px}
 .parts{display:grid;gap:4px;background:var(--soft);border-radius:18px;padding:12px 16px}.parts p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}.parts b,.goal .ko{font-size:19px;font-weight:400}
 .tray{font:28px/1.3 Jua,sans-serif;border:2.5px dashed var(--ink);border-radius:18px;padding:14px 16px;text-align:center}.tray.yes{background:var(--butter);border-style:solid}.tray.nope{background:var(--soft)}
-button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h3{margin:10px 0 0;font-size:22px;font-weight:400}
+button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h3{margin:10px 0 0;font-size:24px;font-family:Jua,"Nanum Gothic",sans-serif;font-weight:400}
 .map{display:grid;gap:12px}.map p{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.map span{border:2px dashed #c98a97;border-radius:12px;padding:3px 10px;font-size:15px}.map .used{background:var(--red);color:#fff;border:2px solid var(--ink)}.map .got{background:var(--butter);border:2px solid var(--ink)}
-.vo{display:flex;gap:10px;align-items:center}.vo[hidden]{display:none}select{flex:1;font:16px "Nanum Gothic",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;min-height:46px;padding:8px 12px}select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.vo{display:flex;gap:10px;align-items:center}.vo[hidden],#speeds[hidden]{display:none}a{color:#b01f3b}select{flex:1;font:16px "Nanum Gothic",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;min-height:46px;padding:8px 12px}select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #note{font-size:14px;min-height:21px}
 .ears{animation:ear 5s infinite;transform-origin:300px 200px}@keyframes ear{0%,90%,100%{transform:none}95%{transform:rotate(2deg)}}
 .head{transition:transform .3s;transform-origin:300px 330px}
@@ -56,7 +63,7 @@ button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h
 .sweat{display:none}.sorry .sweat{display:block}
 .talking .mouth{animation:m .24s infinite alternate;transform-origin:300px 302px}@keyframes m{to{transform:scaleY(2.4)}}
 .otter,.cup{display:none}.with .otter,.served .cup{display:block}
-@media(max-width:760px){header{gap:8px}.top{width:100%}.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stops{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none;width:calc(100% + 32px);flex:none}#stops button{flex:none}#panel{gap:14px;padding-top:12px}#app{grid-template-columns:minmax(0,1fr)}#scene{height:330px;position:relative}#bub{bottom:12px}#bub .ko{font-size:18px}h2{font-size:28px}.card button{font-size:13px}}
+@media(max-width:760px){header{gap:8px}.top{width:100%}.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stops{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none;width:calc(100% + 32px);flex:none}#stops button{flex:none}#panel{gap:14px;padding-top:12px}#app{grid-template-columns:minmax(0,1fr)}#scene{height:330px;position:relative}#app.tool #scene{height:210px}#app.tool #bub{display:none}#bub{bottom:12px}#bub .ko{font-size:18px}h2{font-size:28px}.card button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><section id="scene" aria-label="Barista Rabbit's café">
@@ -162,9 +169,27 @@ button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h
 <path fill="#d92b4b" d="M186 520q0-166 114-166t114 166v160H186z"/><path fill="#b01f3b" d="M368 374q46 40 46 146v160h-54q30-190 8-306z"/><path fill="#fff6f3" d="M262 356l38 34 38-34-10-8h-56z"/><path stroke="#fff6f3" stroke-width="5" d="M300 390v290"/><g><rect x="326" y="428" width="50" height="34" rx="6" fill="#fff6f3"/><text x="351" y="452" text-anchor="middle" font-family="Jua,sans-serif" font-size="20" fill="#d92b4b">안내</text></g>
 <g class="cup"><g transform="rotate(-8 430 440)"><path fill="#fff6f3" d="M370 396l40-12 40 12 40-12v96l-40 12-40-12-40 12z"/><path fill="#e8dcd2" d="M410 384l40 12v96l-40-12z"/><path fill="none" stroke="#2f7a55" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12" d="M382 472q20-40 46-30t44-34"/><path fill="#d92b4b" d="M472 392q12 0 12 11 0 8-12 20-12-12-12-20 0-11 12-11z"/></g></g>
 <g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#8f5a45"/><circle cx="64" cy="398" r="12" fill="#6f4333"/><circle cx="186" cy="398" r="12" fill="#6f4333"/><path fill="#7a4a38" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
+</svg>
+<svg id="art-river" class="art idle" hidden viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#ffcfae" d="M-400-400h1400v1200H-400z"/><path fill="#ffb9a0" d="M-400 150h1400v200H-400z"/><circle cx="470" cy="150" r="46" fill="#fff1c9"/>
+<g fill="#c98a9b"><path d="M-400 236h60v-40h60v60h50v-90h54v70h70v-30h50v60h50v-84h46v54h40v-24h60v50h60v-70h40v50h60v-34h50v40h70v-60h50v60h60v-30h60v120H-400z"/><path d="M96 216q40-44 100 0z"/><path d="M142 196v-70h8v70zM136 142h20v18h-20zM145 98h2v30h-2z"/></g>
+<path fill="#7fb8cf" d="M-400 306h1400v110H-400z"/><path stroke="#a9d3e2" stroke-width="5" stroke-linecap="round" d="M20 336h70M150 364h50M430 350h80M520 384h60M40 392h60"/>
+<g fill="#8f6a86"><path d="M-400 276h1400v12H-400z"/><path d="M-20 288h14v40h-14zM96 288h14v40H96zM212 288h14v40h-14zM388 288h14v40h-14zM504 288h14v40h-14z"/></g>
+<path fill="#8cb37a" d="M-400 404q700-34 1400 0v400H-400z"/><path fill="#7aa268" d="M-400 470q700-30 1400 0v300H-400z"/>
+<g class="head"><path fill="#fff6f3" d="M206 236q-20-86 6-116 50 24 74 66z"/><path fill="#e08a3c" d="M394 236q20-86-6-116-50 24-74 66z"/><path fill="#f6b4b8" d="M220 204q-10-42 2-58 26 14 42 38z"/><path fill="#f6c9b2" d="M380 204q10-42-2-58-26 14-42 38z"/>
+<ellipse cx="300" cy="266" rx="108" ry="88" fill="#fff6f3"/><path fill="#e08a3c" d="M306 178q92 4 100 80-26 18-60 4-38-18-40-84z"/><path fill="#5b4650" d="M196 240q8-46 62-59 4 40-20 58-22 14-42 1z"/><path fill="#eddcd6" d="M396 290q-10 52-76 64-16 2-30 0 66-14 82-70z"/>
+<ellipse cx="228" cy="304" rx="16" ry="10" fill="#f8a9a6"/><ellipse cx="372" cy="304" rx="16" ry="10" fill="#f39a94"/><path fill="#e2677c" d="M290 286q10-7 20 0-2 10-10 11-8-1-10-11z"/><path fill="none" stroke="#c7aaa6" stroke-width="4" stroke-linecap="round" d="M176 280l34 6M174 306l36-2M424 280l-34 6M426 306l-36-2"/>
+<g class="f f-idle"><ellipse cx="258" cy="268" rx="10" ry="12" fill="#4b1a2a"/><ellipse cx="342" cy="268" rx="10" ry="12" fill="#4b1a2a"/><circle cx="261" cy="263" r="3.500" fill="#fff"/><circle cx="345" cy="263" r="3.500" fill="#fff"/></g>
+<g class="f f-happy" fill="none" stroke="#4b1a2a" stroke-width="6" stroke-linecap="round"><path d="M246 272q12-16 24 0M330 272q12-16 24 0"/></g>
+<g class="f f-conf"><circle cx="258" cy="270" r="8" fill="#4b1a2a"/><circle cx="342" cy="270" r="8" fill="#4b1a2a"/><path fill="none" stroke="#4b1a2a" stroke-width="5" stroke-linecap="round" d="M244 244l22-8M356 244l-22-8"/></g>
+<path class="mouth" fill="#8f1f38" d="M289 302q11 13 22 0z"/><path class="sweat" fill="#5fb4d6" d="M416 214q16 24 0 32-16-8 0-32z"/></g>
+<path fill="#4f9d8e" d="M184 520q0-168 116-168t116 168v160H184z"/><path fill="#3f8577" d="M370 374q46 40 46 146v160h-54q30-190 8-306z"/><path fill="#3f8577" d="M234 366q66 50 132 0l10 18q-76 62-152 0z"/><path stroke="#fff6f3" stroke-width="5" stroke-linecap="round" d="M280 408v44M320 408v44"/><path fill="#3f8577" d="M250 500h100v60H250z"/>
+<path fill="#e8546b" d="M-400 556h1400v240H-400z"/><path stroke="#fff6f3" stroke-width="10" d="M-400 580h1400M-400 612h1400"/>
+<g class="cup"><path fill="#fff6f3" d="M418 462h96l-12 94h-72z"/><path fill="#d92b4b" d="M421 486h90l-6 40h-78z"/><path fill="#ffe08a" d="M414 452h104v14H414z"/><path stroke="#8a5a34" stroke-width="7" stroke-linecap="round" d="M476 456l34-70M490 456l42-62"/><path stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" d="M440 436q-10-14 0-28M462 436q-10-14 0-28"/></g>
+<g class="otter"><path fill="#a9694f" d="M40 660q-10-190 84-196 96 6 86 196z"/><circle cx="125" cy="420" r="66" fill="#8f5a45"/><circle cx="64" cy="398" r="12" fill="#6f4333"/><circle cx="186" cy="398" r="12" fill="#6f4333"/><path fill="#7a4a38" d="M160 366q50 50 0 108 28-60 0-108z"/><path fill="#ffe08a" d="M66 474q60 26 120 0v22q-60 26-120 0z"/></g>
 </svg><div id="bub" aria-live="polite" hidden></div></section>
 <main id="panel"><header><div class="row top"><h1>Dongne</h1><nav class="row" id="stops" aria-label="Places"></nav></div><div class="row" id="speeds" role="group"></div></header>
-<nav class="card" id="card" aria-label="Mission steps"></nav><div id="body" style="display:grid;gap:16px"></div><label class="vo" hidden>Voice <select id="voice"></select></label><button id="install" hidden>Install Dongne on this device</button><p id="note" role="status"></p></main></div>
+<nav class="card" id="card" aria-label="Mission steps"></nav><div id="body" style="display:grid;gap:16px"></div><label class="vo" hidden>Voice <select id="voice"></select></label><button id="install" hidden>Install Dongne on this device</button><p id="note" role="status"></p></main></div><dialog id="poster" aria-label="Phrase to show"><div id="postertext"></div><div class="row"><button class="go" data-a="posterplay">Play it</button><button data-a="posteroff">Close</button></div></dialog>
 <script>
 /*LOGIC*/
 </script>
@@ -182,7 +207,7 @@ const pantry=()=>{
   return `<h3 class="ko">Your grammar pantry</h3><p>A first route through TOPIK I grammar, by place. It isn't the full list yet. Yellow means you've built it. Red means you've also used it yourself in a conversation.</p><div class="map">${MAP.map(([n,a])=>`<div><b>${n}</b><p>${a.map(x=>`<span class="${P.used.includes(x)?'used':built.has(x)?'got':''}" lang="ko">${x}</span>`).join('')}</p></div>`).join('')}</div>`};
 const fresh=()=>({step:0,done:[],heard:[],shown:0,quiz:null,q:[0,1,2,3,4],pick:null,right:0,plays:0,conv:null,open:null,g:0,put:[]});
 function load(p){
-  P={at:'',speed:'normal',used:[],rev:{},mode:'',run:null,...p};const old=p?.at||{};P.at={};for(const k in SCENES)P.at[k]={...fresh(),...old[k]};
+  P={at:'',speed:'normal',used:[],rev:{},mode:'home',run:null,days:[],best:{},stars:[],...p};const old=p?.at||{};P.at={};for(const k in SCENES)P.at[k]={...fresh(),...old[k]};
   if(!SCENES[P.scene])P.scene='cafe';go(P.scene);
 }
 const go=k=>{P.scene=k;S=P.at[k];C=SCENES[k];DRILLS=drills(k)};
@@ -229,7 +254,7 @@ async function say(text,who=C.who,speed=P.speed){
   const rate=RATE[speed],me=run;let done=false;
   if(who!=='o')art().classList.add('talking');
   for(const x of sources()){
-    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery',p:'glassy',b:'buttery',j:'rounded'}[who]});done=true;break}
+    try{if(x.id==='built-in')await clip(text,who,speed);else if(x.v)await device(x.v,text,rate);else await tts.speak(text,{language:'ko',rate,voice:{r:'airy',o:'rounded',t:'buttery',p:'glassy',b:'buttery',j:'rounded',c:'airy'}[who]});done=true;break}
     catch{if(me!==run)return}
   }
   if(me!==run)return;
@@ -248,10 +273,10 @@ const bean=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="
 function save(){try{localStorage.setItem('dongne-progress',JSON.stringify(P))}catch{}}
 function chrome(){
   $('card').innerHTML=ORDER.map(i=>[STEPS[i],i]).map(([s,i])=>`<button data-a="step" data-v="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''} aria-label="${s}${S.done.includes(i)?', stamped':''}">${bean(S.done.includes(i))}${s}</button>`).join('');
-  const n=REVIEW.due(P,SCENES,REVIEW.today()).length,rev=P.mode==='review';
-  $('stops').innerHTML=Object.entries(SCENES).map(([k,c])=>`<button data-a="stop" data-v="${k}" class="${k===P.scene&&!rev?'on':''}" ${k===P.scene&&!rev?'aria-current="page"':''}>${c.name}</button>`).join('')+`<button data-a="review" class="${rev?'on':''}" ${rev?'aria-current="page"':''}>Review${n?` <b class="due" aria-label="${n} due">${n}</b>`:''}</button>`;
-  $('card').hidden=rev;const nav=$('stops'),cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;
-  $('speeds').setAttribute('aria-label',C.host+"'s speaking speed");
+  const n=REVIEW.due(P,SCENES,REVIEW.today()).length,rev=P.mode==='review',any=!!P.mode,home=any&&!rev;
+  $('stops').innerHTML=`<button data-a="mode" data-v="home" class="${home?'on':''}" ${home?'aria-current="page"':''}>Home</button>`+Object.entries(SCENES).map(([k,c])=>`<button data-a="stop" data-v="${k}" class="${k===P.scene&&!any?'on':''}" ${k===P.scene&&!any?'aria-current="page"':''}>${c.name}</button>`).join('')+`<button data-a="review" class="${rev?'on':''}" ${rev?'aria-current="page"':''}>Review${n?` <b class="due" aria-label="${n} due">${n}</b>`:''}</button>`;
+  $('card').hidden=any;const nav=$('stops'),cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;
+  $('app').classList.toggle('tool',home&&P.mode!=='home');$('speeds').hidden=['home','backup','manners'].includes(P.mode);$('speeds').setAttribute('aria-label',C.host+"'s speaking speed");
   $('speeds').innerHTML=[['slow','Slow'],['normal','Normal'],['cafe','Real speed']].map(([k,n])=>`<button data-a="speed" data-v="${k}" class="${P.speed===k?'on':''}" aria-pressed="${P.speed===k}">${n}</button>`).join('');
 }
 const stamp=i=>{if(!S.done.includes(i))S.done.push(i)};
@@ -273,21 +298,21 @@ return `<h2>What is ${C.host} asking?</h2><p>No text this time. ${S.q.length} le
 ${S.pick?`<p>${S.pick===c[1]?'Caught it.':'Not this one. It will come back later.'} ${C.host} said:</p><p class="ko" lang="ko" style="font-size:22px">${c[0]}</p><button class="go" data-a="nextq">Next</button>`:''}`},
 ()=>{const c=S.conv;if(!c)return `<h2>${C.turn}</h2><div class="goal"><b>Your goal:</b> ${C.goal}. Something will go wrong, so stay flexible.</div>
 <p>Messy grammar is fine: if ${C.host} understands, it works. If you get lost, say <span class="ko" lang="ko">${C.phrases[4][0]}</span>. That counts in your favour.</p><button class="go" data-a="start">${C.begin}</button>`;
-if(c.st==='end')return `<h2>${c.o.left?'You left politely':C.done}</h2><p>${c.o.left?C.left:'And you handled the surprise.'}</p><button class="go" data-a="step" data-v="4">See how it went</button>`;
+if(c.st==='end')return `<h2>${c.o.left?'You left politely':C.done}</h2><p>${c.o.left?C.left:c.real?'No text, no hints, real speed. Your card on the Home screen is gold now.':'And you handled the surprise.'}</p><button class="go" data-a="step" data-v="4">See how it went</button>`;
 const mic=SR&&!micOff;
 return `<div class="goal"><b>Goal:</b> ${C.goal}</div>
 <div class="talk">${mic?micBtn():''}
 <p id="live">${listening?'Listening…':c.last?`${C.host} heard: <span class="ko" lang="ko">${esc(c.last)}</span>`:mic?'Tap the mic and answer in Korean':'Voice input isn\'t available here. Type or tap an answer, or open this page in Chrome to speak.'}</p></div>
 ${c.prev&&c.via==='voice'?'<button data-a="undo" style="justify-self:start">That\'s not what I said</button>':''}
 <form id="f"><input id="say" lang="ko" autocomplete="off" aria-label="Type your answer in Korean" placeholder="Or type in Korean"><button>Send</button></form>
-<div class="row ${c.miss>1?'wig':''}"><button data-a="repeat">Hear again</button><button data-a="text" class="${c.text?'on':''}">Korean text</button><button data-a="en" class="${c.en?'on':''}">English</button><button data-a="hint" class="${c.hint?'on':''}">Need a hand?</button></div>
-${c.hint?`<p>Say one of these, or tap to use it.</p>${list(hints(c),'use')}`:''}`},
+${c.real?`<div class="row"><button data-a="repeat">Hear again</button></div><p>Real life mode: no text and no hints. Asking them to repeat is always allowed.</p>${c.miss>2?'<button data-a="help" style="justify-self:start">I\'m stuck, turn help on</button>':''}`:`<div class="row ${c.miss>1?'wig':''}"><button data-a="repeat">Hear again</button><button data-a="text" class="${c.text?'on':''}">Korean text</button><button data-a="en" class="${c.en?'on':''}">English</button><button data-a="hint" class="${c.hint?'on':''}">Need a hand?</button></div>
+${c.hint?`<p>Say one of these, or tap to use it.</p>${list(hints(c),'use')}`:''}`}`},
 ()=>{const c=S.conv;if(!c||c.st!=='end')return `<h2>Nothing to replay yet</h2><p>Finish a conversation with ${C.host} and it will show up here.</p><button class="go" data-a="step" data-v="3">${C.begin}</button>`;
 const v=c.log.filter(x=>x.via==='voice'),good=v.filter(x=>x.ok&&!x.wrong).length;
 return `<h2>How it went</h2><div class="goal"><b>You can now:</b> ${C.can}${c.log.some(x=>x.rescue)?', ask someone to slow down':''} and cope when the plan changes.</div>
 ${v.length?`<p><b>Speech check:</b> ${C.host} understood ${good} of ${v.length} spoken ${v.length===1?'try':'tries'}.</p>`:''}
 ${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.note?x.note:x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to people you don\'t know.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
-<button class="go" data-a="start">${C.again}</button>${pantry()}<button data-a="reset" style="justify-self:start">Start this place over</button>`},
+<div class="row"><button class="go" data-a="start">${C.again}</button><button data-a="real">Real life mode: no help</button></div>${S.gold?'<p>You\'ve done this one with no help. That\'s the real thing.</p>':''}${pantry()}<button data-a="reset" style="justify-self:start">Start this place over</button>`},
 ()=>{const d=DRILLS[S.g];if(!d)return `<h2>You can build your own now</h2><p>${C.grammar.length} patterns, ${DRILLS.length} sentences. Try one of them on ${C.host}, such as <span class="ko" lang="ko">${C.tryIt}</span>.</p><div class="row"><button class="go" data-a="step" data-v="2">Next: catch the questions</button><button data-a="regram">Practise again</button></div>${pantry()}`;
 const full=S.put.length===d.ans.length,ok=full&&isRight(S.put,d.ans);
 return `<h2>${d.g.name}</h2><div class="goal"><b class="ko" lang="ko">${d.g.form}</b><p>${d.g.why}</p></div>
@@ -318,7 +343,7 @@ const rcard=()=>cards().get(P.run?.q[0]);
 function rmiss(){const R=P.run,id=R.q[0];if(!R.miss.includes(id)){R.miss.push(id);REVIEW.grade(P,id,false,REVIEW.today())}}
 function rwin(res){const R=P.run,c=rcard();R.res=res;
   if(res==='yes'&&!R.miss.includes(c.id))REVIEW.grade(P,c.id,true,REVIEW.today());
-  face(res==='yes'?'happy':'idle');render();hush();if(c.kind==='build')say(join(c.ans))}
+  if(res==='yes')tick('review');face(res==='yes'?'happy':'idle');render();hush();if(c.kind==='build')say(join(c.ans))}
 function rcheck(alts){const R=P.run,c=rcard();if(!R||!c||R.res)return;const hit=alts.find(a=>REVIEW.said(a,c.ans));
   if(hit)return rwin('yes');R.said=alts[0];R.tries++;if(R.tries>1)rmiss();face('confused');render()}
 function rgo(extra){const q=REVIEW.pick(P,SCENES,REVIEW.today(),extra);P.run={q,total:q.length,miss:[],put:[],said:'',res:'',tries:0,tiles:false};rshow1()}
@@ -326,10 +351,11 @@ function rshow1(){const c=rcard();if(c)go(c.scene);face('idle');note();render();
 
 function render(){
   if(P.mode==='review'&&P.run?.q.length&&!rcard())P.run=null;
-  chrome();$('body').innerHTML=P.mode==='review'?reviewView():VIEW[S.step]();
+  chrome();$('body').innerHTML=P.mode==='review'?reviewView():P.mode?MODES[P.mode]():VIEW[S.step]();
   for(const k in SCENES)$('art-'+k).toggleAttribute('hidden',k!==P.scene);$('scene').className=P.scene;$('scene').setAttribute('aria-label',C.host+', '+C.name);
-  const a=art().classList,c=S.conv;const rev=P.mode==='review';a.toggle('with',!rev&&S.step===0);a.toggle('served',!rev&&(S.step===3||S.step===4)&&c?.st==='end'&&!c.o.left);
-  if(rev)bubble(...(P.run?.q.length?['']:['화이팅!','You can do it!']));
+  const a=art().classList,c=S.conv;const rev=!!P.mode;a.toggle('with',!rev&&S.step===0);a.toggle('served',!rev&&(S.step===3||S.step===4)&&c?.st==='end'&&!c.o.left);
+  if(P.mode==='home')bubble('어디 갈까요?','Where shall we go?');
+  else if(rev)bubble(...(P.mode==='review'?P.run?.q.length:P.mode!=='home'&&Q)?['']:['화이팅!','You can do it!']);
   else if(S.step===3&&c){const l=C.talk.line(c.o,c.st),k=c.text||noVoice||c.st==='end';bubble(k?l[0]:c.en?'':'♪ ♪ ♪',c.en||c.st==='end'?l[1]:'')}
   else if(S.step===4)bubble(...C.bye);
   else if(S.step===1||S.step===2||S.step===5)bubble(S.step===1?'화이팅!':'',S.step===1?'You can do it!':'');
@@ -341,25 +367,25 @@ function render(){
 async function ask(speed){
   const c=S.conv,me=++run,st=c.st;
   face(C.sorry.includes(st)&&!c.miss?'sorry':st==='end'?'happy':c.miss?'confused':'idle');
-  render();await say(C.talk.line(c.o,st)[0],C.who,speed);
+  render();await say(C.talk.line(c.o,st)[0],C.who,c.real&&!speed?'cafe':speed);
   if(me===run&&noVoice)render();
 }
-function start(){const o=C.talk.newOrder(C.twists[S.plays%3],S.plays);S.plays++;S.conv={o,st:C.talk.nextState(o),miss:0,log:[],text:false,en:false,hint:false,last:'',prev:null,via:''};S.step=3;hush();ask()}
+function start(real){real=real===true;const o=C.talk.newOrder(C.twists[S.plays%3],S.plays);S.plays++;S.conv={o,st:C.talk.nextState(o),miss:0,log:[],text:false,en:false,hint:false,last:'',prev:null,via:'',real};S.step=3;note();face('idle');hush();scrollTo(0,0);ask()}
 async function respond(text,via){
   const c=S.conv;if(!text.trim()||!c||c.st==='end')return;hush();note();
   const r=C.talk.answer(c.o,c.st,text),before={o:c.o,st:c.st,miss:c.miss};
   c.log.push({st:c.st,enq:C.talk.line(c.o,c.st)[1],text,via,ok:r.ok,rescue:r.rescue,casual:r.casual,note:r.note});
   c.last=text;c.via=via;c.prev=before;
   if(r.rescue){c.text=true;if(r.meaning)c.en=true;face('happy');return ask('slow')}
-  if(!r.ok){c.miss++;if(c.miss>1)c.hint=true;const me=++run;face('confused');render();
-    bubble('네? 다시 한번 말씀해 주세요.','Sorry? Could you say that again?');await say('네? 다시 한번 말씀해 주세요.');
+  if(!r.ok){c.miss++;if(c.miss>1&&!c.real)c.hint=true;const me=++run;face('confused');render();
+    const huh=C.talk.huh?.(c.o)||['네? 다시 한번 말씀해 주세요.','Sorry? Could you say that again?'];bubble(...huh);await say(huh[0]);
     if(me===run)ask(c.miss>1?'slow':undefined);return}
   if(via!=='tap')for(const[n,x]of PATTERNS)if(x.test(text)&&!P.used.includes(n)){P.used.push(n);(c.found??=[]).push(n)}
   c.o=r.o;c.st=C.talk.nextState(r.o);c.miss=0;c.text=c.en=c.hint=false;
-  if(c.st==='end')stamp(3);
-  if(r.note)c.text=true;
-  if(r.reply){const me=++run;face(r.note?'confused':'happy');render();bubble(...r.reply);await say(r.reply[0]);if(me!==run)return}
-  ask(r.note?'slow':undefined);
+  if(c.st==='end'){stamp(3);if(c.real&&!c.o.left)S.gold=true}
+  tick('talk');if(r.note&&!r.soft&&!c.real)c.text=true;
+  if(r.reply){const me=++run;face(r.note&&!r.soft?'confused':'happy');render();bubble(...r.reply);await say(r.reply[0]);if(me!==run)return}
+  ask(r.note&&!r.soft?'slow':undefined);
 }
 function listen(){
   if(listening){rec?.stop();return}
@@ -384,14 +410,16 @@ async function eaves(){
   render();$('body').querySelector('.opts')?.scrollIntoView({block:'nearest'});
 }
 let sure=false;
-const ACT={
-  review:()=>{hush();if(listening)rec?.abort();P.mode='review';if(P.run&&!P.run.q.length)P.run=null;if(rcard())rshow1();else{face('happy');note();render();scrollTo(0,0)}},
+/*EXTRAS*/
+const ACT={...EXTRAACT,
+  help:()=>{S.conv.real=false;S.conv.hint=true;render()},
+  review:()=>{hush();mute();Q=null;if(listening)rec?.abort();P.mode='review';if(P.run&&!P.run.q.length)P.run=null;if(rcard())rshow1();else{face('happy');note();render();scrollTo(0,0)}},
   rstart:()=>rgo(false),rextra:()=>rgo(true),rhear:()=>{hush();say(rcard().ko)},rsay:()=>{hush();say(join(rcard().ans))},
   rpick:v=>{const R=P.run,c=rcard();R.said=v;if(v===c.en)rwin('yes');else{rmiss();R.res='no';face('confused');render()}},
   rtile:v=>{const R=P.run,c=rcard();R.put.push(v);if(R.put.length===c.ans.length){if(isRight(R.put,c.ans))return rwin('yes');rmiss();face('confused')}render()},
   rclear:()=>{P.run.put=[];face('idle');render()},rtiles:()=>{P.run.tiles=true;render()},rshow:()=>{rmiss();rwin('shown')},
   rnext:()=>{hush();const R=P.run,id=R.q.shift();if(R.res!=='yes')R.q.push(id);Object.assign(R,{put:[],said:'',res:'',tries:0,tiles:false});if(R.q.length)rshow1();else{face('happy');render();scrollTo(0,0)}},
-  stop:v=>{if(v===P.scene&&!P.mode)return;hush();if(listening)rec?.abort();P.mode='';go(v);face('idle');note();render();scrollTo(0,0)},
+  stop:v=>{if(v===P.scene&&!P.mode)return;hush();if(listening)rec?.abort();mute();Q=null;P.mode='';go(v);face('idle');note();render();scrollTo(0,0)},
   reset:()=>{if(!sure){sure=true;note('This clears your stamps and replay for this place. Tap Start this place over again to confirm.');setTimeout(()=>sure=false,6000);return}sure=false;hush();P.at[P.scene]=fresh();for(const id in P.rev)if(id.startsWith(P.scene+'-'))delete P.rev[id];go(P.scene);face('idle');note('Cleared.');render();scrollTo(0,0)},
   step:v=>{hush();if(listening)rec?.abort();S.step=+v;face(S.step===4?'happy':'idle');note();if(+v===4&&S.conv?.st==='end')stamp(4);render();scrollTo(0,0);if(S.step===3&&S.conv&&S.conv.st!=='end')ask()},
   speed:v=>{P.speed=v;chrome();save()},
@@ -399,22 +427,22 @@ const ACT={
   phrase:v=>{hush();if(!S.heard.includes(+v))S.heard.push(+v);S.open=+v;if(S.heard.length===5)stamp(1);render();$('body').querySelectorAll('[data-a=phrase]')[v].focus();say(C.phrases[v][0])},
   again:v=>{hush();say(C.questions[v][0])},hearq:()=>{hush();const q=C.questions[S.q[0]][0];say(q).then(()=>{if(noVoice&&S.step===2&&S.q.length&&C.questions[S.q[0]][0]===q)bubble(q)})},
   pick:v=>{const ok=v===C.questions[S.q[0]][1];S.pick=v;face(ok?'happy':'confused');render()},
-  nextq:()=>{const i=S.q.shift(),hit=S.pick===C.questions[i][1];if(hit)REVIEW.learn(P,`${P.scene}-q${i}`,S.missq?.includes(i),REVIEW.today());else{S.q.push(i);(S.missq??=[]).push(i)}S.pick=null;face('idle');if(!S.q.length){stamp(2);render()}else{render();ACT.hearq()}},
+  nextq:()=>{const i=S.q.shift(),hit=S.pick===C.questions[i][1];if(hit){tick('learn');REVIEW.learn(P,`${P.scene}-q${i}`,S.missq?.includes(i),REVIEW.today())}else{S.q.push(i);(S.missq??=[]).push(i)}S.pick=null;face('idle');if(!S.q.length){stamp(2);render()}else{render();ACT.hearq()}},
   tile:v=>{const d=DRILLS[S.g];S.put.push(v);if(S.put.length===d.ans.length){const ok=isRight(S.put,d.ans);face(ok?'happy':'confused');if(ok){hush();say(join(d.ans))}else S.slip=true}render()},
   clear:()=>{S.put=[];face('idle');render()},sayg:()=>{hush();say(join(DRILLS[S.g].ans))},
-  nextg:()=>{hush();REVIEW.learn(P,`${P.scene}-d${S.g}`,S.slip,REVIEW.today());S.slip=false;S.g++;S.put=[];face('idle');if(S.g>=DRILLS.length)stamp(5);render()},regram:()=>{S.g=0;S.put=[];render()},
-  start,mic:listen,repeat:()=>{hush();ask()},text:()=>{S.conv.text=!S.conv.text;render()},en:()=>{S.conv.en=!S.conv.en;render()},hint:()=>{S.conv.hint=!S.conv.hint;render()},
+  nextg:()=>{hush();tick('learn');REVIEW.learn(P,`${P.scene}-d${S.g}`,S.slip,REVIEW.today());S.slip=false;S.g++;S.put=[];face('idle');if(S.g>=DRILLS.length)stamp(5);render()},regram:()=>{S.g=0;S.put=[];render()},
+  start:()=>start(),mic:listen,repeat:()=>{hush();ask()},text:()=>{S.conv.text=!S.conv.text;render()},en:()=>{S.conv.en=!S.conv.en;render()},hint:()=>{S.conv.hint=!S.conv.hint;render()},
   use:v=>respond(hints(S.conv)[v][0],'tap'),
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:''});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('say').value;if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('say')?.value;if(!v)return;if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){
   let p=d?.P;if(!p)try{p=JSON.parse(localStorage.getItem('dongne-progress'))}catch{}
   if(!p)try{const o=JSON.parse(sessionStorage.getItem('dongne'));if(o)p={at:{cafe:o},speed:o.speed}}catch{} // before the taxi, only the café was saved
-  load(p);if(P.mode==='review'&&rcard())go(rcard().scene);render();
+  if(p&&!p.mode&&!p.days)p={...p,mode:'home'};load(p);if(!MODES[P.mode]&&P.mode!=='review')P.mode='';if(P.mode==='review'&&rcard())go(rcard().scene);render();
 }
 boot();
 navigator.storage?.persist?.().catch(()=>{});

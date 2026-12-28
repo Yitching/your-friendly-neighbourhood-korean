@@ -1,7 +1,7 @@
 // Builds docs/ (the installable web app that gets deployed) and artifact/ (single-page version) from src/.
 const fs=require('fs'),p=f=>__dirname+'/'+f,rd=f=>fs.readFileSync(p(f),'utf8');
 const plain=f=>rd(f).replace(/^if \(typeof (module|require).*\n/gm,'');
-const base=rd('src/page.html').replace('/*LOGIC*/',()=>['src/logic.js','src/taxi.js','src/store.js','src/restaurant.js','src/street.js','src/scenes.js','src/review.js'].map(plain).join('\n')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
+const base=rd('src/page.html').replace('/*LOGIC*/',()=>['src/logic.js','src/taxi.js','src/store.js','src/restaurant.js','src/street.js','src/river.js','src/scenes.js','src/review.js','src/extras-data.js'].map(plain).join('\n')).replace('/*EXTRAS*/',()=>rd('src/extras.js')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
 const head='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffc4cc"><meta name="apple-mobile-web-app-title" content="Dongne">';
 const pwa=`let ask1;const ib=$('install');
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -15,9 +15,22 @@ const FET="fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer
 if(!base.includes(FET))throw Error('clip loader changed');
 fs.writeFileSync(p('artifact/audio.json'),JSON.stringify(Object.fromEntries(fs.readdirSync(p('docs/audio')).map(f=>['audio/'+f,fs.readFileSync(p('docs/audio/'+f)).toString('base64')])),null,0).replace(/","/g,'",\n"'));
 const PACK="(cache.pack??=fetch('audio.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete cache.pack;throw e})).then(p=>Uint8Array.from(atob(p[f]),c=>c.charCodeAt(0)).buffer)";
-fs.writeFileSync(p('artifact/index.html'),base.replace(FET,()=>PACK).replace('<!--HEAD-->','').replace('/*PWA*/',''));
-fs.writeFileSync(p('docs/index.html'),base.replace('<!--HEAD-->',head).replace('/*PWA*/',()=>pwa));
+fs.writeFileSync(p('artifact/index.html'),base.replace(FET,()=>PACK).replace('<!--HEAD-->','').replace('<!--CHECK-->','').replace('/*PWA*/',''));
+fs.writeFileSync(p('docs/index.html'),base.replace('<!--HEAD-->',head).replace('<!--CHECK-->','<p>Do you speak Korean well? <a href="check.html">Help check our Korean</a>.</p>').replace('/*PWA*/',()=>pwa));
 fs.writeFileSync(p('docs/manifest.webmanifest'),JSON.stringify({id:'./',name:'Dongne: speak Korean',short_name:'Dongne',description:'Learn Korean by using it in real situations.',start_url:'./',scope:'./',display:'standalone',background_color:'#fff6f3',theme_color:'#ffc4cc',icons:[192,512].flatMap(n=>['any','maskable'].map(purpose=>({src:`icon-${n}.png`,sizes:`${n}x${n}`,type:'image/png',purpose})))},null,1));
+// check.html: every spoken line with its meaning, for a native speaker to go through.
+const {SCENES,joinTiles}=require('./src/scenes.js'),{won}=require('./src/logic.js'),X=require('./src/extras-data.js'),en=new Map(),put=(k,v)=>en.has(k)||en.set(k,v);
+for(const c of Object.values(SCENES)){c.dialog.forEach(d=>put(d[1],d[2]));c.phrases.forEach(x=>put(x[0],x[2]));c.questions.forEach(q=>put(q[0],q[1]));c.grammar.forEach(g=>g.d.forEach(d=>put(joinTiles(d[1]),d[0])))}
+require('./src/river.js').PAIRS.forEach(x=>put(...x));X.read.forEach(l=>l.d.forEach(x=>put(x[2],x[3])));[...X.counting,...X.times,...X.urgent].forEach(x=>put(...x));
+for(let n=500;n<=100000;n+=500)put(`네, ${won(n)}입니다.`,n.toLocaleString('en')+' won');
+for(const f of['logic','taxi','store','restaurant','street','river'])for(const m of rd(`src/${f}.js`).matchAll(/'([^'\n]*[가-힣][^'\n]*)',\s*(['"])((?:(?!\2).)*[a-zA-Z](?:(?!\2).)*)\2/g))put(m[1],m[3]);
+put('안녕하세요. 주문하시겠어요?','Hello. Are you ready to order?');
+for(const [k,e] of Object.entries({삼각김밥:'triangle gimbap',김밥:'gimbap',물:'water',우유:'milk',커피:'coffee',과자:'snacks',라면:'ramyeon',충전기:'charger'}))for(const j of['은','는'])put(`네, ${k}${j} 저기 있어요.`,`Yes, the ${e} is over there.`);
+for(const [k,e] of Object.entries({냉면:'naengmyeon',떡볶이:'tteokbokki',된장찌개:'soybean paste stew'}))put(`${k} 나왔습니다. 맛있게 드세요!`,`Here's your ${e}. Enjoy!`);
+const LN=require('./src/lines.js'),host=Object.fromEntries(Object.values(SCENES).map(c=>[c.who,`${c.host}, ${c.name}`]));let sec='';const firstX=LN.findIndex(l=>l[1]===X.lines[0]&&l[0]==='r');
+const rows=LN.map(([w,t],i)=>{const s=i>=firstX+X.lines.length?'Answers learners give':i>=firstX?'Reading, numbers and urgent phrases':w==='o'?sec:host[w];const h=s!==sec?`<h2>${sec=s}</h2>`:'';return `${h}<div class="l" data-i="${i}"><button class="p" aria-label="Play">▶</button><p><span lang="ko">${t}</span><small>${(en.get(t)||'').replace(/</g,'&lt;')}</small></p><button class="f" aria-pressed="false">Fix</button></div>`}).join('');
+fs.writeFileSync(p('docs/check.html'),rd('src/check.html').replace('<!--ROWS-->',()=>rows).replace('<!--COUNT-->',LN.length));
+console.log('lines without a meaning on check.html:',LN.filter(l=>!en.has(l[1])).map(l=>l[1]).join(' | ')||'none');
 const files=['./','manifest.webmanifest','icon-192.png','icon-512.png'],audio=fs.readdirSync(p('docs/audio')).map(f=>'audio/'+f);
 const h=require('crypto').createHash('sha1');for(const f of files)h.update(fs.readFileSync(p('docs/'+(f==='./'?'index.html':f))));
 fs.writeFileSync(p('docs/sw.js'),`// Saves the whole app on first visit so it opens offline. Built by build.js.

@@ -1,0 +1,117 @@
+// ---------- home, practice corner and pocket ---------- (inserted into page.html's script)
+let Q=null,shown=null,find='',lesson=-1,recd=null,recorder=null,echo=0,where='all';
+const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const day=()=>REVIEW.today();
+const GOALS=[['learn',4,'Build sentences or catch questions'],['talk',3,'Say 3 things in a conversation'],['review',5,'Get 5 right in Review or a game']];
+function tick(k){const d=day();if(P.day?.d!==d)P.day={d};P.day[k]=(P.day[k]||0)+1;if(!P.days.includes(d))P.days=[...P.days.slice(-400),d]}
+function streak(){let d=day(),n=0;if(!P.days.includes(d))d--;while(P.days.includes(d)){n++;d--}return n}
+const head=(k,on)=>`<svg class="face ${on?'happy':'idle off'}" viewBox="165 85 270 285" aria-hidden="true">${$('art-'+k).querySelector('.head').outerHTML}</svg>`;
+const back=(m,t)=>`<button data-a="mode" data-v="${m}" style="justify-self:start">${t}</button>`;
+const tool=(m,t,s)=>`<button data-a="mode" data-v="${m}"><b>${t}</b><small>${s}</small></button>`;
+function nextUp(){for(const k in SCENES){const at=P.at[k],i=ORDER.find(i=>!at.done.includes(i));if(i!==undefined)return[k,i]}return null}
+const talked=()=>Object.keys(SCENES).filter(k=>P.at[k].done.includes(3));
+
+function tripLine(){if(!P.trip)return '';const n=Math.round((new Date(P.trip+'T12:00')-new Date(new Date().toDateString()+' 12:00'))/864e5),left=Object.keys(SCENES).filter(k=>!P.at[k].done.includes(3)).length;if(n<0)return '';
+  return `<div class="goal"><b>${n?`${n} day${n>1?'s':''} until your trip.`:'Your trip starts today!'}</b> ${!left?'You\'ve met everyone. Keep your reviews going and try real life mode.':!n?'Keep the phrasebook handy.':`${left} place${left>1?'s':''} left: ${n>=left?`about one every ${Math.floor(n/left)} day${Math.floor(n/left)>1?'s':''}`:'start with Café, Restaurant and Street'}.`}</div>`}
+const MODES={
+manners:()=>`${back('home','Back to Home')}<h2>Local manners</h2><p>Small things that make people warm to you.</p><div class="rev">${EXTRA.manners.map(m=>`<div><p class="ko">${m[0]}</p><p>${m[1]}</p></div>`).join('')}</div>`,
+home:()=>{const n=nextUp(),s=streak(),d=P.day?.d===day()?P.day:{},due=REVIEW.due(P,SCENES,day()).length,names=['S','M','T','W','T','F','S'],wd=new Date().getDay(),started=n&&P.at[n[0]].done.length;
+return `<h2>${s?`${s} day${s>1?'s':''} in a row`:P.days.length?'Welcome back':'Welcome to the neighbourhood'}</h2>
+${P.days.length?`<div class="week" role="img" aria-label="Active on ${[...Array(7)].filter((_,i)=>P.days.includes(day()-6+i)).length} of the last 7 days">${[...Array(7)].map((_,i)=>`<span class="${P.days.includes(day()-6+i)?'got':''}">${names[(wd+1+i)%7]}</span>`).join('')}</div>`:'<p>Six locals, six everyday situations. You learn the Korean, then you go and use it.</p>'}
+<div class="row">${n?`<button class="go" data-a="carry">${started||n[0]!=='cafe'?`Carry on: ${SCENES[n[0]].name}, ${STEPS[n[1]]}`:'Start at the café'}</button>`:'<button class="go" data-a="surprise">Surprise me</button>'}${due?`<button data-a="review">Review ${due} due</button>`:''}${!P.days.length?'<button data-a="mode" data-v="read">I can\'t read Korean yet</button>':''}</div>
+${tripLine()}<h3>Today</h3><ul class="goals">${GOALS.map(([k,t,l])=>{const v=Math.min(d[k]||0,t);return `<li class="${v>=t?'done':''}">${bean(v>=t)}<span>${l}</span><b>${v}/${t}</b></li>`}).join('')}</ul>
+<h3>Places</h3><div class="town">${Object.entries(SCENES).map(([k,c])=>{const at=P.at[k],f=at.done.includes(3);return `<button data-a="stop" data-v="${k}" class="${at.gold?'gold':''}">${head(k,f)}<b>${c.name}</b><small>${at.gold?'Real life done':f?`${c.host} is your friend`:`${at.done.length} of 6 stamps`}</small></button>`}).join('')}</div><p>Finish a conversation to collect a friend. Finish it again in real life mode, with no help, to turn the card gold.</p>
+${talked().length?'<button data-a="surprise" style="justify-self:start">Surprise me with a real life chat</button>':''}
+<h3>Practice corner</h3><div class="tools">${tool('read','Read Hangul','Letters first, then signs')}${tool('numbers','Numbers','Prices and times by ear')}${tool('ears','Fast ears','Real speed, no text')}${tool('echo','Echo','Record yourself and compare')}</div>
+<h3>Pocket</h3><div class="tools">${tool('book','Phrasebook','Search, play, or show a local')}${tool('guide','Grammar guide','Every pattern with examples')}${tool('manners','Local manners','What to do, not only what to say')}${tool('backup','Backup','Move progress to another device')}</div><label class="vo">My trip starts <input type="date" id="trip" value="${P.trip||''}"></label><!--CHECK-->`},
+
+read:()=>{const l=EXTRA.read[lesson];if(Q)return quizView();if(!l)return `${back('home','Back to Home')}<h2>Read Hangul</h2><p>Six short lessons. You learn each letter inside a real word, then find that word by ear.</p><div class="list">${EXTRA.read.map((x,i)=>`<button data-a="lesson" data-v="${i}">${bean(P.best['read'+i]>=80)}<span><span class="ko">${x.name}</span><small lang="ko">${x.d.map(y=>x.signs?y[3]:y[0][0]).slice(0,x.signs?4:9).join(x.signs?', ':' ')}</small></span></button>`).join('')}</div>`;
+return `<button data-a="lesson" data-v="-1" style="justify-self:start">All lessons</button><h2>${l.name}</h2><p>${l.tip}</p><div class="letters">${l.d.map((x,i)=>`<button data-a="word" data-v="${i}"><span class="ko big" lang="ko">${l.signs?x[2]:x[0][0]}</span>${l.signs?'':`<small>${x[0].length>1?'At the end: ':''}${x[1]}</small><span class="ko" lang="ko">${x[2]}</span>`}<small>${x[3]}</small></button>`).join('')}</div><button class="go" data-a="quizgo" data-v="read">Test myself</button>`},
+
+numbers:()=>{if(Q)return quizView();return `${back('home','Back to Home')}<h2>Numbers</h2><p>Korean has two sets. Tap to hear them, then try to catch them at speed.</p>${list(EXTRA.counting,'count')}<div class="row"><button class="go" data-a="quizgo" data-v="price">Catch the price</button><button class="go" data-a="quizgo" data-v="time">Catch the time</button></div>${bestLine('price','prices')}${bestLine('time','times')}`},
+
+ears:()=>{if(Q)return quizView();const n=earPool().length;return `${back('home','Back to Home')}<h2>Fast ears</h2><p>Ten lines from the locals at real speed. No text until you've answered.</p>${n<4?'<p>Finish the Listen step at one place first, so you know some of the lines.</p>':`<button class="go" data-a="quizgo" data-v="ears">Start listening</button>`}${bestLine('ears','this')}`},
+
+echo:()=>{const a=echoPool(),x=a[echo%a.length];return `${back('home','Back to Home')}<h2>Echo</h2><p>Listen, record yourself, then hear both one after the other. Copy the rhythm first. The recording stays on this device and disappears when you move on.</p>
+<div class="tray" lang="ko">${x[0]}</div><p>${x[1]}</p><div class="row"><button data-a="echohear">1. Listen</button>${window.MediaRecorder&&navigator.mediaDevices?.getUserMedia?`<button data-a="echorec" class="${recorder?'on':''}">${recorder?'Stop recording':'2. Record me'}</button><button data-a="echoboth" ${recd?'':'disabled'}>3. Hear both</button>`:'<span>Recording isn\'t available here, so say it along with the voice.</span>'}</div><button class="go" data-a="echonext">Next phrase</button>`},
+
+book:()=>`${back('home','Back to Home')}<h2>Phrasebook</h2><input id="find" type="search" value="${esc(find)}" aria-label="Search in English or Korean" placeholder="Search in English or Korean"><div class="row" role="group" aria-label="Filter">${[['all','All'],['urgent','Urgent'],['star','Saved'],...Object.entries(SCENES).map(([k,c])=>[k,c.name])].map(([k,n])=>`<button class="chip ${where===k?'on':''}" data-a="where" data-v="${k}" aria-pressed="${where===k}">${n}</button>`).join('')}</div><div id="hits">${hits()}</div>`,
+
+guide:()=>`${back('home','Back to Home')}<h2>Grammar guide</h2><p>Every pattern so far. Red means you've used it yourself in a conversation, yellow means you've built it.</p>${Object.entries(SCENES).map(([k,c])=>`<h3>${c.name}</h3><div class="guide">${c.grammar.map((g,i)=>`<details><summary><span class="dot ${P.used.includes(c.pantry[i])?'used':P.at[k].g>=(i+1)*4?'got':''}"></span><span class="ko" lang="ko">${g.form}</span><small>${g.name}</small></summary><p>${g.why}</p>${g.d.map(d=>`<button data-a="speak" data-v="${esc(join(d[1]))}" class="ex">${play}<span><span class="ko" lang="ko">${join(d[1])}</span><small>${d[0]}. ${d[3]}</small></span></button>`).join('')}</details>`).join('')}</div>`).join('')}`,
+
+backup:()=>`${back('home','Back to Home')}<h2>Backup</h2><p>Your progress lives only on this device. Copy this code to your notes, or paste it into Dongne on another device.</p><textarea id="code" readonly rows="4" aria-label="Your backup code">${pack()}</textarea><button class="go" data-a="copy">Copy my code</button><h3>Restore</h3><p>This replaces the progress on this device.</p><textarea id="paste" rows="4" aria-label="Paste a backup code" placeholder="Paste a backup code"></textarea><button data-a="restore" style="justify-self:start">Restore</button>`,
+};
+const bestLine=(k,n)=>P.best[k]!==undefined?`<p>Your best for ${n}: ${P.best[k]}%</p>`:'';
+
+// ---------- one quiz engine for reading, numbers and listening ----------
+const PRICES=(()=>{const m=new Map();for(let n=500;n<=100000;n+=500)m.set(`네, ${won(n)}입니다.`,n);return CLIPS.filter(c=>m.has(c[1])).map(c=>[c[1],m.get(c[1]),c[0]])})();
+const cash=n=>'₩'+n.toLocaleString('en');
+const earPool=()=>{const m=new Map();for(const k in SCENES)if(P.at[k].done.includes(0))for(const d of[...SCENES[k].dialog.filter(d=>d[0]!=='o'),...(P.at[k].done.includes(2)?SCENES[k].questions.map(q=>[SCENES[k].who,q[0],q[1]]):[])])m.set(d[2],[d[1],d[2],d[0],k]);return[...m.values()]};
+const KINDS={
+  read:()=>{const l=EXTRA.read[lesson];return mix(l.d).slice(0,8).map(x=>({say:x[2],who:'r',ans:l.signs?x[3]:x[2],opts:mix(l.d.filter(y=>y!==x)).slice(0,3).map(y=>l.signs?y[3]:y[2]),after:`${x[2]}: ${x[3]}`,see:l.signs?x[2]:''}))},
+  price:()=>mix([...new Map(PRICES.map(x=>[x[1],x])).values()]).slice(0,8).map(([t,n,w])=>({say:t,who:w,ans:cash(n),opts:mix([...new Set([n+1000,n-1000,n+10000,n*10,n/10,n+500,n>10000?n-10000:n+5000])].filter(x=>x>=100&&x!==n&&x%100===0)).slice(0,3).map(cash),after:t})),
+  time:()=>mix(EXTRA.times).slice(0,8).map(x=>({say:x[0],who:'r',ans:x[1],opts:mix(EXTRA.times.filter(y=>y!==x)).slice(0,3).map(y=>y[1]),after:x[0]})),
+  ears:()=>{const a=earPool();return mix(a).slice(0,10).map(x=>({say:x[0],who:x[2],scene:x[3],speed:'cafe',ans:x[1],opts:mix(a.filter(y=>y!==x)).slice(0,3).map(y=>y[1]),after:x[0]}))},
+};
+function quizView(){
+  if(Q.i>=Q.q.length){const p=Math.round(Q.right/Q.q.length*100);return `<h2>${Q.right} of ${Q.q.length}</h2><p>${p===100?'Perfect. Try it at real speed next.':p>=80?'That would work on the street.':'The ones you missed are worth another round.'}</p><div class="row"><button class="go" data-a="quizgo" data-v="${Q.k}">Play again</button><button data-a="quizoff">Done</button></div>`}
+  const x=Q.q[Q.i];return `<button data-a="quizoff" style="justify-self:start">Stop</button><h2>${{read:x.see?'What does this sign say?':'Which word is it?',price:'How much?',time:'What time?',ears:'What did they say?'}[Q.k]}</h2><p>${Q.i+1} of ${Q.q.length}</p>${x.see?`<div class="sign" lang="ko">${x.see}</div>`:'<button class="go" data-a="quizhear">Play it again</button>'}<div class="opts list">${x.all.map((t,i)=>`<button data-a="quizpick" data-v="${i}" ${Q.got!==null?'disabled':''} class="${Q.got!==null?(t===x.ans?'good':i===Q.got?'bad':''):''} ${Q.k==='read'&&!x.see?'ko':''}">${t}</button>`).join('')}</div>${Q.got!==null?`<p><b>${x.all[Q.got]===x.ans?'Yes.':'Not this one.'}</b> <span class="ko" lang="ko" style="font-size:20px">${x.after}</span></p><button class="go" data-a="quiznext">Next</button>`:''}`}
+function quizHear(){const x=Q?.q[Q.i];if(!x||x.see&&Q.got===null)return;hush();say(x.say,x.who,x.speed)}
+
+// ---------- phrasebook ----------
+const BOOK=(()=>{const m=new Map();const add=(ko,en,w)=>{ko=ko.replace(/\.$/,'');if(!m.has(ko))m.set(ko,[ko,en.replace(/ \((your rescue phrase|use your own [a-z]+)\)/,''),w])};
+  EXTRA.urgent.forEach(x=>add(...x,'urgent'));for(const k in SCENES){const c=SCENES[k];c.phrases.forEach(p=>add(p[0],p[2],k));Object.values(c.talk.HINTS).flat().forEach(h=>add(h[0],h[1],k));c.grammar.forEach(g=>g.d.forEach(d=>add(join(d[1]),d[0],k)))}return[...m.values()]})();
+function hits(){
+  const q=find.trim().toLowerCase(),a=BOOK.map((x,i)=>[...x,i]).filter(x=>(where==='all'||(where==='star'?P.stars.includes(x[0]):x[2]===where))&&(!q||x[1].toLowerCase().includes(q)||x[0].replace(/\s/g,'').includes(q.replace(/\s/g,''))));
+  if(!a.length)return `<p>${where==='star'&&!q?'Nothing saved yet. Tap Save on a phrase and it will wait for you here.':'No match. Try a shorter word.'}</p>`;
+  return `<p>${a.length} phrase${a.length>1?'s':''}</p><div class="book">${a.map(x=>`<div><button data-a="speak" data-v="${esc(x[0])}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}</small></span></button><button data-a="show" data-v="${x[3]}">Show</button><button data-a="star" data-v="${x[3]}" class="${P.stars.includes(x[0])?'on':''}" aria-pressed="${P.stars.includes(x[0])}">${P.stars.includes(x[0])?'Saved':'Save'}</button></div>`).join('')}</div>`}
+function poster(i){const x=BOOK[i],d=$('poster');shown=x;$('postertext').innerHTML=`<p class="ko" lang="ko">${x[0]}</p><p>${x[1]}</p>`;d.showModal()}
+
+// ---------- echo ----------
+const echoPool=()=>Object.keys(SCENES).filter((k,i)=>!i||P.at[k].done.length).flatMap(k=>[...SCENES[k].phrases.map(p=>[p[0],p[2]]),...SCENES[k].grammar.flatMap(g=>g.d.map(d=>[join(d[1]),d[0]]))]);
+function mute(){if(recorder){recorder.onstop=null;recorder.stop();recorder.stream.getTracks().forEach(t=>t.stop());recorder=null}player?.pause();if(recd)URL.revokeObjectURL(recd);recd=null}
+let player=null;
+async function record(){
+  if(recorder){recorder.stop();return}
+  hush();try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});if(P.mode!=='echo'){s.getTracks().forEach(t=>t.stop());return}
+    const parts=[];recorder=new MediaRecorder(s);recorder.ondataavailable=e=>parts.push(e.data);
+    recorder.onstop=()=>{s.getTracks().forEach(t=>t.stop());const type=recorder.mimeType;recorder=null;if(recd)URL.revokeObjectURL(recd);recd=URL.createObjectURL(new Blob(parts,{type}));tick('review');render()};
+    const me=recorder;recorder.start();setTimeout(()=>recorder===me&&me.state==='recording'&&me.stop(),8000);note();render()
+  }catch{recorder=null;note('The microphone is blocked or missing, so recording can\'t start here.')}}
+
+// ---------- backup ----------
+const KEEP={step:0,shown:0,quiz:null,right:0,plays:0,g:0};
+function clean(p){ // only known fields and types, so a pasted code can't put anything else on the page
+  const num=(v,d)=>Number.isFinite(v)?v:d,ints=a=>Array.isArray(a)?a.filter(Number.isInteger):[],names=PATTERNS.map(x=>x[0]);
+  const out={scene:SCENES[p.scene]?p.scene:'cafe',speed:RATE[p.speed]?p.speed:'normal',used:names.filter(n=>p.used?.includes?.(n)),stars:BOOK.map(x=>x[0]).filter(k=>p.stars?.includes?.(k)),days:ints(p.days),trip:/^\d{4}-\d\d-\d\d$/.test(p.trip)?p.trip:'',rev:{},best:{},at:{}};
+  for(const k in SCENES){const a=p.at?.[k];if(!a)continue;const o=out.at[k]={done:ints(a.done),heard:ints(a.heard),gold:!!a.gold,q:ints(a.q).filter(i=>i>=0&&i<5)};for(const f in KEEP)o[f]=num(a[f],KEEP[f]);o.step=Math.min(5,Math.max(0,o.step|0));if(o.step===3)o.step=0}
+  for(const id in p.rev||{})if(/^[a-z]+-[dq]\d+$/.test(id))out.rev[id]={b:Math.min(5,Math.max(0,num(p.rev[id]?.b,1)|0)),d:num(p.rev[id]?.d,0)};
+  for(const k in p.best||{})if(/^[a-z]+\d*$/.test(k))out.best[k]=num(p.best[k],0);
+  return out}
+const pack=()=>'dongne1:'+btoa(unescape(encodeURIComponent(JSON.stringify(clean(P)))));
+const unpack=s=>{const m=s.replace(/\s/g,'').match(/^dongne1:([A-Za-z0-9+/=]+)$/);if(!m)throw 0;const p=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!p||typeof p.at!=='object')throw 0;return clean(p)};
+
+const EXTRAACT={
+  mode:v=>{hush();if(listening)rec?.abort();mute();Q=null;lesson=-1;sure=false;P.mode=v;face('happy');note();render();scrollTo(0,0)},
+  carry:()=>{const[k,i]=nextUp();ACT.stop(k);if(S.step!==i)ACT.step(i)},
+  surprise:()=>{const a=talked();ACT.stop(mix(a.length>1?a.filter(k=>k!==P.scene):a)[0]);ACT.real()},
+  real:()=>start(true),
+  lesson:v=>{hush();lesson=+v;note();render();scrollTo(0,0)},word:v=>{hush();say(EXTRA.read[lesson].d[v][2],'r')},count:v=>{hush();say(EXTRA.counting[v][0],'r')},
+  speak:v=>{hush();const x=CLIPS.find(c=>c[1]===v)||CLIPS.find(c=>c[1].replace(/\.$/,'')===v);say(x?x[1]:v,x?x[0]:C.who)},
+  quizgo:k=>{const q=KINDS[k]();q.forEach(x=>x.all=mix([x.ans,...x.opts]));Q={k,q,i:0,right:0,got:null};quizShow()},
+  quizhear:quizHear,quizpick:v=>{const x=Q.q[Q.i],ok=x.all[v]===x.ans;Q.got=+v;if(ok){Q.right++;tick('review')}face(ok?'happy':'confused');render();if(x.see)quizHear()},
+  quiznext:()=>{Q.i++;Q.got=null;if(Q.i>=Q.q.length){const k=Q.k==='read'?'read'+lesson:Q.k;P.best[k]=Math.max(P.best[k]||0,Math.round(Q.right/Q.q.length*100));hush();face('happy');render()}else quizShow()},
+  quizoff:()=>{hush();Q=null;face('happy');render()},
+  where:v=>{where=v;render()},star:v=>{const k=BOOK[v][0];P.stars=P.stars.includes(k)?P.stars.filter(x=>x!==k):[...P.stars,k];$('hits').innerHTML=hits();save();$('hits').querySelector(`[data-a=star][data-v="${v}"]`)?.focus()},
+  show:poster,posterplay:()=>EXTRAACT.speak(shown[0]),posteroff:()=>{hush();$('poster').close()},
+  echohear:()=>{hush();player?.pause();say(echoPool()[echo%echoPool().length][0])},echorec:record,echonext:()=>{hush();mute();echo++;render()},
+  echoboth:async()=>{hush();const me=run,x=echoPool()[echo%echoPool().length][0];await say(x);if(me!==run||!recd)return;player=new Audio(recd);player.play().catch(()=>note('Your recording could not play. Try again.'))},
+  copy:()=>{const c=$('code');const ok=()=>note('Copied. Keep it somewhere safe.');const old=()=>{c.select();document.execCommand('copy')?ok():note('Select the code and copy it by hand.')};navigator.clipboard?.writeText?navigator.clipboard.writeText(c.value).then(ok,old):old()},
+  restore:()=>{let p;try{p=unpack($('paste').value)}catch{note('That code isn\'t complete. Copy all of it, starting with dongne1:');return}
+    if(!sure){sure=true;note('Tap Restore again to replace the progress on this device.');setTimeout(()=>sure=false,6000);return}
+    sure=false;hush();load({...p,mode:'home'});render();note('Restored.');scrollTo(0,0)},
+};
+function quizShow(){const x=Q.q[Q.i];if(x.scene)go(x.scene);face('idle');note();render();scrollTo(0,0);quizHear()}
+document.addEventListener('change',e=>{if(e.target.id==='trip'){P.trip=/^\d{4}-\d\d-\d\d$/.test(e.target.value)?e.target.value:'';render()}});
+document.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;$('hits').innerHTML=hits()}});

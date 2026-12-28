@@ -1,6 +1,6 @@
 # Your friendly neighbourhood Korean
 
-Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store, eat at Grandma Bear's restaurant and ask Jindo for directions.
+Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store, eat at Grandma Bear's restaurant, ask Jindo for directions and make friends with Nabi by the river.
 
 **Open the app:** https://your-friendly-neighbourhood-korean.vercel.app
 
@@ -16,13 +16,24 @@ To install it, use Chrome or Edge and choose "Install Dongne on this device". On
 
 **Review** mixes sentences from every place and brings each one back after 1, 3, 7, 14 and then 30 days. Anything you miss comes back the next day.
 
+## Also in the app
+- **Real life mode:** any conversation again at real speed, with no text or hints
+- **Read Hangul:** six lessons, from first letters to street signs
+- **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)
+- **Phrasebook:** search, play, save, or show a phrase in large type. Includes urgent phrases.
+- **Grammar guide, Local manners, Backup** and a daily plan with a trip countdown
+
+**Speak Korean well?** Please go through [the checking page](https://your-friendly-neighbourhood-korean.vercel.app/check.html) and tell us what sounds wrong.
+
 TOPIK I guides which grammar comes next. The current order is a first draft and has not been checked against an official list. The Korean has not been reviewed by a native speaker yet.
 
 ## Working on it
 - `src/page.html`: the page, its artwork and styles
 - `src/scenes.js`: the lesson content for each place
-- `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`: how each character understands you
+- `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
+- `src/extras.js`, `src/extras-data.js`: the home screen, games, phrasebook and backup
+- `src/check.html`: the page for checking the Korean
 - `src/lines.js`: lists every line that needs audio
 - `voice/`: makes the Korean audio
 - `docs/`: the built app that Vercel serves (set in `vercel.json`). Don't edit `docs/index.html` or `docs/sw.js` by hand.
@@ -34,6 +45,6 @@ node src/logic.test.js && node build.js
 ```
 
 ## Good to know
-- Progress is saved in the browser on that device. It doesn't sync between devices, and clearing the site's data removes it.
+- Progress is saved in the browser on that device. It doesn't sync between devices, but Backup gives you a code to move it, and clearing the site's data removes it.
 - Lessons and audio work offline after the first visit. Speaking uses the browser's speech recognition, which usually needs the internet and works best in Chrome.
 - The Korean voice is computer-generated with [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) by Supertone. The voice model has its own licence (OpenRAIL-M), so read it before selling the app.

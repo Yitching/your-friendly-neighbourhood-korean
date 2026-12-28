@@ -1,6 +1,6 @@
-// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js, restaurant.js and street.js.
+// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js, restaurant.js, street.js and river.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
-if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js'), STREET = require('./street.js');
+if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js'), STREET = require('./street.js'), RIVER = require('./river.js');
 const SCENES = {
 cafe: {
 name: 'Café', host: 'Rabbit', who: 'r', talk: CAFE, twists: ['ice', 'small', 'wait'], sorry: ['ice', 'small', 'wait'],
@@ -182,6 +182,49 @@ grammar: [
 ['I have to wait ten minutes',['십 분','기다려야','돼요'],'기다리야','기다리 + 어야 squeezes together into 기다려야.']]}],
 pantry: ['어디예요?', '에', '-(으)면', '-아/어야 돼요'],
 },
+river: {
+name: 'River', host: 'Nabi', who: 'c', talk: RIVER, twists: ['invite', 'casual', 'age'], sorry: [],
+hello: ['반가워요!', 'Nice to meet you!'], bye: ['또 만나요!', "Let's meet again!"],
+listen: 'Otter makes a friend', listenQ: 'Otter meets Nabi by the Han River. How was their trip yesterday?',
+quiz: ['They went to Busan. It was expensive but fun', 'They went to Hongdae. It was expensive but fun', 'They went to Busan. It was cheap but boring'],
+goal: 'introduce yourself, say what you did in Korea, and find out something about Nabi', turn: 'Your turn to make a friend', begin: 'Say hello to Nabi', again: 'Chat again with a new surprise',
+done: 'You had a real chat in Korean', left: 'A short chat, but Nabi understood you perfectly.', can: 'introduce yourself, talk about what you did, give reasons, ask questions back', tryIt: '어렵지만 재미있어요',
+dialog: [['c','안녕하세요! 저는 나비예요. 이름이 뭐예요?',"Hi! I'm Nabi. What's your name?"],['o','저는 수달이에요. 만나서 반가워요.',"I'm Sudal. Nice to meet you."],['c','한국에서 뭐 했어요?','What did you do in Korea?'],['o','어제 부산에 갔어요.','I went to Busan yesterday.'],['c','와, 좋았겠어요!','Wow, that must have been nice!'],['o','네, 비쌌지만 재미있었어요.','Yes, it was expensive but fun.'],['c','토요일에 시간 있어요? 같이 치킨 먹을래요?','Are you free on Saturday? Want to get chicken together?'],['o','네, 좋아요!',"Yes, I'd love to!"]],
+phrases: [['만나서 반가워요','man-na-seo ban-ga-wo-yo','Nice to meet you'],['친구하고 홍대에 갔어요','chin-gu-ha-go hong-dae-e ga-sseo-yo','I went to Hongdae with a friend'],['어렵지만 재미있어요','eo-ryeop-jji-man jae-mi-i-sseo-yo',"It's hard but fun"],['나비 씨는요?','na-bi ssi-neun-yo','How about you, Nabi?'],['무슨 뜻이에요?','mu-seun tteu-si-e-yo','What does that mean? (your rescue phrase)']],
+parts: [[['만나서','because we met, from 만나다'],['반가워요','I am glad']],
+[['친구하고','with a friend'],['홍대에','to Hongdae'],['갔어요','went, from 가다']],
+[['어렵지만','hard, but... from 어렵다'],['재미있어요','it is fun']],
+[['나비 씨','Nabi, politely. 씨 goes after a name'],['는','as for'],['요?','keeps it polite']],
+[['무슨','what kind of'],['뜻','meaning'],['이에요?','is it?']]],
+questions: [['어느 나라에서 왔어요?','Which country are you from?',['Which country do you want to visit?','When did you arrive?']],['한국에서 뭐 했어요?','What did you do in Korea?',['What will you do in Korea?','What do you like about Korea?']],['매운 음식 먹을 수 있어요?','Can you eat spicy food?',['Do you want spicy food?','Is Korean food spicy?']],['왜 한국어를 배워요?','Why are you learning Korean?',['Where are you learning Korean?','How long have you been learning Korean?']],['같이 치킨 먹을래요?','Want to get chicken together?',['Did you eat chicken?','Do you like chicken?']]],
+grammar: [
+{name:'Saying what you are talking about',form:'noun + 은/는',why:'은/는 sets the topic: "as for me...". 이/가 points to which one, and 은/는 says something about it, often to compare. Use 은 after a consonant and 는 after a vowel.',d:[
+["I'm a student",['저','+는','학생','+이에요'],'+은','저 ends in a vowel, so it takes 는.'],
+['My name is Minji',['제 이름','+은','민지예요'],'+는','이름 ends in the consonant ㅁ, so it takes 은.'],
+['Korean is fun',['한국어','+는','재미있어요'],'+은','한국어 ends in a vowel, so it takes 는.'],
+['How about you, Nabi?',['나비 씨','+는요?'],'+은요?','씨 ends in a vowel, so it takes 는. This hands the same question back.']]},
+{name:'Talking about the past',form:'verb + -았/었어요',why:'Take the 요 form you know and add ㅆ어요: 가요 → 갔어요, 먹어요 → 먹었어요. Verbs with 하다 become 했어요.',d:[
+['I went to Hongdae',['홍대','+에','갔어요'],'가었어요','가 + 았어요 squeezes together into 갔어요.'],
+['I ate bibimbap',['비빔밥','+을','먹었어요'],'먹았어요','The vowel in 먹 is ㅓ, so it takes 었어요. Only ㅏ and ㅗ take 았어요.'],
+['I came to Korea yesterday',['어제','한국에','왔어요'],'오았어요','오 + 았어요 squeezes together into 왔어요.'],
+['I studied Korean',['한국어','+를','공부했어요'],'공부하었어요','하다 always becomes 했어요.']]},
+{name:'Saying what you can do',form:'verb + -(으)ㄹ 수 있어요',why:'This means "can". Drop 다. Add ㄹ under a vowel, or 을 after a consonant, then 수 있어요. Swap in 없어요 for "can\'t".',d:[
+['I can eat spicy food',['매운 음식을','먹을','수','있어요'],'먹는','먹 ends in a consonant, so it takes 을: 먹을 수 있어요.'],
+['I can speak a little Korean',['한국어를','조금','할','수 있어요'],'하을','하 ends in a vowel, so ㄹ goes underneath: 할.'],
+["I can't go tomorrow",['내일','갈 수','없어요'],'있어요','있어요 would mean you can. Use 없어요 for "can\'t".'],
+['Can you meet on Saturday?',['토요일에','만날 수','있어요?'],'만나을 수','만나 ends in a vowel, so ㄹ goes underneath: 만날.']]},
+{name:'Giving a reason',form:'verb + -아/어서',why:'The reason comes first in Korean: "I like dramas, so I learn." Take the 요 form, drop 요 and add 서: 좋아해요 → 좋아해서.',d:[
+["I'm learning because I like dramas",['드라마를','좋아해서','배워요'],'좋아하서','Start from the 요 form: 좋아해요 → 좋아해서.'],
+['It was delicious, so I ate a lot',['맛있어서','많이','먹었어요'],'맛있었어서','Only the last verb shows the past. The part before 서 stays the same.'],
+["Sorry I'm late",['늦어서','미안해요'],'늦지만','지만 means "but". The reason for a sorry or a thank you takes -아/어서.'],
+["I'm tired, so I want to go home",['피곤해서','집에','가고','싶어요'],'피곤하서','Start from the 요 form: 피곤해요 → 피곤해서.']]},
+{name:'Saying but',form:'verb + -지만',why:'Drop 다 and add 지만. The verb never changes shape: 맵다 → 맵지만. One small ending turns two short sentences into a real opinion.',d:[
+['Korean is hard but fun',['한국어는','어렵지만','재미있어요'],'어려워지만','Drop 다 from 어렵다 and add 지만.'],
+["It's spicy but delicious",['맵지만','맛있어요'],'매워지만','Drop 다 from 맵다 and add 지만.'],
+["I want to go, but I don't have time",['가고','싶지만','시간이','없어요'],'싶어지만','Drop 다 from 싶다 and add 지만.'],
+['It was expensive but good',['비쌌지만','좋았어요'],'비싸지만','비싸지만 is "it is expensive, but". For the past, use 비쌌지만.']]}],
+pantry: ['은/는', '-았/었어요', '-(으)ㄹ 수 있어요', '-아/어서', '-지만'],
+},
 };
 // Two things joined with 하고 can go in either order.
 const isRight = (put, ans) => {
@@ -195,5 +238,6 @@ const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세
   ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/],
   ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/],
   ['을/를', /[가-힣](을|를)\s*[가-힣]/], ['안 + verb', /(^|\s)안\s?(매|맵|시켰|시킬|먹|가|돼|필요)/], ['-고 싶어요', /고\s*싶어요/], ['-(으)세요', /(드|계|앉으|받으|가|오|기다리)세요/],
-  ['어디예요?', /어디\s*(예요|에요|있어요|에 있어요)/], ['에', /[가-힣]에\s*(가|갈|있|닫|열)/], ['-(으)면', /(가|타|건너|내리|돌|으|하|멀)면(\s|$)/], ['-아/어야 돼요', /야\s*(돼|되|해)요?/]];
+  ['어디예요?', /어디\s*(예요|에요|있어요|에 있어요)/], ['에', /[가-힣]에\s*(가|갈|있|닫|열)/], ['-(으)면', /(가|타|건너|내리|돌|으|하|멀)면(\s|$)/], ['-아/어야 돼요', /야\s*(돼|되|해)요?/],
+  ['은/는', /(^|\s)(저|나)는|(씨|한국어|영어)는|(이름|음식|요일|김밥)은/], ['-았/었어요', /[가-힣](았|었)어|[했갔왔봤샀탔났렸웠셨잤쳤썼]어/], ['-(으)ㄹ 수 있어요', /[가-힣]\s*수\s*(있|없)/], ['-아/어서', /[해워어아와려]서(\s|요|$)/], ['-지만', /[가-힣]{2,}지만|[^하\s]지만/]];
 if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };

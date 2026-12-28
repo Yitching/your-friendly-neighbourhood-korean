@@ -60,6 +60,22 @@ w('far',0,['바나나','에펠탑 어디예요?','약국 어디 있어요?','멀
 for(const tw of['closed','far','together'])for(const n of[0,1,2,3])for(const i of[0,1]){let o=R.newOrder(tw,n),k=0;while(R.nextState(o)!=='end'&&k++<20){const s=R.nextState(o),h=R.hints(o,s),j=['way','more'].includes(s)&&k>4+i?s==='way'?0:1:i,r=R.answer(o,s,(h[j]||h[0])[0]);a(r.ok&&!r.rescue&&!r.note,s+i);a(R.TIPS[s]);o=r.o}a(k<20,tw+n+i)}
 console.log('street ok');
 
+// ---- river ----
+const N=require('./river.js');
+function chat(tw,says){let o=N.newOrder(tw),path=[],rep='';for(const s of says){const st=N.nextState(o);heard(N.line(o,st));heard(N.huh(o));const r=N.answer(o,st,s);heard(r.reply);path.push(st+(r.rescue?'?':r.note?'~':r.ok?'':'!'));rep=r.reply?.[0];o=r.o}return path.join(' ')+' > '+N.nextState(o)+(rep?' '+rep:'')}
+const c=(tw,says,want)=>a.equal(chat(tw,says),want);
+c('invite',['저는 네이선이에요','호주에서 왔어요','친구하고 홍대에 갔어요','네, 먹을 수 있어요','어렵지만 재미있어요','드라마를 좋아해서 배워요','뭐 좋아해요?','어디에 살아요?','네, 좋아요!','네, 또 만나요!'],'name from did food hard why ask ask invite bye > end');
+c('casual',['네이선','일본','응, 좋아','비빔밥 먹었어','응','재밌어','친구가 있어서'],'name~ from~ speak did food hard why > ask 와, 멋있다!');
+c('casual',['안녕하세요','예린이에요','미국 사람이에요. 나비 씨는요?','아니요, 존댓말이 편해요','홍대에 가요'],'name name from speak did~ > food 와, 좋았겠어요!');
+c('age',['네','바나나예요','바나나','영국에서 왔어요','무슨 뜻이에요?','부산에 다시 갔어요','너는?','아니요, 못 먹어요'],'name! name from! from did? did food food > hard 괜찮아요. 저도 잘 못 먹어요.');
+{let o={...N.newOrder('age'),name:1,from:1,did:1,food:1,hard:1,why:1};const r=(s,st=N.nextState(o))=>{const x=N.answer(o,st,s);heard(x.reply);o=x.o;return x.reply?.[0]};
+a.equal(r('영어 할 수 있어요?'),'영어는 조금 할 수 있어요.');a.equal(r('없어요'),undefined);a.equal(N.nextState(o),'age');a.equal(r('스물다섯 살이에요'),'와, 우리 동갑이에요!');a.equal(N.nextState(o),'bye')}
+a.equal(N.answer({twist:'invite',asked:2},'invite','다음에 가요').reply[0],'괜찮아요. 다음에 같이 가요.');a.equal(N.answer({twist:'invite',asked:2},'invite','일요일은 어때요?').reply[0],'네, 그날도 좋아요!');
+a(N.answer({asked:0},'did','먹었어').casual===undefined||!N.answer({asked:0,banmal:true},'did','좋아').casual);
+for(const st of Object.keys(N.HINTS))for(const[k]of N.hints({banmal:true},st))a(!/요[!?]?$/.test(k),k);
+for(const tw of['invite','casual','age'])for(const i of[0,1]){let o=N.newOrder(tw),k=0;while(N.nextState(o)!=='end'&&k++<20){const s=N.nextState(o),h=N.hints(o,s)[i][0],r=N.answer(o,s,h);a(r.ok&&!r.rescue&&!r.note&&!r.casual,s+h);heard(r.reply);a(N.TIPS[s]);o=r.o}a(k<20)}
+console.log('river ok');
+
 // ---- review ----
 const V=require('./review.js'),{SCENES:SC}=require('./scenes.js'),blank=()=>({at:Object.fromEntries(Object.keys(SC).map(k=>[k,{g:0,done:[]}])),rev:{}});
 {const P=blank();a.equal(V.due(P,SC,100).length,0);P.at.cafe.g=12;P.at.taxi.g=4;P.at.taxi.done=[2];
@@ -69,6 +85,12 @@ V.grade(P,'cafe-d0',true,101);a.deepEqual(P.rev['cafe-d0'],{b:3,d:104});V.grade(
 a(V.said('3,000원',['삼','+천','원']));a(V.said('커피하고 물 주세요.',['물','+하고','커피','주세요']));a(V.said('1번 출구로 가 주세요',['일 번','출구','+로','가 주세요']));a(V.said('물 있어요',['물','있어요?']));a(!V.said('물 없어요',['물','있어요?']));
 a.equal(V.today(new Date(2026,0,2,0,5))-V.today(new Date(2026,0,1,23,55)),1)}
 console.log('review ok');
+
+// ---- practice corner and phrasebook ----
+const X=require('./extras-data.js'),{joinTiles:J}=require('./scenes.js'),voiced=new Set([...said].map(t=>t.replace(/[.!]$/,''))),need=t=>a(voiced.has(t.replace(/[.!]$/,'')),'not recorded: '+t);
+for(const c of Object.values(SC)){a.equal(c.pantry.length,c.grammar.length,c.name);c.grammar.forEach(g=>a.equal(g.d.length,4,g.name));c.phrases.forEach(x=>need(x[0]));Object.values(c.talk.HINTS).flat().forEach(h=>need(h[0]));c.grammar.forEach(g=>g.d.forEach(d=>need(J(d[1]))))}
+for(const l of X.read){a(l.d.length>=5);a.equal(new Set(l.d.map(x=>x[l.signs?3:2])).size,l.d.length)}a.equal(new Set(X.times.map(x=>x[1])).size,X.times.length);
+console.log('extras ok');
 
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----
 const fs=require('fs'),lines=require('./lines.js'),{SCENES}=require('./scenes.js');

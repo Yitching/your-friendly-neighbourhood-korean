@@ -12,13 +12,16 @@ for i,who,text,k,v in jobs:
     if os.path.exists(f):continue
     best=None
     for ease in(1,.92,.85,.8,1.1,1.15,.75,.7): # fast short lines can lose their ending, so ease off if a clip isn't understood
-        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',{'r':1,'o':8,'t':7,'p':4,'b':2,'j':5}[who],v*ease,10)
-        loud=np.where(np.abs(a)>.01)[0];a=a[max(0,loud[0]-sr//30):loud[-1]+sr//10].copy()
+        a,sr=gen(T,text if text[-1] in '.?!' else text+'.',{'r':1,'o':8,'t':7,'p':4,'b':2,'j':5,'c':0}[who],v*ease,10)
+        loud=np.where(np.abs(a)>.01)[0]
+        if len(loud)<sr//20:continue # single words sometimes come out silent
+        a=a[max(0,loud[0]-sr//30):loud[-1]+sr//10].copy()
         n0=sr//100;a[:n0]*=np.linspace(0,1,n0);a[-n0:]*=np.linspace(1,0,n0)
         act=a[np.abs(a)>.02];a*=min(.12/np.sqrt((act**2).mean()),.89/np.abs(a).max())
         h=hear(R,a,sr);q=max(sim(text,x) for x in h)
         if best is None or q>best[0]:best=(q,a,h)
         if q>=.99:break
+    if best is None:print('SILENT',i,k,text);continue
     q,a,h=best
     subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-b:a','64k',f],input=a.astype(np.float32).tobytes(),check=True)
     fr=a[:len(a)//441*441].reshape(-1,441);e=np.sqrt((fr**2).mean(1))

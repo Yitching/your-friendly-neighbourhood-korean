@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dongne: check our Korean</title><style>
+body{margin:0 auto;max-width:760px;padding:24px 16px 120px;background:#fff6f3;color:#4b1a2a;font:16px/1.5 "Nanum Gothic",system-ui,sans-serif}h1,h2{font-family:Jua,system-ui,sans-serif;font-weight:400;line-height:1.15}h2{margin:36px 0 8px}
+.l{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f0c9cd}.l p{margin:0}.l span{font-size:20px;display:block;word-break:keep-all}small{font-size:14px}
+button{font:inherit;font-weight:800;color:#4b1a2a;background:#fff;border:2px solid #4b1a2a;border-radius:14px;min-height:44px;min-width:44px;padding:6px 12px;cursor:pointer}button:hover,.f[aria-pressed=true]{background:#ffe08a}button:focus-visible,textarea:focus-visible{outline:3px solid #d92b4b;outline-offset:2px}
+textarea{grid-column:2/-1;font:inherit;color:inherit;border:2px solid #4b1a2a;border-radius:14px;padding:8px 12px;width:100%;box-sizing:border-box}#bar{position:fixed;inset:auto 0 0;background:#fff;border-top:2px solid #4b1a2a;padding:12px 16px;display:flex;gap:16px;justify-content:center;align-items:center}#bar button{background:#d92b4b;color:#fff}</style></head><body>
+<h1>Please check our Korean</h1><p lang="ko" style="font-size:18px">한국어가 자연스러운지 확인해 주세요. 이상한 문장은 Fix를 누르고 더 자연스러운 표현을 써 주세요. 다 하시면 아래 버튼으로 복사해서 보내 주세요.</p><p>These are all <!--COUNT--> lines the app speaks. Tap Fix on any line that sounds wrong, unnatural or badly pronounced, and write what you'd say. Your notes stay on this device until you copy and send them.</p>
+<!--ROWS-->
+<div id="bar"><span id="n" role="status">No notes yet</span><button id="copy">Copy my notes</button></div>
+<script>
+const K='dongne-check';let N={};try{N=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const say=new Audio(),n=document.getElementById('n'),count=()=>{const c=Object.keys(N).length;n.textContent=c?c+(c>1?' notes':' note'):'No notes yet';try{localStorage.setItem(K,JSON.stringify(N))}catch{}};
+function open(l){const t=document.createElement('textarea'),i=l.dataset.i;t.rows=2;t.setAttribute('aria-label','What should it be?');t.placeholder='더 자연스러운 표현 / what you would say';t.value=N[i]||'';t.oninput=()=>{N[i]=t.value;count()};l.append(t);l.querySelector('.f').setAttribute('aria-pressed','true');return t}
+document.querySelectorAll('.l').forEach(l=>{const i=l.dataset.i;l.querySelector('.p').onclick=()=>{say.src='audio/n'+i+'.mp3';say.play().catch(()=>{})};
+l.querySelector('.f').onclick=e=>{const t=l.querySelector('textarea');if(t){t.remove();delete N[i];e.target.setAttribute('aria-pressed','false')}else{N[i]='';open(l).focus()}count()};if(i in N)open(l)});count();
+document.getElementById('copy').onclick=async()=>{const x=Object.keys(N).map(i=>i+'. '+document.querySelector('[data-i="'+i+'"] span').textContent+' -> '+(N[i]||'(sounds wrong)')).join('\n');if(!x){n.textContent='Tap Fix on a line first';return}try{await navigator.clipboard.writeText(x);n.textContent='Copied. Now paste it in a message.'}catch{prompt('Copy these notes',x)}};
+</script></body></html>

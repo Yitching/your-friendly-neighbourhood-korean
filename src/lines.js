@@ -1,6 +1,6 @@
 // Lists every line the app can speak, straight from the lesson content, so audio never drifts from the text.
 // Audio files are numbered by position here: only ever add new stops at the end.
-const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),F=require('./restaurant.js'),R=require('./street.js'),{SCENES,joinTiles}=require('./scenes.js');
+const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),F=require('./restaurant.js'),R=require('./street.js'),V=require('./river.js'),X=require('./extras-data.js'),{SCENES,joinTiles}=require('./scenes.js');
 function stop(c,extra){
   const host=new Set(extra.slice(0,2)),otter=new Set();
   c.dialog.forEach(d=>(d[0]==='o'?otter:host).add(d[1]));c.phrases.forEach(p=>host.add(p[0]));c.questions.forEach(q=>host.add(q[0]));c.grammar.forEach(g=>g.d.forEach(d=>host.add(joinTiles(d[1]))));
@@ -30,6 +30,9 @@ food.push(...replies('restaurant.js'));
 const street=['네? 다시 한번 말씀해 주세요.','안녕하세요. 뭐 도와드릴까요?'];
 for(const x of[{},{lost:1},{left:1},{way:1},{way:2}])for(const st of['place','way','check','closed','far','together','praise','more','bye','end'])street.push(R.line(x,st)[0]);
 street.push(...replies('street.js'));
-const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store),...stop(SCENES.food,food),...stop(SCENES.street,street)];
+const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store),...stop(SCENES.food,food),...stop(SCENES.street,street),...stop(SCENES.river,['네? 다시 한번 말씀해 주세요.',...V.LINES,...Object.values(V.TIPS).map(t=>t[0])]),...X.lines.map(t=>['r',t])];
+// Suggested answers, for the phrasebook. Anything already recorded is skipped.
+const have=new Set(all.map(l=>l[1].replace(/[.!]$/,'')));
+for(const c of Object.values(SCENES))for(const[t]of Object.values(c.talk.HINTS).flat())if(!have.has(t.replace(/[.!]$/,''))){have.add(t.replace(/[.!]$/,''));all.push(['r',t])}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;
