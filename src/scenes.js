@@ -1,6 +1,6 @@
-// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js and store.js.
+// Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js and restaurant.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
-if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js');
+if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js');
 const SCENES = {
 cafe: {
 name: 'Café', host: 'Rabbit', who: 'r', talk: CAFE, twists: ['ice', 'small', 'wait'], sorry: ['ice', 'small', 'wait'],
@@ -106,6 +106,44 @@ grammar: [
 ['20,000 won',['이','+만','원'],'이십천','20,000 is two 만, so 이만.']]}],
 pantry: ['있어요 / 없어요', '이/가', '하고', 'prices: 천, 만'],
 },
+food: {
+name: 'Restaurant', host: 'Grandma Bear', who: 'b', talk: FOOD, twists: ['mixup', 'two', 'wait'], sorry: ['wait', 'min'],
+hello: ['어서 오세요!', 'Welcome!'], bye: ['또 오세요!', 'Come again!'],
+listen: 'Have lunch with Otter', listenQ: 'Grandma Bear cooks everything herself. What does Otter have?',
+quiz: ['A table for one, and a spicy stew', 'A table for two, and a spicy stew', "A table for one, and a stew that isn't spicy"],
+goal: "get a table for two, then order bulgogi and something that isn't spicy", turn: 'Your turn to eat out', begin: 'Go inside', again: 'Eat here again with a new surprise',
+done: 'You had a whole meal in Korean', left: 'No meal this time, but Grandma Bear understood you perfectly.', can: "get a table, order what you want, say what you don't want", tryIt: '물을 마시고 싶어요',
+dialog: [['b','어서 오세요. 몇 분이세요?','Welcome! How many people?'],['o','한 명이요.','Just one.'],['b','뭐 드릴까요?','What can I get you?'],['o','김치찌개 주세요.','Kimchi stew, please.'],['b','조금 매운데, 괜찮으세요?',"It's a little spicy. Is that okay?"],['o','네, 괜찮아요.',"Yes, that's fine."],['b','맛있게 드셨어요?','Did you enjoy your meal?'],['o','네, 맛있었어요.','Yes, it was delicious.'],['b','네, 구천 원입니다.',"Okay, that's 9,000 won."],['o','카드로 할게요.',"I'll pay by card."]],
+phrases: [['두 명이요','du myeong-i-yo','Two people'],['불고기를 먹고 싶어요','bul-go-gi-reul meok-kko si-peo-yo',"I'd like to eat bulgogi"],['안 맵게 해 주세요','an maep-kke hae ju-se-yo','Please make it not spicy'],['저는 이거 안 시켰어요','jeo-neun i-geo an si-kyeo-sseo-yo',"I didn't order this"],['뭐라고 하셨어요?','mwo-ra-go ha-syeo-sseo-yo','What did you say? (your rescue phrase)']],
+parts: [[['두','two (둘, shortened before a counter)'],['명','counter for people'],['이요','makes a short answer polite']],
+[['불고기를','불고기 "bulgogi" + 를, marking what you eat'],['먹고','eat, from 먹다'],['싶어요','want to']],
+[['안','not'],['맵게','spicily, from 맵다'],['해','make, do, from 하다'],['주세요','please do it']],
+[['저는','저 "I" + 는 "as for"'],['이거','this'],['안','not'],['시켰어요','ordered, from 시키다']],
+[['뭐라고','what, when asking about words'],['하셨어요?','did you say? (polite)']]],
+questions: [['몇 분이세요?','How many people?',['How many minutes?','What time is it?']],['뭐 드릴까요?','What can I get you?',['What did you order?','Did you enjoy it?']],['조금 매운데, 괜찮으세요?','Is a little spicy okay?',['Is a short wait okay?','Is two portions okay?']],['더 시키실 거 있으세요?','Anything else to order?',['More side dishes?','Are you ready to pay?']],['맛있게 드셨어요?','Did you enjoy your meal?',['What would you like to eat?','Is it too spicy?']]],
+grammar: [
+{name:'What you do it to',form:'noun + 을/를',why:'을/를 marks the thing you eat, drink, order or see. Use 을 after a consonant and 를 after a vowel. Like 이/가, people often drop it in quick speech.',d:[
+['I ordered bulgogi',['불고기','+를','시켰어요'],'+을','불고기 ends in a vowel, so it takes 를.'],
+['I eat bibimbap',['비빔밥','+을','먹어요'],'+를','밥 ends in the consonant ㅂ, so it takes 을.'],
+['I drink water',['물','+을','마셔요'],'+를','물 ends in the consonant ㄹ, so it takes 을. ㄹ is only special with (으)로.'],
+['Please show me the menu',['메뉴','+를','보여','주세요'],'+을','메뉴 ends in a vowel, so it takes 를.']]},
+{name:'Saying not',form:'안 + verb',why:'Put 안 straight in front of the verb or describing word: 매워요 (it is spicy) → 안 매워요. It means "not" or "don\'t".',d:[
+["It isn't spicy",['안','매워요'],'없어요','없어요 is for things that are missing. To say "not", use 안.'],
+["I don't eat meat",['고기','+를','안','먹어요'],'없어요','안 goes right before the verb, after the thing you eat.'],
+["I didn't order this",['이거','안','시켰어요'],'못','못 means "can\'t" or "couldn\'t". For "didn\'t", use 안.'],
+["I'm not going",['저는','안','가요'],'아니요','아니요 is "no" as an answer. In front of a verb, use 안.']]},
+{name:'Saying what you want to do',form:'verb + -고 싶어요',why:'Drop 다 and add 고 싶어요. The verb never changes shape, so this is one of the easiest endings: 먹다 → 먹고 싶어요.',d:[
+['I want to eat bulgogi',['불고기','+를','먹고','싶어요'],'먹어','Drop 다 from 먹다 and add 고.'],
+['I want to drink water',['물','+을','마시고','싶어요'],'마셔','마시다 → 마시고. No change to the verb.'],
+['I want to go to Seoul Station',['서울역','+에','가고','싶어요'],'+에서','에 marks where you are going. 에서 would mean "from" or "at".'],
+['I want to sit here',['여기','앉고','싶어요'],'앉아','앉다 → 앉고.']]},
+{name:'Polite requests',form:'verb + -(으)세요',why:"You've heard this all over town: 어서 오세요, 어디로 가세요? It shows respect to the person doing the action, so never use it about yourself. Add 세요 after a vowel or 으세요 after a consonant.",d:[
+['Please sit here',['여기','앉으세요'],'앉세요','앉 ends in a consonant, so it takes 으세요.'],
+['Please take this',['이거','받으세요'],'받세요','받 ends in a consonant, so it takes 으세요.'],
+['Please wait a moment',['잠깐만','기다리세요'],'기다리으세요','기다리 ends in a vowel, so it takes 세요.'],
+['Enjoy your meal',['맛있게','드세요'],'먹으세요','먹다 has its own respectful word, 드시다, so staff say 드세요.']]}],
+pantry: ['을/를', '안 + verb', '-고 싶어요', '-(으)세요'],
+},
 };
 // Two things joined with 하고 can go in either order.
 const isRight = (put, ans) => {
@@ -117,5 +155,6 @@ const joinTiles = a => a.reduce((s, x) => x[0] === '+' ? s + x.slice(1) : s ? s 
 // Patterns the app can spot in something the learner said or typed.
 const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세|네)\s*잔/], ['-(으)ㄴ + noun', /(작은|큰|따뜻한|차가운)\s*[가-힣]/], ['(으)로', /[가-힣]로\s*(주세요|할게요|부탁|가)/], ['-(으)ㄹ게요', /[가-힣]게요/],
   ['(으)로 가 주세요', /로\s*가\s*주세요/], ['에서', /에서|[여저거]기서/], ['-아/어 주세요', /(가|세워|내려|말해|기다려|유턴해|돌려|열어|해)\s*주세요/], ['있어요 / 없어요', /있어요|없어요/],
-  ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/]];
+  ['이/가', /(물|밥|면|우산|현금|영수증)이\s*(있|없|안)|(카드|봉투|충전기|우유|커피|과자)가\s*(있|없|안)/], ['하고', /[가-힣]하고\s*[가-힣]/], ['prices: 천, 만', /[천만백0]\s*원/],
+  ['을/를', /[가-힣](을|를)\s*[가-힣]/], ['안 + verb', /(^|\s)안\s?(매|맵|시켰|시킬|먹|가|돼|필요)/], ['-고 싶어요', /고\s*싶어요/], ['-(으)세요', /(드|계|앉으|받으|가|오|기다리)세요/]];
 if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };

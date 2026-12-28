@@ -1,6 +1,6 @@
 // Lists every line the app can speak, straight from the lesson content, so audio never drifts from the text.
 // Audio files are numbered by position here: only ever add new stops at the end.
-const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),{SCENES,joinTiles}=require('./scenes.js');
+const {CAFE,...L}=require('./logic.js'),T=require('./taxi.js'),M=require('./store.js'),F=require('./restaurant.js'),{SCENES,joinTiles}=require('./scenes.js');
 function stop(c,extra){
   const host=new Set(extra.slice(0,2)),otter=new Set();
   c.dialog.forEach(d=>(d[0]==='o'?otter:host).add(d[1]));c.phrases.forEach(p=>host.add(p[0]));c.questions.forEach(q=>host.add(q[0]));c.grammar.forEach(g=>g.d.forEach(d=>host.add(joinTiles(d[1]))));
@@ -20,6 +20,12 @@ const names=Object.keys(M.ITEMS);
 for(const k of names)store.push(M.found(k)[0]);
 for(const x of names)for(const y of names)store.push(M.line({items:x===y?[x]:[x,y]},'pay')[0]);
 store.push('죄송해요, 한 번에 두 가지만 도와드릴 수 있어요.','죄송해요, 지금은 하나씩만 있어요.','네, 둘 다 저기 있어요.','네, 천천히 보세요.','죄송해요, 그건 없어요.','네, 맞아요.','그럼 현금으로 하셔도 돼요.');
-const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store)];
+const food=['네? 다시 한번 말씀해 주세요.','어서 오세요. 몇 분이세요?'];
+for(const x of[{},{nudge:1},{left:1},{dishes:[['냉면',1]]},{dishes:[['냉면',1],['떡볶이',1]]}])for(const st of['people','wait','order','min','spicy','more','mixup','banchan','enjoy','bye','end'])food.push(F.line({dishes:[],...x},st)[0]);
+const all1=Object.keys(F.DISHES).flatMap(k=>[[k,1],[k,2]]);
+for(const x of all1)for(const y of[null,...all1])if(!y||y[0]!==x[0])food.push(F.line({dishes:y?[x,y]:[x]},'pay')[0]);
+// Replies are written in restaurant.js as reply = ['Korean', 'English'].
+for(const m of require('fs').readFileSync(__dirname+'/restaurant.js','utf8').split('const HINTS')[0].matchAll(/(?:reply = |\? |: )\['([^']+)', ["']/g))food.push(m[1]);
+const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.store,store),...stop(SCENES.food,food)];
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

@@ -38,6 +38,27 @@ for(const tw of['soldout','card','offer'])for(const i of[0,1]){let o=M.newOrder(
 const{isRight}=require('./scenes.js');a(isRight(['커피','+하고','물','주세요'],['물','+하고','커피','주세요']));a(!isRight(['물','커피','+하고','주세요'],['물','+하고','커피','주세요']));
 console.log('store ok');
 
+// ---- restaurant ----
+const F=require('./restaurant.js');
+function eat(tw,says){let o=F.newOrder(tw),path=[];for(const s of says){const st=F.nextState(o);heard(F.line(o,st));const r=F.answer(o,st,s);heard(r.reply);path.push(st+(r.rescue?'?':r.ok?'':'!'));o=r.o}return path.join(' ')+' > '+F.nextState(o)+' '+o.dishes.map(d=>d.join('')).join('+')}
+const f=(tw,says,want)=>a.equal(eat(tw,says),want);
+f('mixup',['두 명이요','불고기를 먹고 싶어요','비빔밥도 주세요','저는 냉면을 안 시켰어요','아니요, 배불러요','네, 맛있었어요','이만사천 원이요?','카드로 할게요','안녕히 계세요'],'people order more mixup banchan enjoy pay pay bye > end 불고기1+비빔밥1');
+f('two',['2명이요','불고기 주세요','네, 이 인분 주세요','안 매운 거 있어요?','김치찌개 주세요','안 맵게 해 주세요','네, 더 주세요','네'],'people order min more more spicy banchan enjoy > pay 불고기2+김치찌개1');
+f('wait',['혼자예요','네, 기다릴게요','뭐라고 하셨어요?','피자 주세요','물 주세요','비빔밥은 매워요?','떡볶이 주세요','아니요','삼겹살 이 인분하고 냉면 주세요'],'people wait order? order order order order spicy order > banchan 삼겹살2+냉면1');
+f('mixup',['바나나','세 명','냉면 하나 주세요','없어요','감사합니다','아니요'],'people! people order more mixup mixup > banchan 냉면1');
+for(const tw of['mixup','two','wait'])for(const i of[0,1]){let o=F.newOrder(tw),n=0;while(F.nextState(o)!=='end'&&n++<20){const s=F.nextState(o),k=s==='order'&&n>3?0:i,r=F.answer(o,s,F.HINTS[s][k][0]);a(r.ok&&!r.rescue,s+i);a(F.TIPS[s]);o=r.o}a(n<20,tw+i)}
+console.log('restaurant ok');
+
+// ---- review ----
+const V=require('./review.js'),{SCENES:SC}=require('./scenes.js'),blank=()=>({at:Object.fromEntries(Object.keys(SC).map(k=>[k,{g:0,done:[]}])),rev:{}});
+{const P=blank();a.equal(V.due(P,SC,100).length,0);P.at.cafe.g=12;P.at.taxi.g=4;P.at.taxi.done=[2];
+a.equal(V.due(P,SC,100).length,21);const ids=V.pick(P,SC,100);a.equal(ids.length,10);a.equal(new Set(ids).size,10);
+V.grade(P,'cafe-d0',true,100);a.deepEqual(P.rev['cafe-d0'],{b:2,d:101});V.grade(P,'cafe-d0',true,100);a.equal(P.rev['cafe-d0'].b,2,'early practice does not move the schedule');
+V.grade(P,'cafe-d0',true,101);a.deepEqual(P.rev['cafe-d0'],{b:3,d:104});V.grade(P,'cafe-d1',false,100);a.equal(V.due(P,SC,100).length,19);a.equal(V.pick(P,SC,101)[0]!==undefined&&V.pick(P,SC,101).includes('cafe-d1'),true,'weak cards come first');
+a(V.said('3,000원',['삼','+천','원']));a(V.said('커피하고 물 주세요.',['물','+하고','커피','주세요']));a(V.said('1번 출구로 가 주세요',['일 번','출구','+로','가 주세요']));a(V.said('물 있어요',['물','있어요?']));a(!V.said('물 없어요',['물','있어요?']));
+a.equal(V.today(new Date(2026,0,2,0,5))-V.today(new Date(2026,0,1,23,55)),1)}
+console.log('review ok');
+
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----
 const fs=require('fs'),lines=require('./lines.js'),{SCENES}=require('./scenes.js');
 lines.forEach((l,i)=>{for(const k of'snf')a(fs.existsSync(`${__dirname}/../docs/audio/${k}${i}.mp3`),`no audio ${k}${i}: ${l[1]}`)});
