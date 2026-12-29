@@ -72,9 +72,11 @@ Reply with only one JSON object, keys in this order:
     if (fix && FX.plain(fix).startsWith(FX.plain(said)) && grow.some(g => FX.plain(g.ko) === FX.plain(fix))) fix = '';
     return { ko, en: str(d.en, 400), ok: d.understood !== false, fix, why: fix ? str(d.why, 360) : '', grow, done: [...new Set(Array.isArray(d.done) ? d.done : [])].filter(n => [1, 2, 3].includes(n)), next: (Array.isArray(d.try) ? d.try : []).map(x => [str(x?.ko, 120), str(x?.en, 160)]).filter(x => FX.hangul(x[0])).slice(0, 2) };
   }
+  // A task that names a pattern only counts once the learner has used it. Checked here, because the AI is sometimes too kind.
+  const did = (t, turns, done) => { const need = role(t)?.[5]; return done.filter(n => !need || turns.some(x => x.me && need[n - 1].test(x.text))); };
   // Nabi's line comes first in the reply, so it can be shown and spoken before the rest has arrived.
   function early(text) { const m = text.match(/"ko"\s*:\s*("(?:[^"\\]|\\.)*")/); try { return m ? JSON.parse(m[1]) : ''; } catch { return ''; } }
   const trouble = c => ({ not_granted: "Claude wasn't allowed for this page, so Nabi can't chat freely. Reload the page if you'd like to be asked again.", sampling_disabled: "Claude isn't available on this account.", rate_limited: 'You have reached a limit on Claude for now. Try again later.', session_expired: 'Please sign in to Claude again, then try once more.', daily_limit: "Nabi has used up today's free chats. Come back tomorrow, or practise on the Learn path.", minute_limit: 'Nabi needs a short rest. Wait a minute, then try again.', slow_down: 'Too many tries. Wait a few minutes, then try again.', bad_code: "That code didn't work. Check it and try again.", region: "The free chat can't be used from your country.", refused: "Nabi can't answer that one. Try saying something else." }[c] || "Nabi's answer didn't come through. Try again.");
-  return { TOPICS, ROLES: RO, MAX, topic, messages, rung, read, early, trouble };
+  return { TOPICS, ROLES: RO, MAX, topic, messages, rung, did, read, early, trouble };
 })();
 if (typeof module !== 'undefined') module.exports = NABI;

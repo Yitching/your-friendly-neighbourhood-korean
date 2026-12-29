@@ -81,10 +81,21 @@ const PARTICLES = (() => {
   // The same for free speech: if only the particle changed, say what each one does.
   const JOBS = [['은', '는', 'says what you are talking about'], ['이', '가', 'points out who or what'], ['을', '를', 'marks what the action is done to'], ['에서', '에서', 'is where an action happens, or where it starts'], ['한테', '한테', 'means "to" a person'], ['으로', '로', 'means "towards", "by" or "with"'], ['이랑', '랑', 'means "with" or "and"'], ['에', '에', 'is where something is, where it is going, or when'], ['도', '도', 'means "too"']];
   const split = w => { const j = JOBS.findIndex(x => [x[0], x[1]].some(p => w.length > p.length && w.endsWith(p))); if (j < 0) return null; const p = [JOBS[j][0], JOBS[j][1]].find(p => w.length > p.length && w.endsWith(p)); return { stem: w.slice(0, -p.length), p, j }; };
-  function compare(said, fix) {
-    const words = s => s.replace(/[.,!?]/g, '').trim().split(/\s+/), mine = words(said).map(split).filter(Boolean);
-    for (const w of words(fix)) { const b = split(w), a = b && mine.find(m => m.stem === b.stem && m.p !== b.p); if (!a) continue;
-      return a.j === b.j ? `${a.p} and ${b.p} mean the same. After ${b.stem}, the shape is ${b.p}.` : `${a.p} ${JOBS[a.j][2]}. ${b.p} ${JOBS[b.j][2]}, and that is what fits here.`; }
+  // Verbs that decide the particle by themselves: [the particles they take, the word that follows, why].
+  const PAIRS = [
+    [['이', '가'], /^(있|없)[어었습]/, 'With 있어요 and 없어요, the thing you have or don\'t have takes 이/가.'], [['이', '가'], /^아니/, '아니에요 always takes 이/가.'],
+    [['이', '가'], /^(좋아요|좋았|좋습|싫어요|필요)/, 'Words like 좋아요 and 필요해요 describe the thing, so it takes 이/가.'], [['을', '를'], /^(좋아하|좋아해|좋아했|싫어하|싫어해)/, '좋아하다 is something you do to the thing, so it takes 을/를.'],
+    [['을', '를'], /^(만나|만났)/, '만나다 takes 을/를 for the person you meet.'], [['을', '를'], /^(타|탔)[요어습고]?/, '타다 takes 을/를 for what you ride.'],
+    [['에'], /^(가|갔|와|왔|오|다녀)[요어습고러세]?/, 'With 가다 and 오다, the place you go to takes 에.'], [['에'], /^(있|없|살)/, 'Where something is takes 에.'],
+  ];
+  // One changed particle gets our own reason, because an AI's can be wrong. sure: nothing else changed.
+  function compare(said, fix, sure) {
+    const words = s => s.replace(/[.,!?]/g, '').trim().split(/\s+/), A = words(said), B = words(fix), mine = A.map(split).filter(Boolean);
+    if (sure && (A.length !== B.length || A.filter((w, i) => w !== B[i]).length !== 1)) return '';
+    for (const [n, w] of B.entries()) { const b = split(w), a = b && mine.find(m => m.stem === b.stem && m.p !== b.p); if (!a) continue;
+      if (a.j === b.j) return `${a.p} and ${b.p} mean the same. After ${b.stem}, the shape is ${b.p}.`;
+      const pair = PAIRS.find(x => x[0].includes(b.p) && x[1].test(B[n + 1] || ''));
+      return `${a.p} ${JOBS[a.j][2]}. ` + (pair ? pair[2] : `${b.p} ${JOBS[b.j][2]}, and that is what fits here.`); }
     return '';
   }
   return { rounds, pick, said, explain, compare, lines: rounds.slice(0, 5).flatMap(r => r.q.map(q => ['r', q.ko])) };

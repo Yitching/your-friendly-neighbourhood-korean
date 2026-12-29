@@ -1,6 +1,7 @@
 // The TOPIK path: six units that teach the Level 1 grammar the six places don't. Content only, no page code.
 // Each unit adds its words to the word packs, its scene to the short scenes and its part to Nabi's scenes, so those keep working as usual.
 // grammar.d: [English, Korean with the point in [brackets], wrong, wrong, why].  say: [English, Korean], the [bracketed] parts must be said.
+// nabi: a part as in roles.js, then what each task must contain, so a task is never ticked before the pattern was used.
 // exam: k 'hear' (choose the reply), 'news' (hear it, then answer), 'topic', 'gap', 'sign', 'not' (find the false one) or 'read'. a: the right answer first.
 const PATH = (() => {
   const UNITS = [
@@ -35,7 +36,7 @@ const PATH = (() => {
         ask: [['What does Nabi do?', 'Works at a café', 'Studies', 'Teaches Korean'], ["What is Otter's hobby?", 'Photography', 'Cooking', 'Singing']],
         tip: 'Change the job and the hobby to yours: 저는 <b>요리사</b>예요. 제 취미는 <b>운동</b>이에요.' },
       say: [["I'm not a student. I'm a cook.", '저는 학생이 [아니에요]. 요리사예요.'], ['My hobby is photography.', '[제] 취미는 사진이에요.'], ['I like exercise too.', '저[도] 운동을 좋아해요.'], ['I learn Korean every day.', '매일 한국어를 [배워요].'], ["My hometown isn't Seoul. I live in Seoul now.", '제 고향은 서울이 [아니에요]. 지금 서울에 [살아요].']],
-      nabi: ['yourself, at a language exchange', '안녕하세요! 여기 처음이에요?', 'Hi! Is this your first time here?', ['Say something about yourself with 제', "Say something you are not, with 아니에요", 'Find something you share, with 도'], 'You work at a café, and like photos and ramyeon. Guess their job wrongly once, for example 학생이에요? or 요리사예요?'],
+      nabi: ['yourself, at a language exchange', '안녕하세요! 여기 처음이에요?', 'Hi! Is this your first time here?', ['Say something about yourself with 제', "Say something you are not, with 아니에요", 'Find something you share, with 도'], 'You work at a café, and like photos and ramyeon. Guess their job wrongly once, for example 학생이에요? or 요리사예요?', [/제 ?[가-힣]/, /아니[에예]요|아닙니다/, /도([\s.,!?]|요|$)/]],
       exam: [
         { k: 'hear', who: 'c', q: '취미가 뭐예요?', en: 'What is your hobby?', a: ['사진을 찍어요.', '서울에 살아요.', '저는 학생이에요.', '네, 좋아요.'], why: 'I take photos.' },
         { k: 'hear', who: 'c', q: '이 사람은 가수예요?', en: 'Is this person a singer?', a: ['아니요, 가수가 아니에요.', '네, 가수가 없어요.', '아니요, 노래예요.', '네, 가수를 봐요.'], why: "No, they're not a singer." },
@@ -75,7 +76,7 @@ const PATH = (() => {
         ask: [['Which days does Otter work?', 'Monday to Friday', 'Only at the weekend', 'Every day'], ['When does Otter drink coffee?', 'Only in the morning', 'After work', 'Before bed']],
         tip: 'Use your own hours: <b>열 시</b>부터 <b>일곱 시</b>까지 일해요.' },
       say: [['I work from nine to six.', '아홉 시[부터] 여섯 시[까지] 일해요.'], ['I listen to music before I go to work.', '[출근하기 전에] 음악을 들어요.'], ['I have dinner and do my homework.', '저녁을 [먹고] 숙제를 해요.'], ['I exercise after class finishes.', '수업이 [끝난 후에] 운동해요.'], ['I only cook at the weekend.', '주말에[만] 요리해요.']],
-      nabi: ['yourself, catching up after work', '요즘 바빠요?', 'Are you busy these days?', ['Say when you work or study, with 부터 and 까지', 'Join two things you do, with -고', 'Say what you do before or after something, with 전에 or 후에'], 'You work from ten to seven and nap after work. Ask about their morning, their evening and their weekend.'],
+      nabi: ['yourself, catching up after work', '요즘 바빠요?', 'Are you busy these days?', ['Say when you work or study, with 부터 and 까지', 'Join two things you do, with -고', 'Say what you do before or after something, with 전에 or 후에'], 'You work from ten to seven and nap after work. Ask about their morning, their evening and their weekend.', [/부터|까지/, /고(?! ?[싶있])[\s,]/, /전에|후에/]],
       exam: [
         { k: 'hear', who: 'r', q: '몇 시까지 일해요?', en: 'What time do you work until?', a: ['여섯 시까지 일해요.', '회사에서 일해요.', '여섯 시부터 일해요.', '네, 일해요.'], why: 'I work until six.' },
         { k: 'hear', who: 'r', q: '밥을 먹기 전에 뭐 해요?', en: 'What do you do before you eat?', a: ['손을 씻어요.', '밥이 맛있어요.', '식당에 있어요.', '아니요, 안 먹어요.'], why: 'I wash my hands.' },
@@ -115,7 +116,7 @@ const PATH = (() => {
         ask: [["Why can't Otter go on Saturday?", 'They have plans with a friend', 'They have to work', "They don't like films"], ['Where will they meet?', 'In front of the cinema', 'At a noodle shop', "At Nabi's house"]],
         tip: 'Swap the day and the plan: <b>금요일</b>에 <b>쇼핑하러</b> 갈까요?' },
       say: [['Shall we go and see a film on Saturday?', '토요일에 영화 [보러 갈까요]?'], ["I can't go tomorrow. I have plans.", '내일은 [못] 가요. 약속이 있어요.'], ['Where shall we meet?', '어디에서 [만날까요]?'], ['I went shopping with a friend.', '친구[랑 쇼핑하러] 갔어요.'], ["I can't eat spicy food. Shall we have noodles?", '매운 음식을 [못] 먹어요. 국수 [먹을까요]?']],
-      nabi: ['yourself, planning the weekend with a friend', '주말에 뭐 할까요?', 'What shall we do at the weekend?', ['Suggest something with -(으)ㄹ까요?', "Say you can't do something, with 못", "Say what you'd go to do, with -(으)러"], 'You first suggest something that may not suit them: hiking at five in the morning, or a very spicy restaurant. You are happy to change the plan.'],
+      nabi: ['yourself, planning the weekend with a friend', '주말에 뭐 할까요?', 'What shall we do at the weekend?', ['Suggest something with -(으)ㄹ까요?', "Say you can't do something, with 못", "Say what you'd go to do, with -(으)러"], 'You first suggest something that may not suit them: hiking at five in the morning, or a very spicy restaurant. You are happy to change the plan.', [/까요/, /못/, /러 ?[가갈갔와왔오올]/]],
       exam: [
         { k: 'hear', who: 'c', q: '같이 저녁 먹으러 갈까요?', en: 'Shall we go and have dinner together?', a: ['네, 좋아요. 뭐 먹을까요?', '네, 저녁이에요.', '아니요, 맛있어요.', '네, 식당이 없어요.'], why: "Yes, great. What shall we eat?" },
         { k: 'hear', who: 'c', q: '왜 파티에 못 왔어요?', en: "Why couldn't you come to the party?", a: ['아파서 못 갔어요.', '친구랑 왔어요.', '파티가 재미있어요.', '내일 갈까요?'], why: "I was ill, so I couldn't go." },
@@ -155,7 +156,7 @@ const PATH = (() => {
         ask: [['What should Otter do first?', 'Book a place to stay', 'Buy a map', 'Rent a car'], ['Why take warm clothes?', "It's very windy", 'It will snow', 'The sea is cold']],
         tip: 'Say your own plan: <b>부산</b>에 갈 거예요. <b>생선을 먹으려고</b> 해요.' },
       say: [["I'm going to go to Busan on Saturday.", '토요일에 부산에 [갈 거예요].'], ["I'm planning to see the sea and eat fish.", '바다를 보고 생선을 [먹으려고] 해요.'], ["It's cold, so let's go tomorrow.", '[추우니까] 내일 가요.'], ['The view must be pretty!', '경치가 [예쁘겠어요]!'], ["There are a lot of people, so I'm going to book.", '사람이 [많으니까 예약할 거예요].']],
-      nabi: ['a taxi driver who loves to chat', '여행 오셨어요? 이제 어디 가실 거예요?', 'Are you here on a trip? Where are you going to go next?', ["Say where you're going to go, with -(으)ㄹ 거예요", "Say what you're planning to do, with -(으)려고 해요", 'Give a reason with -(으)니까'], 'It may rain this weekend. You warn them that popular places are crowded, and ask what they will do about it.'],
+      nabi: ['a taxi driver who loves to chat', '여행 오셨어요? 이제 어디 가실 거예요?', 'Are you here on a trip? Where are you going to go next?', ["Say where you're going to go, with -(으)ㄹ 거예요", "Say what you're planning to do, with -(으)려고 해요", 'Give a reason with -(으)니까'], 'It may rain this weekend. You warn them that popular places are crowded, and ask what they will do about it.', [/거[예에]요|겁니다/, /려고/, /니까/]],
       exam: [
         { k: 'hear', who: 't', q: '이번 휴가에 뭐 할 거예요?', en: 'What are you going to do on your holiday?', a: ['바다에 가려고 해요.', '바다에 갔어요.', '바다가 예뻐요.', '네, 휴가예요.'], why: "I'm planning to go to the sea." },
         { k: 'hear', who: 't', q: '밖에 비가 많이 와요.', en: "It's raining hard outside.", a: ['그럼 택시를 탈까요?', '네, 비가 없어요.', '우산이 예뻤어요.', '어제 왔어요.'], why: 'Shall we take a taxi, then?' },
@@ -195,7 +196,7 @@ const PATH = (() => {
         ask: [['What does Grandmother like more than flowers?', 'Warm clothes', 'Jewellery', 'Sweets'], ['Who else gets a present?', "Otter's younger brother", "Otter's teacher", "Otter's friend"]],
         tip: 'Choose who it is for: <b>친구</b>한테 줄 거예요, or <b>부모님</b>께 드릴 거예요.' },
       say: [["I'm looking for a present for my parents.", '부모님 선물을 [찾고 있어요].'], ['I gave my younger brother gloves.', '동생[한테] 장갑을 줬어요.'], ['This is prettier than that.', '이게 그거[보다] 예뻐요.'], ['My grandmother lives in Busan. (with respect)', '할머니께서 부산에 [사세요].'], ['Grandmother likes tea more than coffee.', '할머니께서 커피[보다] 차를 더 [좋아하세요].']],
-      nabi: ['a gift shop assistant', '어서 오세요. 누구 선물 찾으세요?', 'Welcome. Who are you buying a present for?', ['Say who it is for, with 한테 or 께', 'Compare two things with 보다', 'Say something about an older person, with -(으)세요'], 'You have gloves for 15,000 won, a scarf for 20,000 won and a necklace for 30,000 won. Ask what the person likes. If the gift is for someone young, ask whether they also need one for their parents.'],
+      nabi: ['a gift shop assistant', '어서 오세요. 누구 선물 찾으세요?', 'Welcome. Who are you buying a present for?', ['Say who it is for, with 한테 or 께', 'Compare two things with 보다', 'Say something about an older person, with -(으)세요'], 'You have gloves for 15,000 won, a scarf for 20,000 won and a necklace for 30,000 won. Ask what the person likes. If the gift is for someone young, ask whether they also need one for their parents.', [/한테|에게|께/, /보다/, /세요|셨|셔|[으하가오]시|계/]],
       exam: [
         { k: 'hear', who: 'p', q: '지금 뭐 하고 있어요?', en: 'What are you doing now?', a: ['편지를 쓰고 있어요.', '어제 편지를 썼어요.', '편지가 없어요.', '네, 편지예요.'], why: "I'm writing a letter." },
         { k: 'hear', who: 'p', q: '누구한테 선물할 거예요?', en: 'Who are you going to give it to?', a: ['동생한테 줄 거예요.', '동생이 줬어요.', '선물이 비싸요.', '백화점에서 샀어요.'], why: "I'm going to give it to my younger brother." },
@@ -235,7 +236,7 @@ const PATH = (() => {
         ask: [['Where are photos not allowed?', 'Inside', 'Outside', 'Next to the door'], ['How long is the tour?', 'About an hour', 'Ten minutes', 'All day']],
         tip: 'Ask politely about anything: <b>엘리베이터</b>가 어디에 있습니까?' },
       say: [["I'm a tourist. (formal)", '저는 [관광객입니다].'], ['Where is the elevator? (formal)', '엘리베이터가 어디에 [있습니까]?'], ["It isn't far. Let's go on foot. (formal)", '[멀지 않습니다]. 걸어서 [갑시다].'], ['Please wait here. (formal)', '여기에서 [기다리십시오].'], ["I don't eat meat.", '고기를 [먹지 않아요].']],
-      nabi: ['a tour guide at an old palace, who speaks in the formal -습니다 style', '안녕하십니까? 질문 있으십니까?', 'Hello. Do you have any questions?', ['Ask a question with -ㅂ니까 or -습니까?', "Say something isn't so, with -지 않아요 or -지 않습니다", "Suggest something to the group with -(으)ㅂ시다"], 'The tour takes one hour. No photos inside. The toilet is by the main gate. Ask whether they are tired or cold. Then ask what the group should do next.'],
+      nabi: ['a tour guide at an old palace, who speaks in the formal -습니다 style', '안녕하십니까? 질문 있으십니까?', 'Hello. Do you have any questions?', ['Ask a question with -ㅂ니까 or -습니까?', "Say something isn't so, with -지 않아요 or -지 않습니다", "Suggest something to the group with -(으)ㅂ시다"], 'The tour takes one hour. No photos inside. The toilet is by the main gate. Ask whether they are tired or cold. Then ask what the group should do next.', [/니까/, /지 ?않/, /시다/]],
       exam: [
         { k: 'news', who: 'j', q: '잠시 후 열차가 도착합니다. 뒤로 물러나 주십시오.', en: 'The train will arrive shortly. Please step back.', a: ['곧 열차가 와요.', '열차가 출발했어요.', '문이 닫혔어요.', '오늘은 열차가 없어요.'], why: 'The train is coming soon.' },
         { k: 'news', who: 'j', q: '안내 말씀 드립니다. 오늘은 여섯 시에 문을 닫습니다.', en: 'An announcement. We close at six today.', a: ['여섯 시까지 있을 수 있어요.', '여섯 시에 문을 열어요.', '오늘은 쉬어요.', '내일 문을 닫아요.'], why: 'You can stay until six.' },

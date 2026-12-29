@@ -46,7 +46,7 @@ async function nabiAsk(){
   try{
     const d=await brain.ask({topic:n.topic,level:P.level,turns:n.turns},{signal:ctl.signal,onText:({text})=>{if(N!==n||n.live)return;const ko=NABI.early(text);if(ko){n.live=ko;render();scrollEnd();speak(ko)}}});
     if(N!==n)return;const r=NABI.read(d,me.text);if(!r)throw{code:'invalid_json'};
-    Object.assign(me,{fix:r.fix,why:r.why||PARTICLES.compare(me.text,r.fix),grow:r.grow});n.turns.push({ko:r.ko,en:r.en});n.next=r.next;if(isRole()){n.did=[...new Set([...n.did,...r.done])];const k='act'+roleNo();P.best[k]=Math.max(P.best[k]||0,Math.round(n.did.length/3*100))}n.busy=false;n.live='';if(r.ok)tick('talk');face(r.ok?'happy':'confused');render();scrollEnd();if(spoken!==r.ko)speak(r.ko);
+    Object.assign(me,{fix:r.fix,why:r.fix?PARTICLES.compare(me.text,r.fix,true)||r.why||PARTICLES.compare(me.text,r.fix):'',grow:r.grow});n.turns.push({ko:r.ko,en:r.en});n.next=r.next;if(isRole()){n.did=[...new Set([...n.did,...NABI.did(n.topic,n.turns,r.done)])];const k='act'+roleNo();P.best[k]=Math.max(P.best[k]||0,Math.round(n.did.length/3*100))}n.busy=false;n.live='';if(r.ok)tick('talk');face(r.ok?'happy':'confused');render();scrollEnd();if(spoken!==r.ko)speak(r.ko);
   }catch(e){if(N!==n)return;hush();if(e?.code==='bad_code'){ncode='';try{localStorage.removeItem('dongne-nabi')}catch{}N=null;render();note('The access code has changed. Type the new one to go on.');return}n.busy=false;n.live='';n.gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','region'].includes(e?.code);n.err=NABI.trouble(e?.code);face('confused');render();scrollEnd()}
 }
 const scrollEnd=()=>{const a=$('body').querySelectorAll('.chat>*');a[a.length-1]?.scrollIntoView({block:'center'})};

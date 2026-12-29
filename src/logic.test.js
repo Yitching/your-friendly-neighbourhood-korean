@@ -151,4 +151,5 @@ console.log('path ok')}
 for(const q of G.rounds[4].q)a(q.why);
 a(/any|doing/.test(G.explain(G.rounds[2].q[0],'가').no));a(/not for times/.test(G.explain(G.rounds[3].q[4],'에서').no));
 a.equal(G.compare('카페에 일해요','카페에서 일해요'),'에 is where something is, where it is going, or when. 에서 is where an action happens, or where it starts, and that is what fits here.');
-a(/shape is 이/.test(G.compare('물가 없어요','물이 없어요')));a.equal(G.compare('저는 가요','저는 갔어요'),'');console.log('why ok')}
+a(/shape is 이/.test(G.compare('물가 없어요','물이 없어요')));a.equal(G.compare('저는 가요','저는 갔어요'),'');a(/있어요 and 없어요/.test(G.compare('토요일에 시간을 있어요','토요일에 시간이 있어요',true)));a(/좋아하다/.test(G.compare('드라마가 좋아해요','드라마를 좋아해요.',true)));a(/go to takes 에/.test(G.compare('홍대를 갔어요','홍대에 갔어요',true)));a.equal(G.compare('홍대를 가요','홍대에 갔어요',true),'');console.log('why ok')}
+{const B=require('./nabi.js'),d=(i,t,x)=>B.did('s'+(20+i),[{ko:'한테 보다 까요'},{me:true,text:t}],x);a.deepEqual(d(4,'할머니 선물이에요',[1]),[]);a.deepEqual(d(4,'할머니께 드릴 거예요',[1,2]),[1]);a.deepEqual(d(4,'장갑보다 예뻐요',[2]),[2]);a.deepEqual(d(1,'영화 보고 싶어요',[2]),[]);a.deepEqual(d(1,'운동하고 자요',[2]),[2]);a.deepEqual(d(0,'저도 커피를 좋아해요',[3]),[3]);a.deepEqual(d(2,'저녁 먹으러 가요',[1,3]),[3]);a.deepEqual(d(3,'부산에 갈 거예요',[1,2]),[1]);a.deepEqual(d(5,'피곤하지 않아요',[2,3]),[2]);a.deepEqual(B.did('s14',[{me:true,text:'네'}],[1]),[1]);console.log('tasks ok')}
