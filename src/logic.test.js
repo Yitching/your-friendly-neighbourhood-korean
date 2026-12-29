@@ -149,6 +149,7 @@ const P={at:Object.fromEntries(Object.keys(require('./scenes.js').SCENES).map(k=
 {const B=require('./nabi.js'),d=(i,t,x)=>B.did('s'+(20+i),[{ko:'해 본 적이 때 죠 자'},{me:true,text:t}],x);
 for(const[i,l]of[[6,['불고기 먹어 봤어요','낚시한 적이 없어요','심심할 때 자요']],[7,['편한 옷 찾아요','예쁘네요','작아 보여요']],[8,['먹어도 돼요?','몇 시까지 오면 돼요?','깨우지 마세요']],[9,['목이 아픈데 약 있어요?','감기 걸린 거 같아요','일 때문에 못 잤어요']],[10,['먹으면서 봐요','쉬거나 자요','보다가 잤어요']],[11,['요리하는 걸 좋아해요','수영할 줄 몰라요','주말마다 해요']],[12,['가기로 했어요','살게 됐어요','좋으면 좋겠어요']],[13,['춥죠?','하나밖에 없어요','겨울처럼 추워요']],[14,['나 쉬고 있어','영화 보자!','기다려 줘']]])l.forEach((t,n)=>{a.deepEqual(d(i,t,[n+1]),[n+1],t);a.deepEqual(d(i,'네, 좋아요',[n+1]),[],i+' '+n)});
 const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])[0].content;a(/반말, never/.test(p(34))&&!/polite 해요/.test(p(34)));a(!/반말/.test(p(33)))}
+{const c=require('./particles.js').compare;a(/makes a sentence polite/.test(c('지금 집에서 쉬고 있어요','지금 집에서 쉬고 있어.',true)));a(/polite/.test(c('내 친구예요','내 친구야',true)));a(!/makes a sentence/.test(c('홍대를 가요','홍대에 가요',true)))}
 console.log('path ok')}
 // ---- why a particle was wrong ----
 {const G=require('./particles.js');for(const q of G.rounds.slice(0,4).flatMap(r=>r.q))for(const w of q.wrong){const e=G.explain(q,w);a(e.no.length>20&&e.tell&&!/undefined/.test(e.no),q.ko)}

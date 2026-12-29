@@ -2205,6 +2205,9 @@ const PARTICLES = (() => {
   ];
   // One changed particle gets our own reason, because an AI's can be wrong. sure: nothing else changed.
   function compare(said, fix, sure) {
+    // Casual speech: the only change was taking off 요.
+    const bare = s => s.replace(/[.,!?~]/g, '').replace(/\s+/g, ' ').trim(), cut = bare(said).split(' ').map(w => w.replace(/예요$/, '야').replace(/요$/, '')).join(' ');
+    if (/요( |$)/.test(bare(said)) && cut === bare(fix)) return '요 makes a sentence polite. Close friends who have agreed to speak casually drop it, so 가요 becomes 가. With anyone else, keep 요.';
     const words = s => s.replace(/[.,!?]/g, '').trim().split(/\s+/), A = words(said), B = words(fix), mine = A.map(split).filter(Boolean);
     if (sure && (A.length !== B.length || A.filter((w, i) => w !== B[i]).length !== 1)) return '';
     for (const [n, w] of B.entries()) { const b = split(w), a = b && mine.find(m => m.stem === b.stem && m.p !== b.p); if (!a) continue;
