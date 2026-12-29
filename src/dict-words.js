@@ -297,7 +297,7 @@ const DICTWORDS = (() => {
 오|five
 육|six
 칠|seven
-팔|eight
+팔|eight; arm
 구|nine
 십|ten
 백|hundred

@@ -588,7 +588,7 @@ const WORDS = (() => {
 잡아요|hold, catch|아이 손을 [잡아요].|I hold the child's hand.|잡다
 놓아요|put down|컵을 책상 위에 [놓아요].|I put the cup down on the desk.|놓다
 던져요|throw|친구에게 공을 [던져요].|I throw the ball to my friend.|던지다
-밀어요|push|문을 앞으로 [밀어요].|I push the door forward.|밀다
+밀어요|push|무거운 문을 [밀어요].|I push the heavy door.|밀다
 당겨요|pull|의자를 앞으로 [당겨요].|I pull the chair forward.|당기다
 흔들어요|wave, shake|친구에게 손을 [흔들어요].|I wave to my friend.|흔들다
 만져요|touch|고양이를 [만져요].|I touch the cat.|만지다
@@ -630,7 +630,7 @@ const WORDS = (() => {
 그려요|draw|바다를 [그려요].|I draw the sea.|그리다
 키워요|raise, keep (a pet)|강아지를 [키워요].|I have a puppy.|키우다
 심어요|plant|봄에 나무를 [심어요].|I plant a tree in spring.|심다
-싸워요|fight, argue|동생하고 자주 [싸워요].|I often argue with my younger brother.|싸우다
+싸워요|fight, argue|동생하고 자주 [싸워요].|I often argue with my younger sibling.|싸우다
 사귀어요|make (friends), date|새 친구를 [사귀어요].|I make new friends.|사귀다
 헤어졌어요|broke up, parted|남자 친구하고 [헤어졌어요].|I broke up with my boyfriend.|헤어지다
 태어났어요|was born|저는 봄에 [태어났어요].|I was born in spring.|태어나다
@@ -639,7 +639,7 @@ const WORDS = (() => {
 # Saying how it is
 = The first opinions
 좋아요|good|오늘 날씨가 [좋아요].|The weather is good today.|좋다
-싫어요|don't like, no thanks|매운 음식은 [싫어요].|I don't like spicy food.|싫다
+싫어요|don't like (blunt as a refusal)|매운 음식은 [싫어요].|I don't like spicy food.|싫다
 괜찮아요|all right|저는 이제 [괜찮아요].|I'm all right now.|괜찮다
 맛있어요|delicious|이 집 국수가 [맛있어요].|The noodles here are delicious.|맛있다
 재미있어요|fun, interesting|이 게임은 [재미있어요].|This game is fun.|재미있다
@@ -651,7 +651,7 @@ const WORDS = (() => {
 대단해요|amazing|한국말을 정말 잘해요. [대단해요]!|Your Korean is really good. Amazing!
 똑같아요|exactly the same|두 가방이 [똑같아요].|The two bags are exactly the same.|똑같다
 = More ways to describe
-건강해요|healthy|할머니는 아주 [건강해요].|My grandmother is very healthy.
+건강해요|healthy|제 동생은 아주 [건강해요].|My younger sibling is very healthy.
 솔직해요|honest|그 친구는 [솔직해요].|That friend is honest.
 활발해요|lively, outgoing|제 동생은 [활발해요].|My younger sibling is outgoing.
 급해요|urgent|좀 [급해요]. 빨리 가 주세요.|It's a bit urgent. Please go fast.
@@ -825,7 +825,7 @@ const WORDS = (() => {
 = Arts and culture
 소설|novel|이 [소설]은 아주 길어요.|This novel is very long.
 시|poem; o'clock|이 [시]는 짧지만 좋아요.|This poem is short but good.
-만화|comic, cartoon|동생은 [만화]만 읽어요.|My younger brother only reads comics.
+만화|comic, cartoon|동생은 [만화]만 읽어요.|My younger sibling only reads comics.
 역사|history|한국 [역사]에 관심이 있어요.|I'm interested in Korean history.
 문화|culture|한국 [문화]를 배우고 싶어요.|I want to learn about Korean culture.
 예술|art|친구는 [예술] 대학교에 다녀요.|My friend goes to an art university.
