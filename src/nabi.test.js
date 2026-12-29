@@ -18,6 +18,7 @@ const call = (body, head = {}, method = 'POST') => new Promise(ok => { const r =
   a.equal(sent, undefined);
   answer = gem('```json\n' + JSON.stringify(good) + '\n```'); const r = await call(ok); a.equal(r[0], 200); a.equal(r[1].reply.ko, good.ko); a(!r[2].includes('secret'));
   a.equal(sent.o.headers['x-goog-api-key'], 'secret-key'); a(!sent.u.includes('secret')); a.deepEqual(sent.b.contents.map(c => c.role), ['user', 'model', 'user']); a(sent.b.systemInstruction.parts[0].text.includes('beginner'));
+  a(!sent.b.generationConfig.responseSchema.properties.done); a.equal((await call({ ...ok, topic: 's14' }))[0], 200); a(sent.b.generationConfig.responseSchema.properties.done); a(sent.b.systemInstruction.parts[0].text.includes('skincare shop assistant')); a.equal((await call({ ...ok, topic: 's99' }))[0], 400);
   const log = console.error; console.error = () => { };
   answer = { ok: false, status: 429, json: async () => ({}) }; a.equal((await call(ok))[1].code, 'minute_limit');
   answer = { ...answer, json: async () => ({ error: { details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }) }; a.equal((await call(ok))[1].code, 'daily_limit');

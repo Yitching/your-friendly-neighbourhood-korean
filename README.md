@@ -50,6 +50,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 - `src/particles.js`: the particle game
 - `src/longer.js`: the Longer answers game
 - `src/nabi.js`, `src/nabi-view.js`: free chat with Nabi, a trial. Claude plays Nabi in the artifact and Gemini on the website
+- `src/roles.js`: the parts Nabi plays when you act out a short scene
 - `api/nabi.js`: the website's side of that chat. It stays hidden until `GEMINI_API_KEY` and `NABI_CODE` are set in Vercel. On Gemini's free plan it is closed to the EEA, Switzerland and the UK, as Google's terms ask
 - `src/fix.js`: understanding spelling slips and typed sounds
 - `src/roman.js`: writes Korean the way it sounds

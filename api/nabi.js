@@ -21,7 +21,7 @@ function tooMany(key, max, ms) {
 // Only a real Nabi chat gets through, so the key can't be used for anything else.
 function chat(b) {
   const t = b.turns, text = (x, n) => typeof x === 'string' && x.trim().length > 0 && x.length <= n;
-  if (!NABI.TOPICS[b.topic] || !Number.isInteger(b.topic) || !Array.isArray(t) || t.length < 2 || t.length > NABI.MAX * 2 || t.length % 2) return null;
+  if (!NABI.topic(b.topic) || !Array.isArray(t) || t.length < 2 || t.length > NABI.MAX * 2 || t.length % 2) return null;
   if (!t.every((x, i) => x && (i % 2 ? x.me === true && text(x.text, 300) : text(x.ko, 300) && typeof x.en === 'string' && x.en.length <= 400))) return null;
   return NABI.messages(b.topic, b.level === 'new' ? 'new' : 'some', t.map(x => x.me ? { me: true, text: x.text } : { ko: x.ko, en: x.en }));
 }
@@ -30,6 +30,9 @@ const S = { type: 'STRING' }, pair = { type: 'OBJECT', properties: { ko: S, en: 
 const step = { type: 'OBJECT', properties: { ko: S, en: S, add: S }, required: ['ko', 'en', 'add'], propertyOrdering: ['ko', 'en', 'add'] };
 const KEYS = ['ko', 'en', 'understood', 'fix', 'why', 'grow', 'try'];
 const SHAPE = { type: 'OBJECT', properties: { ko: S, en: S, understood: { type: 'BOOLEAN' }, fix: S, why: S, grow: { type: 'ARRAY', items: step }, try: { type: 'ARRAY', items: pair } }, required: KEYS, propertyOrdering: KEYS };
+
+// Acting out a scene also reports which of the three tasks are done.
+const SCENE = { ...SHAPE, properties: { ...SHAPE.properties, done: { type: 'ARRAY', items: { type: 'INTEGER' } } }, required: [...KEYS, 'done'], propertyOrdering: [...KEYS, 'done'] };
 
 // One request to Gemini: [status, answer for the page, worth another try].
 async function once(body, key, said) {
@@ -68,7 +71,7 @@ async function handler(req, res) {
   if (b.check) return end(200, { ok: true });
   const m = chat(b); if (!m) return end(400, { code: 'bad_request' });
   if (tooMany('chat' + who, 15, 6e4)) return end(429, { code: 'slow_down' });
-  const body = JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: [{ role: 'user', parts: [{ text: '(The learner joins the chat.)' }] }, ...m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] }))], generationConfig: { responseMimeType: 'application/json', responseSchema: SHAPE, maxOutputTokens: 2048 } });
+  const body = JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: [{ role: 'user', parts: [{ text: '(The learner joins the chat.)' }] }, ...m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] }))], generationConfig: { responseMimeType: 'application/json', responseSchema: NABI.topic(b.topic).tasks ? SCENE : SHAPE, maxOutputTokens: 2048 } });
   // The free service is sometimes busy or sends half a reply, so it gets a second try. A used-up limit doesn't.
   let out; for (let n = 0; n < 2; n++) { out = await once(body, key, m.at(-1).content); if (!out[2]) break; if (!n) await new Promise(r => setTimeout(r, 700)); }
   return end(out[0], out[1]);

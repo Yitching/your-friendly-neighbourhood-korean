@@ -43,5 +43,7 @@ for(const l of require('./particles.js').lines){const k=l[1].replace(/[.!]$/,'')
 const LA=require('./longer.js');for(const l of [...LA.asked.map(t=>[SCENES.river.who,t]),...LA.lines.map(t=>['r',t])]){const k=l[1].replace(/[.!]$/,''),q=l[0]==='r'?have.has(k):by.has(l[0]+'|'+k)||all.some(x=>x[0]===l[0]&&x[1]===l[1]);if(!q){have.add(k);by.add(l[0]+'|'+k);all.push(l)}}
 // Short scenes added later. They go last so that earlier clips keep their numbers.
 for(const x of K.scenes.slice(10).flatMap(s=>s.d))if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
+// Nabi's first line in each scene you can act out.
+for(const r of require('./roles.js'))if(!all.some(l=>l[0]===SCENES.river.who&&l[1]===r[1]))all.push([SCENES.river.who,r[1]]);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;
