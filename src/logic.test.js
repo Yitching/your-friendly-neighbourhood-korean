@@ -129,6 +129,27 @@ lines.forEach((l,i)=>{for(const k of'snf')a(fs.existsSync(`${__dirname}/../docs/
 for(const c of Object.values(SCENES))for(const g of c.grammar)for(const d of g.d)a.equal(new Set([...d[1],d[2]]).size,d[1].length+1,d[0]);
 console.log('audio ok');
 
+// ---- describing food, the extra surprises and the changing goals ----
+{const T=require('./twists.js'),clip=new Set(lines.map(l=>l.join('|'))),dr=(t,o={},st='order')=>{const r=F.answer({twist:'mixup',seed:3,people:true,dishes:[],...o},st,t);return[r.o.dishes.map(d=>d.join('')).join('+'),r.o.offer||'',r.reply?r.reply[0]:'']},is=(t,...w)=>a.deepEqual(dr(t),w,t);
+for(const t of['안 매운 소고기 주세요','안 매운 불고기 주세요','소고기 안 매운 거','매운 소고기 말고요','매운 소고기 싫어요','저는 안 매운 소고기 먹고 싶어요'])is(t,'불고기1','','네, 안 맵게 해 드릴게요.');
+is('안 매운 소고기 있어요?','','','네, 불고기가 있어요. 안 매워요.');is('불고기 매워요?','','','아니요, 안 매워요.');is('떡볶이 안 맵게 해 주세요','떡볶이1','','네, 안 맵게 해 드릴게요.');
+is('비빔밥 고기 빼고 주세요','비빔밥1','','네, 그건 빼고 해 드릴게요.');is('고기 못 먹어요','','비빔밥','');is('안 매운 찌개 주세요','','된장찌개','');is('시원한 거 주세요','','냉면','');is('불고기 이 인분 주세요','불고기2','','');
+a.equal(dr('네, 좋아요',{offer:'냉면'})[0],'냉면1');a.notEqual(dr('다른 거 있어요?',{offer:'냉면'})[1],'냉면');
+a(new Set([1,2,3,4,5,6,7].map(seed=>dr('추천해 주세요',{seed})[1])).size>4);
+for(const seed of[1,2,3,4,5,6,7])for(const t of['안 매운 거 주세요','매운 거 주세요','고기 주세요','땅콩 알레르기가 있어요'])a(dr(t,{seed})[1],t+seed);
+const met=new Set();
+for(const k in SCENES){const C=SCENES[k],G=T.GOALS[k];T.X[k].forEach(x=>{a(C.talk.TIPS['x_'+x[0]],x[0])});
+ for(const tw of C.twists)for(const[x]of T.X[k])G.forEach((g,gi)=>{for(const h of[0,1]){let o=C.talk.newOrder(tw,gi+1),n=0,st;o.x=x;const log=[],used={};
+  while((st=C.talk.nextState(o))!=='end'&&n++<30){if(st.startsWith('x_'))met.add(k+st);const l=C.talk.line(o,st);a(l[1],st);a(clip.has(C.who+'|'+l[0]),l[0]);
+   const hs=C.talk.hints(o,st),t=o.offer?hs[0][0]:g[2][st]&&!used[st]?g[2][st][0]:st==='min'||st==='way'||st==='order'||st==='wait'?hs[0][0]:hs[used[st]?1:Math.min(h,hs.length-1)][0];used[st]=1;
+   const r=C.talk.answer(o,st,t);a(r.ok&&!r.rescue,[k,st,t].join());if(r.reply)a(clip.has(C.who+'|'+r.reply[0]),r.reply[0]);log.push({st,text:t,ok:true});o=r.o}
+  a(n<30,[k,tw,x,gi,h].join());if(!h&&!o.left)for(const[w,y]of T.check(k,gi,o,log))a(y,[k,tw,x,gi,w].join())}})}
+for(const k in T.X)for(const[x]of T.X[k])a(met.has(k+'x_'+x),x);
+const sold={...SCENES.food.talk.newOrder('two',2),x:'soldout',people:true,dishes:[['냉면',1]]},bf=SCENES.food.talk;a.equal(bf.nextState(sold),'x_soldout');
+let sr=bf.answer(sold,'x_soldout','그럼 비빔밥 주세요');a.deepEqual(sr.o.dishes,[['비빔밥',1]]);a.equal(bf.answer(sr.o,'more','냉면 주세요').reply[0],'죄송해요, 그건 오늘 다 떨어졌어요.');
+a(bf.answer(sold,'x_soldout','다시 말해 주세요').rescue);a(!bf.answer({...sold,x:'grill'},'x_grill','바나나').ok);
+console.log('surprises ok')}
+
 // ---- the TOPIK path ----
 {const PT=require('./path.js'),RV=require('./review.js'),L=require('./lines.js'),K=require('./course.js');
 const spoken=new Set(L.map(l=>l[1])),known=new Set(L.map(l=>l[1].replace(/[.!]$/,'')));

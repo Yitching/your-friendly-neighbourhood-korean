@@ -392,6 +392,15 @@ const DICTWORDS = (() => {
 여러|several
 새|new; bird
 옛|old, former
+쿠키|cookie
+서비스|a free extra from the shop; also service
+초코|chocolate (flavour)
+성함|name (respectful)
+도장|stamp
+트렁크|boot, trunk of a car
+포인트|points (on a loyalty card)
+계란말이|rolled omelette
+호떡|hotteok, a sweet filled pancake
 `);
   const verbs = rows(`
 이다|이에요|to be: am, is, are
@@ -663,6 +672,9 @@ const DICTWORDS = (() => {
 가져다주다|가져다줘요|bring to someone
 도와주시다|도와주세요|help (respectful)
 잠들다|잠들어요|fall asleep
+싣다|실어요|load, put in (luggage)
+틀다|틀어요|turn on (a tap, music, air conditioning)
+굽다|구워요|grill, bake
 `).map(([w, yo, en]) => [w, yo || w.slice(0, -2) + '해요', en]);
   const whole = rows(`
 안녕하세요|hello
@@ -769,6 +781,8 @@ const DICTWORDS = (() => {
 천천히 말해 주세요|please speak slowly
 원 플러스 원|buy one, get one free
 말 놓을까요|shall we speak casually?
+그렇구나|ah, I see (casual)
+그렇군요|ah, I see
 `);
   // Word pack verbs that are shown in the past there, or with another word.
   const yo = { 넘어지다: '넘어져요', 남기다: '남겨요', 잃어버리다: '잃어버려요', 잊어버리다: '잊어버려요', 늦다: '늦어요', 틀리다: '틀려요', 그만두다: '그만둬요', 다치다: '다쳐요', 낫다: '나아요', 부러지다: '부러져요', 붓다: '부어요', 이기다: '이겨요', 지다: '져요', 오래되다: '오래돼요' };

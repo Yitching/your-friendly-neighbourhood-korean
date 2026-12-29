@@ -1,6 +1,6 @@
 # Your friendly neighbourhood Korean
 
-Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store, eat at Grandma Bear's restaurant, ask Jindo for directions and make friends with Nabi by the river.
+Learn Korean by using it. You move through a small Korean neighbourhood and get things done by talking to the locals. So far you can order at Rabbit's café, take a ride in Tiger's taxi, shop at Penguin's convenience store, eat at Grandma Bear's restaurant, ask Jindo for directions and make friends with Nabi by the river. After the first visit the goal and the surprise change every time, and you can describe what you want ("beef that isn't spicy", "no onions").
 
 **Open the app:** https://your-friendly-neighbourhood-korean.vercel.app
 
@@ -48,6 +48,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/page.html`: the page, its artwork and styles
 - `src/scenes.js`: the lesson content for each place
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
+- `src/twists.js`: the extra surprises and changing goals for the six places
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
 - `src/words.js`: the themed word packs

@@ -1,6 +1,6 @@
 // Lesson content for each stop. Conversation rules live in logic.js (café), taxi.js, store.js, restaurant.js, street.js and river.js.
 // dialog: [speaker, Korean, English]. In grammar tiles, + attaches to the word before.
-if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js'), STREET = require('./street.js'), RIVER = require('./river.js');
+if (typeof require !== 'undefined') var { CAFE } = require('./logic.js'), TAXI = require('./taxi.js'), STORE = require('./store.js'), FOOD = require('./restaurant.js'), STREET = require('./street.js'), RIVER = require('./river.js'), TWISTS = require('./twists.js');
 const SCENES = {
 cafe: {
 name: 'Café', host: 'Rabbit', who: 'r', talk: CAFE, twists: ['ice', 'small', 'wait'], sorry: ['ice', 'small', 'wait'],
@@ -240,4 +240,6 @@ const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세
   ['을/를', /[가-힣](을|를)\s*[가-힣]/], ['안 + verb', /(^|\s)안\s?(매|맵|시켰|시킬|먹|가|돼|필요)/], ['-고 싶어요', /고\s*싶어요/], ['-(으)세요', /(드|계|앉으|받으|가|오|기다리)세요/],
   ['어디예요?', /어디\s*(예요|에요|있어요|에 있어요)/], ['에', /[가-힣]에\s*(가|갈|있|닫|열)/], ['-(으)면', /(가|타|건너|내리|돌|으|하|멀)면(\s|$)/], ['-아/어야 돼요', /야\s*(돼|되|해)요?/],
   ['은/는', /(^|\s)(저|나)는|(씨|한국어|영어)는|(이름|음식|요일|김밥)은/], ['-았/었어요', /[가-힣](았|었)어|[했갔왔봤샀탔났렸웠셨잤쳤썼]어/], ['-(으)ㄹ 수 있어요', /[가-힣]\s*수\s*(있|없)/], ['-아/어서', /[해워어아와려]서(\s|요|$)/], ['-지만', /[가-힣]{2,}지만|[^하\s]지만/]];
+// The extra surprises and goals.
+for (const k in SCENES) SCENES[k].talk = TWISTS.wrap(k, SCENES[k].talk);
 if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };
