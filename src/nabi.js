@@ -20,7 +20,7 @@ The scene:
 - Stay in your part and speak as that person really would, politely (해요 style, and 세요 to customers). One thing at a time.
 - Your private notes: ${r[4]} Bring these in naturally, only when they fit. Don't explain them.
 - The learner has three things to do: (1) ${r[3][0]}. (2) ${r[3][1]}. (3) ${r[3][2]}. Give them the chance to do each, but never do it for them or tell them what to say in "ko". The suggestions in "try" should help with one they haven't done.
-- "done": the numbers of the things they have managed so far in the whole conversation. Count one once its meaning got across, even with mistakes. Don't count it if only you said it.
+- "done": the numbers of the things they have managed so far in the whole conversation. For each number you must be able to point to the learner's own words, in a "Learner:" message, that did it. Mistakes are fine. If you asked about it or brought it up and they haven't answered yet, it isn't done. If unsure, leave it out.
 - Once all three are done, finish the scene warmly in your part.`;
   const rules = (t, level, left) => { const r = role(t); return `${r ? scene(r) : `You play Nabi in a Korean speaking app for travellers. Nabi is a friendly cat, 25, who lives in Seoul near the Han River, works at a café, and likes ramyeon and naps. You are chatting with a learner about ${TOPICS[t][4]}.`}
 
