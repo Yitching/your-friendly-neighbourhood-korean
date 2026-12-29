@@ -59,6 +59,9 @@ const TWISTS = (() => {
       ['a hot americano to drink here. You like it weak, so ask for that too', [['An americano', drink('am')], ['Hot', o => o.temp === 'hot'], ['Not too strong', said(/연하|안진하|덜진하|물(을)?(많이|더)/)]], { drink: ['따뜻한 아메리카노 연하게 주세요', 'A weak hot americano, please'], place: ['네, 먹고 갈게요', "Yes, I'll have it here"] }],
       ['an iced latte that isn\'t sweet, to go', [['A latte', drink('la')], ['Iced, if they have ice', cup('temp', 'ice', 'ice')], ['Not sweet', said(/안달|덜달|달지않|시럽/)]], { drink: ['아이스 라떼 안 달게 주세요', "An iced latte that isn't sweet, please"], place: ['아니요, 가져갈게요', "No, I'll take it away"] }],
       ['three hot lattes to go. It is your round', [['Three lattes', o => o.drink === 'la' && o.qty === 3], ['Hot', o => o.temp === 'hot'], ['To go', o => o.place === 'go']], { drink: ['따뜻한 라떼 세 잔 주세요', 'Three hot lattes, please'], place: ['아니요, 가져갈게요', "No, I'll take it away"] }],
+      ["you can't drink coffee. Say so, and see what Rabbit suggests", [["Say you can't drink coffee", said(/커피(를|는)?(못|안)|카페인/)], ['A drink without coffee', drink('ch')]], { drink: ['커피 못 마셔요', "I can't drink coffee"] }],
+      ["you can't have milk, but you don't know what's in the drinks", [['Ask for no milk', said(/우유/)], ['A drink without milk', drink('am')]], { drink: ['우유 안 들어간 거 주세요', 'Something without milk, please'] }],
+      ['you want something sweet. Describe it, and find out the price', [['Something sweet', drink('ch')], ['Ask the price', said(/얼마/)]], { drink: ['단 거 주세요', 'Something sweet, please'], size: ['얼마예요?', 'How much is it?'] }],
     ],
     taxi: [
       ['get to Hongdae, and stop in front of a convenience store', [['Hongdae', to('홍대')], ['Stop at a convenience store', said(/편의점(앞)?/)]], { dest: ['홍대로 가 주세요', 'To Hongdae, please'], stop: ['저기 편의점 앞에서 세워 주세요', 'Please stop in front of that convenience store'] }],
@@ -66,6 +69,9 @@ const TWISTS = (() => {
       ['get to Myeongdong. You are late, so ask Tiger to hurry', [['Myeongdong', to('명동')], ['Ask to hurry', said(/빨리|급해|서둘|늦었/)]], { dest: ['명동으로 가 주세요', 'To Myeongdong, please'], exit: ['아무 데나 괜찮아요. 빨리 가 주세요', 'Anywhere is fine. Please hurry'] }],
       ['get to Seoul Station, exit 2, for a train at five', [['Seoul Station', to('서울역')], ['Exit 2', o => o.exit === '이' || o.exit === '2']], { dest: ['서울역으로 가 주세요', 'To Seoul Station, please'], exit: ['이 번 출구로 가 주세요', 'To exit 2, please'] }],
       ['get to Hongdae, exit 9, and pay in cash', [['Hongdae', to('홍대')], ['Exit 9', o => o.exit === '구' || o.exit === '9'], ['Pay in cash', said(/현금/)]], { dest: ['홍대로 가 주세요', 'To Hongdae, please'], exit: ['구 번 출구로 가 주세요', 'To exit 9, please'], pay: ['현금으로 할게요', "I'll pay in cash"] }],
+      ["go shopping. You don't know where, so say what you want to do", [['Say you want to shop', said(/쇼핑|옷|화장품|백화점|선물/)], ['Somewhere good for shopping', to('명동')]], { dest: ['쇼핑하고 싶어요', 'I want to go shopping'] }],
+      ['you have to catch a train. Say so, and ask how long the ride takes', [['Say you want a train', said(/기차|ktx/i)], ['The right station', to('서울역')], ['Ask how long it takes', said(/얼마나걸|몇분|오래/)]], { dest: ['기차 타고 싶어요', 'I want to take a train'], exit: ['얼마나 걸려요?', 'How long does it take?'] }],
+      ['go to Gangnam, and get out just past the crossing', [['Gangnam', to('강남')], ['Past the crossing', said(/횡단보도/)]], { dest: ['강남으로 가 주세요', 'To Gangnam, please'], stop: ['횡단보도 지나서 세워 주세요', 'Please stop after the crossing'] }],
     ],
     store: [
       ['get ready for a rainy evening: an umbrella and a coffee', [['An umbrella', has('우산')], ['A coffee', has('커피')]], { ask: ['우산하고 커피 있어요?', 'Do you have umbrellas and coffee?'] }],
@@ -73,6 +79,9 @@ const TWISTS = (() => {
       ['a late dinner: ramyeon and a gimbap roll, heated up', [['Ramyeon', has('라면')], ['Gimbap', has('김밥')], ['Heat it up', (o, l) => l.some(x => x.st === 'heat' && /데워|^(네|예)/.test(x.t))]], { ask: ['라면하고 김밥 주세요', 'Ramyeon and a gimbap roll, please'], heat: ['네, 데워 주세요', 'Yes, please heat it up'] }],
       ['breakfast: milk and a triangle gimbap, and no bag', [['Milk', has('우유')], ['Gimbap, if they have it', o => o.items.some(k => /김밥/.test(k)) || o.twist === 'soldout' && !!o.twistDone], ['No bag', (o, l) => l.some(x => x.st === 'bag' && /^아니|괜찮|필요없|없어도/.test(x.t))]], { ask: ['우유하고 삼각김밥 주세요', 'Milk and a triangle gimbap, please'], bag: ['봉투는 괜찮아요', 'No bag, thanks'] }],
       ['snacks for a film night: crisps or biscuits, and a coffee', [['Snacks', has('과자')], ['A coffee', has('커피')]], { ask: ['과자하고 커피 주세요', 'Snacks and a coffee, please'] }],
+      ["you're thirsty, but you don't drink milk. Say so, and get something to drink", [["Say you're thirsty", said(/목말라|목이말라|마실/)], ['A drink', o => o.items.some(k => /물|커피/.test(k))]], { ask: ['목말라요. 마실 거 있어요?', "I'm thirsty. Do you have something to drink?"] }],
+      ["it's raining and your phone is nearly dead. Say so, and see what Penguin finds", [['Keep dry', has('우산')], ['Charge your phone', has('충전기')]], { ask: ['비가 와요', "It's raining"], more: ['휴대폰 배터리가 없어요', 'My phone battery is dead'] }],
+      ["ramyeon, but you can't eat spicy food. Ask for the right one", [['Ramyeon', has('라면')], ['Not spicy', said(/안매운|안맵|덜매운|맵지않|매운/)]], { ask: ['안 매운 라면 있어요?', "Do you have ramyeon that isn't spicy?"] }],
     ],
     food: [
       ["you're on your own and it's hot out. Get cold noodles, nothing spicy", [['A table for one', o => o.n === 1], ['Cold noodles', dish('냉면')], ['Nothing spicy', mild]], { people: ['혼자예요', "I'm on my own"], order: ['냉면 하나 주세요', 'One cold noodles, please'] }],
@@ -124,7 +133,7 @@ const TWISTS = (() => {
       const t = said.replace(/[\s.,!?~]/g, ''), x = st.startsWith('x_') && list.find(y => 'x_' + y[0] === st);
       if (!x) {
         const r = talk.answer(o, st, said), a = !r.rescue && !r.o.left && (ALSO[k] || []).find(y => y[0].test(t));
-        return a && !r.reply && !['bye', 'pay', 'receipt'].includes(st) ? { ...r, ok: true, o: { ...r.o, ...a[3] }, reply: [a[1], a[2]] } : r;
+        return a && !r.reply && !r.sure && !['bye', 'pay', 'receipt'].includes(st) ? { ...r, ok: true, o: { ...r.o, ...a[3] }, reply: [a[1], a[2]] } : r;
       }
       const base = { casual: !o.banmal && /(줘|할게|갈게|응|아니|좋아)$/.test(t) };
       if (/무슨뜻|뜻이|영어로/.test(t)) return { ok: true, rescue: true, meaning: true, o, ...base };
@@ -134,7 +143,7 @@ const TWISTS = (() => {
       return hit ? { ...base, ok: true, o: { ...o, ...(hit[3] || {}), xd: true }, reply: [two(hit[1], o.banmal), hit[2]] } : { ...base, ok: false, o };
     }
     const own = (o, st) => { const x = st.startsWith('x_') && list.find(y => 'x_' + y[0] === st); return x ? x[5].map(([a, b]) => [o.banmal ? a.replace(/^네/, '응').replace(/^아니요/, '아니').replace(/저는/, '나는').replace(/요([!?]?)$/, '$1') : a, b]) : talk.hints ? talk.hints(o, st) : talk.HINTS[st]; };
-    return { ...talk, nextState, line, answer, hints: own, xhints: list.flatMap(x => x[5]), TIPS: { ...talk.TIPS, ...Object.fromEntries(list.map(x => ['x_' + x[0], x[6]])) } };
+    return { ...talk, nextState, line, answer, hints: own, xhints: [...(talk.xhints || []), ...list.flatMap(x => x[5])], TIPS: { ...talk.TIPS, ...Object.fromEntries(list.map(x => ['x_' + x[0], x[6]])) } };
   }
   // Everything new that is spoken: [place, Korean, English].
   const lines = [...Object.entries(X).flatMap(([k, l]) => l.flatMap(x => [...(typeof x[2] === 'function' ? Object.keys(F.DISHES).map(d => [x[2]({ dishes: [[d, 1]] }), x[3]({ dishes: [[d, 1]] })]) : x[2].split(' / ').map(s => [s, x[3]])), ...(x[4] || []).flatMap(y => y[1].split(' / ').map(s => [s, y[2]]))].map(l => [k, ...l]))),

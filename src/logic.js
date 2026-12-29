@@ -35,7 +35,7 @@ function won(n) {
   }
   return out + ' 원';
 }
-const price = o => ((o.drink === 'la' ? 5000 : 4500) + (o.size === 'L' ? 500 : 0)) * (o.qty || 1);
+const price = o => ((o.drink === 'la' || o.drink === 'ch' ? 5000 : 4500) + (o.size === 'L' ? 500 : 0)) * (o.qty || 1);
 
 const newOrder = twist => ({ twist, qty: 1 });
 

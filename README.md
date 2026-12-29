@@ -48,6 +48,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/page.html`: the page, its artwork and styles
 - `src/scenes.js`: the lesson content for each place
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
+- `src/describe.js`: describing what you want at the café, in the taxi and in the store
 - `src/twists.js`: the extra surprises and changing goals for the six places
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes

@@ -141,7 +141,7 @@ const met=new Set();
 for(const k in SCENES){const C=SCENES[k],G=T.GOALS[k];T.X[k].forEach(x=>{a(C.talk.TIPS['x_'+x[0]],x[0])});
  for(const tw of C.twists)for(const[x]of T.X[k])G.forEach((g,gi)=>{for(const h of[0,1]){let o=C.talk.newOrder(tw,gi+1),n=0,st;o.x=x;const log=[],used={};
   while((st=C.talk.nextState(o))!=='end'&&n++<30){if(st.startsWith('x_'))met.add(k+st);const l=C.talk.line(o,st);a(l[1],st);a(clip.has(C.who+'|'+l[0]),l[0]);
-   const hs=C.talk.hints(o,st),t=o.offer?hs[0][0]:g[2][st]&&!used[st]?g[2][st][0]:st==='min'||st==='way'||st==='order'||st==='wait'?hs[0][0]:hs[used[st]?1:Math.min(h,hs.length-1)][0];used[st]=1;
+   const hs=C.talk.hints(o,st),t=o.offer?hs[0][0]:g[2][st]&&!used[st]?g[2][st][0]:st==='min'||st==='way'||st==='order'||st==='wait'?hs[0][0]:hs[used[st]?+(k!=='taxi'):Math.min(h,hs.length-1)][0];used[st]=1;
    const r=C.talk.answer(o,st,t);a(r.ok&&!r.rescue,[k,st,t].join());if(r.reply)a(clip.has(C.who+'|'+r.reply[0]),r.reply[0]);log.push({st,text:t,ok:true});o=r.o}
   a(n<30,[k,tw,x,gi,h].join());if(!h&&!o.left)for(const[w,y]of T.check(k,gi,o,log))a(y,[k,tw,x,gi,w].join())}})}
 for(const k in T.X)for(const[x]of T.X[k])a(met.has(k+'x_'+x),x);
@@ -149,6 +149,19 @@ const sold={...SCENES.food.talk.newOrder('two',2),x:'soldout',people:true,dishes
 let sr=bf.answer(sold,'x_soldout','그럼 비빔밥 주세요');a.deepEqual(sr.o.dishes,[['비빔밥',1]]);a.equal(bf.answer(sr.o,'more','냉면 주세요').reply[0],'죄송해요, 그건 오늘 다 떨어졌어요.');
 a(bf.answer(sold,'x_soldout','다시 말해 주세요').rescue);a(!bf.answer({...sold,x:'grill'},'x_grill','바나나').ok);
 console.log('surprises ok')}
+
+// ---- describing things at the café, in the taxi and in the store ----
+{const DS=require('./describe.js'),FX=require('./fix.js'),clip=new Set(lines.map(l=>l.join('|')));for(const[k,ko,en]of DS.lines)a(clip.has(SCENES[k].who+'|'+ko)&&en,ko);
+const d=(k,st,o,t)=>{const T=SCENES[k].talk,r=FX.judge(T,{...T.newOrder('zz',1),...o},st,t,[...Object.values(T.HINTS).flat(),...T.xhints].map(h=>h[0]));a(r.ok&&!r.fixed,t);const l=T.line(r.o,T.nextState(r.o))[0];a(clip.has(SCENES[k].who+'|'+l),l);if(r.reply)a(clip.has(SCENES[k].who+'|'+r.reply[0]),r.reply[0]);return r},
+offers=(k,o,x)=>{for(const t in x)a.equal(d(k,k==='cafe'?'drink':k==='taxi'?'dest':'ask',o,t).o.offer,x[t],t)};
+offers('cafe',{},{'단 거 주세요':'sweet','안 단 거 있어요?':'am','커피 못 마셔요':'ch','우유 안 들어간 거 주세요':'clear','안 쓴 거 주세요':'la','목말라요':'cold','추워요':'warm','녹차 주세요':'ch','라떼 말고요':'am'});
+offers('taxi',{},{'쇼핑하고 싶어요':'명동','기차 타고 싶어요':'서울역','맛있는 거 먹고 싶어요':'강남','공항으로 가 주세요':'air','남산 가고 싶어요':'tower','클럽 많은 데로 가 주세요':'홍대'});
+offers('store',{},{'비가 와요':'우산','휴대폰 배터리가 없어요':'충전기','단 거 있어요?':'과자','매운 거 주세요':'라면','제일 싼 거 주세요':'cheap','고기 없는 거 있어요?':'과자'});a(d('store','ask',{},'우유 못 마셔요').o.offer!=='우유');
+a.equal(d('cafe','drink',{offer:'ch'},'네, 아이스로 주세요').o.temp,'ice');a.equal(d('cafe','drink',{},'핫초코 주세요').o.drink,'ch');a.equal(L.price({drink:'ch',size:'L',qty:2}),11000);a(!d('cafe','drink',{},'라떼 달아요?').o.drink);a.equal(d('cafe','drink',{about:'la'},'그거 주세요').o.drink,'la');
+a(d('cafe','drink',{offer:'ch'},'다른 거 있어요?').o.offer!=='sweet');a.equal(d('cafe','size',{drink:'la',temp:'ice'},'우유 말고 두유로 해 주세요').reply[0],'네, 두유로 바꿔 드릴게요.');
+a.equal(d('taxi','dest',{offer:'tower'},'네, 거기로 가 주세요').o.dest,'명동');a.equal(d('taxi','dest',{},'명동 말고 홍대로 가 주세요').o.dest,'홍대');a.equal(d('taxi','stop',{dest:'명동',exit:'any',talked:true},'조금 더 가 주세요').o.stop,undefined);a(d('taxi','stop',{dest:'명동',exit:'any',talked:true},'횡단보도 지나서 세워 주세요').o.stop);
+a.deepEqual(d('store','ask',{},'안 매운 라면 있어요?').o.items,['라면']);a.deepEqual(d('store','ask',{},'커피 말고 물 주세요').o.items,['물']);a.deepEqual(d('store','ask',{},'물 얼마예요?').o.items,[]);a.deepEqual(d('store','ask',{},'물 두 개 주세요').o.items,['물']);a(d('store','more',{items:['물']},'아니요').o.enough);
+console.log('descriptions ok')}
 
 // ---- the TOPIK path ----
 {const PT=require('./path.js'),RV=require('./review.js'),L=require('./lines.js'),K=require('./course.js');

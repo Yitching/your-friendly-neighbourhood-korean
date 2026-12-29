@@ -392,6 +392,14 @@ const DICTWORDS = (() => {
 여러|several
 새|new; bird
 옛|old, former
+초코라떼|chocolate latte
+디카페인|decaf
+두유|soy milk
+오트|oat
+빨대|straw
+캐리어|carrier for cups; suitcase
+남산|Namsan, the hill in the middle of Seoul
+인출기|cash machine
 쿠키|cookie
 서비스|a free extra from the shop; also service
 초코|chocolate (flavour)
@@ -673,6 +681,7 @@ const DICTWORDS = (() => {
 도와주시다|도와주세요|help (respectful)
 잠들다|잠들어요|fall asleep
 싣다|실어요|load, put in (luggage)
+담다|담아요|put in (a cup, a bag)
 틀다|틀어요|turn on (a tap, music, air conditioning)
 굽다|구워요|grill, bake
 `).map(([w, yo, en]) => [w, yo || w.slice(0, -2) + '해요', en]);

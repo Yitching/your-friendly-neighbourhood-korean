@@ -32,7 +32,7 @@ const FIX = (() => {
   // Judge an answer. `fixed` is set when it only worked after reading past a slip.
   function judge(talk, o, st, text, phrases) {
     const r = talk.answer(o, st, text), after = x => talk.nextState(x.o);
-    if (r.rescue) return r;
+    if (r.rescue || r.sure) return r;
     const names = ['PLACES', 'ITEMS', 'DISHES'].flatMap(k => Object.keys(talk[k] || {}));
     for (const fixed of readings(text, phrases, names)) {
       const x = talk.answer(o, st, fixed);
@@ -40,11 +40,13 @@ const FIX = (() => {
     }
     return r;
   }
+  // What was settled, leaving out what was only talked about.
+  const core = ({ hi, about, tried, ...o }) => JSON.stringify(o);
   // Something was understood as typed. Only prefer the repaired reading if it got more out of it.
-  const better = (r, x) => (r.note && !x.note) || (r.o.other && !x.o.other) || (!x.o.other && !x.note && JSON.stringify(x.o).length > JSON.stringify(r.o).length);
+  const better = (r, x) => (r.note && !x.note) || (r.o.other && !x.o.other) || (!x.o.other && !x.note && core(x.o).length > core(r.o).length);
   // A model sentence that means the same thing and is close to what was said.
   function model(talk, o, st, r, text, hints) {
-    const same = h => { const x = talk.answer(o, st, h[0]); return x.ok && JSON.stringify(x.o) === JSON.stringify(r.o); };
+    const same = h => { const x = talk.answer(o, st, h[0]); return x.ok && core(x.o) === core(r.o); };
     const a = hints.filter(same).map(h => [like(r.fixed || text, h[0]), h]).sort((x, y) => y[0] - x[0])[0];
     return a && a[0] >= .6 && plain(a[1][0]) !== plain(text) ? a[1] : null;
   }
