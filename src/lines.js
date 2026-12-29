@@ -61,5 +61,7 @@ for(const [w,t] of require('./mock.js').lines)if(!all.some(l=>l[0]===w&&l[1]===t
 for(const [k,t] of require('./twists.js').lines)if(!all.some(l=>l[0]===SCENES[k].who&&l[1]===t))all.push([SCENES[k].who,t]);
 // Answers to descriptions and questions at the café, in the taxi and in the store.
 for(const [k,t] of require('./describe.js').lines)if(!all.some(l=>l[0]===SCENES[k].who&&l[1]===t))all.push([SCENES[k].who,t]);
+// The Describe it game. Clues reuse any recording by the reader.
+for(const [k,t] of require('./guess.js').lines){const w=k==='r'?'r':SCENES[k].who;if(!all.some(l=>l[1]===t&&(k==='r'||l[0]===w)))all.push([w,t])}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

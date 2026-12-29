@@ -163,6 +163,16 @@ a.equal(d('taxi','dest',{offer:'tower'},'네, 거기로 가 주세요').o.dest,'
 a.deepEqual(d('store','ask',{},'안 매운 라면 있어요?').o.items,['라면']);a.deepEqual(d('store','ask',{},'커피 말고 물 주세요').o.items,['물']);a.deepEqual(d('store','ask',{},'물 얼마예요?').o.items,[]);a.deepEqual(d('store','ask',{},'물 두 개 주세요').o.items,['물']);a(d('store','more',{items:['물']},'아니요').o.enough);
 console.log('descriptions ok')}
 
+// ---- the Describe it game ----
+{const G=require('./guess.js'),ART=require('./guess-art.js'),clip=new Set(lines.map(l=>l.join('|'))),spoken=new Set(lines.map(l=>l[1]));
+for(const[k,ko,en]of G.lines)a(en&&(k==='r'?spoken.has(ko):clip.has(SCENES[k].who+'|'+ko)),ko);
+a.equal(G.rounds.length,5);G.rounds.forEach((R,r)=>{a.equal(R.items.length,6);for(const id in R.clues)for(const v of[true,false])a.equal(G.clues(r,G.line(r,id,v)[0])[id],v,G.line(r,id,v)[0]);
+R.items.forEach((x,i)=>{a(!ART(x.pic).includes('undefined')&&ART(x.pic).length>200,x.pic);for(const id of[...x.yes,...x.maybe])a(R.clues[id],id);a.equal(G.hear(r,i,x.m).kind,'got',x.m);a.equal(G.hear(r,i,x.ko).kind,'named');a.equal(G.hear(r,i,'안녕하세요').kind,'lost');
+for(const id in R.clues)for(const v of[true,false])if(G.holds(x,id)===v){const k=G.hear(r,i,G.line(r,id,v)[0]).kind;a(['got','more','same'].includes(k),x.en+G.line(r,id,v)[0]+k)}
+for(const first of G.help(r,i)){let out=G.hear(r,i,first[0]).out,n=1;while(out.length<5&&n++<5){const h=G.help(r,i,out);a(h.length,x.en);out=G.hear(r,i,h[0][0],out).out}a.equal(out.length,5,x.en)}})});
+const h=(r,i,t)=>G.hear(r,i,t).kind;a.equal(h(0,0,'매워요'),'untrue');a.equal(h(0,3,'차가운 국수예요'),'got');a.equal(h(0,2,'매운데 국물 없어요'),'got');a.equal(h(0,0,'고기인데 안 매워요'),'more');a.equal(h(1,2,'커피 말고 따뜻하고 단 거 주세요'),'got');a.equal(h(1,5,'차갑고 단데 마시는 게 아니에요'),'got');a.equal(h(2,0,'밖에 비가 와요'),'got');a.equal(h(3,0,'머리가 아파요'),'got');a.equal(h(3,3,'너무 급해요'),'got');a.equal(h(4,5,'노란 옷 입고 자는 고양이 모자는 없어요'),'got');a.equal(G.hear(0,0,'안 매어요').fixed,'안 매워요');
+console.log('describe it ok')}
+
 // ---- the TOPIK path ----
 {const PT=require('./path.js'),RV=require('./review.js'),L=require('./lines.js'),K=require('./course.js');
 const spoken=new Set(L.map(l=>l[1])),known=new Set(L.map(l=>l[1].replace(/[.!]$/,'')));

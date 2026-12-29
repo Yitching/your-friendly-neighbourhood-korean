@@ -400,6 +400,19 @@ const DICTWORDS = (() => {
 캐리어|carrier for cups; suitcase
 남산|Namsan, the hill in the middle of Seoul
 인출기|cash machine
+소고기|beef
+돼지고기|pork
+국물|broth, soup
+면|noodles
+흰색|white
+핫초코|hot chocolate
+배터리|battery
+왕|king
+기차역|train station
+까미|Kkami, a name for a black cat
+보리|barley; Bori, a cat's name
+호두|walnut; Hodu, a cat's name
+콩이|Kongi, a cat's name
 쿠키|cookie
 서비스|a free extra from the shop; also service
 초코|chocolate (flavour)
@@ -682,6 +695,8 @@ const DICTWORDS = (() => {
 잠들다|잠들어요|fall asleep
 싣다|실어요|load, put in (luggage)
 담다|담아요|put in (a cup, a bag)
+끼다|껴요|wear (gloves, rings)
+급하다|급해요|be urgent, be in a hurry
 틀다|틀어요|turn on (a tap, music, air conditioning)
 굽다|구워요|grill, bake
 `).map(([w, yo, en]) => [w, yo || w.slice(0, -2) + '해요', en]);

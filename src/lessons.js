@@ -71,7 +71,7 @@ function longCheck(alts){const x=longX();if(!x||T.n<5||T.done||T.show)return;con
   if(i>=0){tick('talk');T.done=true;T.said='';face('happy');render();EXTRAACT.speak(LONGER.at(x,5));return}
   const j=Math.max(0,r.findIndex(y=>y.missing));T.said=alts[j];T.miss=r[j].missing;face('confused');render()}
 const longAsk=()=>{hush();say(longX().q[0],SCENES.river.who)};
-const playCheck=alts=>P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
+const playCheck=alts=>P.mode==='guess'?guessCheck(alts):P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
 const LESSONACT={
   longgo:()=>{go('river');note();T={turn:0,n:0,right:0,opts:[],bad:[],said:'',miss:'',show:false,done:false};longDeal();face('idle');render();scrollTo(0,0);longAsk()},
   longpick:v=>{const x=longX();if(!x||T.n>4)return;const o=T.opts[v];if(o!==LONGER.step(lesson,T.turn,T.n).ans){if(!T.bad.includes(o))T.bad.push(o);face('confused');render();return}

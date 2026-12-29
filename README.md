@@ -57,6 +57,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/dict.js`, `src/dict-words.js`, `src/dict-view.js`: the pop-up dictionary (word finding, extra words, screens)
 - `src/path.js`, `src/path2.js`, `src/path-view.js`: the TOPIK units and the syllabus map
 - `src/particles.js`: the particle game
+- `src/guess.js`, `src/guess-art.js`, `src/guess-view.js`: the Describe it game (clues, pictures, screens)
 - `src/longer.js`: the Longer answers game
 - `src/nabi.js`, `src/nabi-view.js`: free chat with Nabi, a trial. Claude plays Nabi in the artifact and Gemini on the website
 - `src/roles.js`: the parts Nabi plays when you act out a short scene
