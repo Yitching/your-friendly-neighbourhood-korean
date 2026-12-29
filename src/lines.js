@@ -53,5 +53,7 @@ for(const [,l] of K.packs.slice(12+a,12+b))for(const [t] of l)if(!all.some(x=>x[
 };
 // One level at a time, so that earlier clips keep their numbers.
 for(const l of PA.LEVELS)unitLines(l.first,l.first+l.n);
+// The themed word packs: each word, then its example.
+for(const [,l] of K.packs.slice(K.WORD0))for(const [t,,x] of l){if(!all.some(y=>y[1].replace(/[.!]$/,'')===t))all.push(['r',t]);const s=PA.plain(x);if(!all.some(y=>y[1]===s))all.push(['r',s])}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

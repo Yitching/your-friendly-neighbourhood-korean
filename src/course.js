@@ -65,6 +65,11 @@ const COURSE = {
 // Each unit of the TOPIK path adds a word pack and a scene.
 if (typeof require !== 'undefined') var PATH = require('./path.js');
 for (const l of PATH.LEVELS) for (const u of PATH.UNITS.slice(l.first, l.first + l.n)) { COURSE.packs.push([u.name, u.words]); COURSE.scenes.push({ in: l.name, ...u.scene }); }
+// The themed packs come after those. They have examples too: [word, meaning, example, its meaning, dictionary form].
+COURSE.WORD0 = COURSE.packs.length;
+COURSE.packs.push(...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).PACKS);
+// The word packs page, group by group: [name, first pack, how many].
+COURSE.SHELVES = [['The basics', 0, PATH.PACK0], ...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).GROUPS.map(g => [g.name, COURSE.WORD0 + g.from, g.n]), ['From the TOPIK units', PATH.PACK0, PATH.UNITS.length]];
 COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.slice(0, PATH.PACK0).flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
 COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', ...PATH.LEVELS.map(l => l.name)];
 if (typeof module !== 'undefined') module.exports = COURSE;

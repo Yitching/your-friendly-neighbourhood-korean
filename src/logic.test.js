@@ -151,6 +151,13 @@ for(const[i,l]of[[6,['불고기 먹어 봤어요','낚시한 적이 없어요','
 const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])[0].content;a(/반말, never/.test(p(34))&&!/polite 해요/.test(p(34)));a(!/반말/.test(p(33)))}
 {const c=require('./particles.js').compare;a(/makes a sentence polite/.test(c('지금 집에서 쉬고 있어요','지금 집에서 쉬고 있어.',true)));a(/polite/.test(c('내 친구예요','내 친구야',true)));a(!/makes a sentence/.test(c('홍대를 가요','홍대에 가요',true)))}
 console.log('path ok')}
+// ---- themed word packs ----
+{const K=require('./course.js'),W=require('./words.js'),L=require('./lines.js'),RV=require('./review.js'),spoken=new Set(L.map(l=>l[1])),bare=new Set(L.map(l=>l[1].replace(/[.!]$/,''))),seen=new Set();
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'cb1a21fa2dd07c26f18e72110fb70ddad5c2ac02');a.equal(K.WORD0,27);a.equal(W.PACKS.length,43);
+for(const p of K.packs)for(const x of p[1]){a(!seen.has(x[0]),'twice: '+x[0]);seen.add(x[0])}
+a.deepEqual(K.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)).sort((x,y)=>x-y),K.packs.map((_,i)=>i));
+for(const[n,d]of W.PACKS)for(const x of d){a.equal(x.length,5,x[0]);a(x[2].includes(`[${x[0]}]`)&&/[.!?]$/.test(x[2])&&x[3],x[0]);a.equal(/요$/.test(x[0]),/다$/.test(x[4]),x[0]);a(bare.has(x[0]),x[0]);a(spoken.has(x[2].replace(/[[\]]/g,'')),x[2])}
+globalThis.COURSE=K;const P=blank();RV.learn(P,'pack30-w0',true,1);const c=RV.learned(P,require('./scenes.js').SCENES)[0];a.equal(c.ko,K.packs[30][1][0][0]);a(!/[[\]]|undefined/.test(c.why)&&c.why);delete globalThis.COURSE;console.log('words ok')}
 // ---- why a particle was wrong ----
 {const G=require('./particles.js');for(const q of G.rounds.slice(0,4).flatMap(r=>r.q))for(const w of q.wrong){const e=G.explain(q,w);a(e.no.length>20&&e.tell&&!/undefined/.test(e.no),q.ko)}
 for(const q of G.rounds[4].q)a(q.why);

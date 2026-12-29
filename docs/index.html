@@ -26,7 +26,7 @@ dialog{border:3px solid var(--ink);border-radius:28px;background:var(--milk);col
 .next{background:var(--butter);border-radius:24px;padding:18px;display:grid;gap:10px;justify-items:start}.next .ko{font-size:26px;line-height:1.15}
 .path{display:grid;gap:10px}.path button,.path a{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;gap:14px;align-items:center;text-align:left;padding:10px 14px 10px 10px;border-radius:22px;width:100%}.path a{border:2.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none}.path a:hover{background:var(--butter)}.path a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .path b{font:400 19px/1.25 Jua,sans-serif;display:block}.path small{display:block}.path .face{width:56px;height:56px}.path .now{background:var(--butter)}.path .chev{width:10px;height:10px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(45deg)}
-.path .gold .face{background:#ffc83d;border-radius:16px}.why{display:grid;gap:4px}.why b{margin-top:6px}.pts{padding-bottom:12px}.pts li{grid-template-columns:32px minmax(0,1fr)}.acts>button{margin-bottom:14px}.ex u,.goal u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}.tile{width:56px;height:56px;border-radius:16px;background:var(--pink);display:grid;place-items:center;font:28px/1 Jua,sans-serif}.meter{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.now .meter{background:#fff}.meter i{display:block;height:100%;background:var(--red)}
+.vocab{display:grid;gap:10px}.vocab>div{background:var(--soft);border-radius:18px;padding:8px;display:grid;gap:6px}.vocab .ex+.ex .ko{font-size:16px}.path .gold .face{background:#ffc83d;border-radius:16px}.why{display:grid;gap:4px}.why b{margin-top:6px}.pts{padding-bottom:12px}.pts li{grid-template-columns:32px minmax(0,1fr)}.acts>button{margin-bottom:14px}.ex u,.goal u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}.tile{width:56px;height:56px;border-radius:16px;background:var(--pink);display:grid;place-items:center;font:28px/1 Jua,sans-serif}.meter{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.now .meter{background:#fff}.meter i{display:block;height:100%;background:var(--red)}
 .part h3{margin:0}.part{display:grid;gap:10px;margin-top:8px}.num{width:34px;height:34px;border-radius:50%;border:2.5px solid #c98a97;display:grid;place-items:center;font-size:16px}.card .cur .num{background:var(--ink);border-color:var(--ink);color:#fff}
 #prefs{text-align:left}#prefs form{display:grid;gap:20px}#prefs h2{margin:0}#prefs fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}#prefs .row{justify-content:start;margin:0}#prefs legend{padding:0 0 8px;font-weight:700}#prefs label{display:grid;gap:8px;font-weight:700}#prefs input{width:100%}#prefs label[hidden]{display:none}
 #bub{position:absolute;left:16px;right:16px;bottom:22px;margin:auto;max-width:440px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:12px 18px;text-align:center}
@@ -2044,6 +2044,588 @@ Reply with only one JSON object, keys in this order:
   return { TOPICS, ROLES: RO, MAX, topic, messages, rung, did, read, early, trouble };
 })();
 
+// More TOPIK I words, by theme. Content only, no page code.
+// One word a line: Korean | meaning | example with the word in [brackets] | its meaning | dictionary form (left out for nouns and for 해요, which is 하다).
+// These packs follow the ones in course.js. Add new packs at the very end: progress goes by position, and so do recordings.
+const WORDS = (() => {
+  const TEXT = `
+# People and feelings
+= More family
+오빠|older brother (if you're a woman)|[오빠]는 서울에 살아요.|My older brother lives in Seoul.
+누나|older sister (if you're a man)|[누나]가 요리를 잘해요.|My older sister cooks well.
+여동생|younger sister|[여동생]이 두 명 있어요.|I have two younger sisters.
+남동생|younger brother|[남동생]은 학생이에요.|My younger brother is a student.
+아들|son|[아들]이 다섯 살이에요.|My son is five.
+딸|daughter|[딸]하고 여행 왔어요.|I came on a trip with my daughter.
+부부|married couple|두 사람은 [부부]예요.|The two of them are a married couple.
+이모|aunt (mother's sister)|[이모]가 용돈을 줬어요.|My aunt gave me pocket money.
+삼촌|uncle|[삼촌]은 부산에 있어요.|My uncle is in Busan.
+아저씨|middle-aged man|[아저씨]가 길을 알려 줬어요.|A man told me the way.
+아주머니|middle-aged woman|옆집 [아주머니]는 친절해요.|The woman next door is kind.
+어른|adult|[어른] 두 명, 아이 한 명이요.|Two adults and one child.
+= Jobs
+경찰관|police officer|[경찰관]에게 물어보세요.|Ask a police officer.
+기자|journalist|제 친구는 [기자]예요.|My friend is a journalist.
+기사님|driver (polite)|[기사님], 여기서 내려 주세요.|Driver, please let me off here.
+변호사|lawyer|언니는 [변호사]예요.|My older sister is a lawyer.
+화가|painter|이 그림의 [화가]가 누구예요?|Who is the painter of this picture?
+미용사|hairdresser|[미용사]가 머리를 잘라 줬어요.|The hairdresser cut my hair.
+직원|staff member|[직원]을 불러 주세요.|Please call a member of staff.
+사장님|boss, shop owner|[사장님], 여기 물 좀 주세요.|Excuse me (to the owner), some water here, please.
+군인|soldier|오빠는 지금 [군인]이에요.|My older brother is a soldier now.
+작가|writer|이 책의 [작가]를 좋아해요.|I like the writer of this book.
+회사원|office worker|저는 [회사원]이에요.|I'm an office worker.
+대학생|university student|동생은 [대학생]이에요.|My younger sibling is a university student.
+= What people are like
+친절해요|kind|직원이 아주 [친절해요].|The staff are very kind.
+똑똑해요|clever|우리 딸은 [똑똑해요].|Our daughter is clever.
+착해요|good-hearted|제 동생은 정말 [착해요].|My younger sibling is really good-hearted.
+조용해요|quiet|이 카페는 [조용해요].|This café is quiet.
+재미없어요|boring|이 영화는 [재미없어요].|This film is boring.|재미없다
+멋있어요|cool, good-looking|그 배우는 [멋있어요].|That actor is cool.|멋있다
+귀여워요|cute|강아지가 너무 [귀여워요].|The puppy is so cute.|귀엽다
+부지런해요|hard-working|엄마는 [부지런해요].|My mum is hard-working.
+게을러요|lazy|저는 주말에 [게을러요].|I'm lazy at the weekend.|게으르다
+키가 커요|tall|형은 [키가 커요].|My older brother is tall.|키가 크다
+날씬해요|slim|언니는 [날씬해요].|My older sister is slim.
+젊어요|young|사장님이 [젊어요].|The owner is young.|젊다
+= More feelings
+기뻐요|glad|선물을 받아서 [기뻐요].|I'm glad because I got a present.|기쁘다
+걱정돼요|worried|시험이 [걱정돼요].|I'm worried about the exam.|걱정되다
+외로워요|lonely|혼자 살아서 [외로워요].|I'm lonely because I live alone.|외롭다
+부끄러워요|embarrassed, shy|노래하는 게 [부끄러워요].|I'm shy about singing.|부끄럽다
+답답해요|frustrated|말을 못 해서 [답답해요].|I'm frustrated because I can't say it.
+궁금해요|curious|이 음식 이름이 [궁금해요].|I'm curious about the name of this food.
+즐거워요|having fun|여행이 정말 [즐거워요].|The trip is really fun.|즐겁다
+부러워요|envious|한국에 사는 친구가 [부러워요].|I envy my friend who lives in Korea.|부럽다
+기분이 좋아요|in a good mood|날씨가 좋아서 [기분이 좋아요].|I'm in a good mood because the weather is nice.|기분이 좋다
+그리워요|missing (a person or place)|고향이 [그리워요].|I miss my home town.|그립다
+짜증 나요|annoyed|너무 시끄러워서 [짜증 나요].|I'm annoyed because it's too noisy.|짜증 나다
+힘들어요|hard, tiring|계단이 많아서 [힘들어요].|It's tiring because there are many stairs.|힘들다
+= Seeing people
+초대|invitation|[초대]해 주셔서 감사합니다.|Thank you for inviting me.
+인사|greeting|선생님께 [인사]했어요.|I greeted the teacher.
+소개|introduction|친구를 [소개]할게요.|Let me introduce my friend.
+연락|getting in touch|나중에 [연락] 주세요.|Please get in touch later.
+모임|get-together|토요일에 [모임]이 있어요.|There's a get-together on Saturday.
+데이트|date|오늘 저녁에 [데이트]해요.|I have a date this evening.
+결혼식|wedding|친구 [결혼식]에 가요.|I'm going to a friend's wedding.
+집들이|housewarming party|[집들이]에 뭐 사 갈까요?|What shall we take to the housewarming?
+주소|address|호텔 [주소]가 뭐예요?|What's the hotel's address?
+전화번호|phone number|식당 [전화번호] 알아요?|Do you know the restaurant's phone number?
+이야기|story, talk|재미있는 [이야기]를 들었어요.|I heard a funny story.
+축하|congratulations|졸업 [축하]해요!|Congratulations on graduating!
+# Home and everyday life
+= Around the house
+집|home, house|[집]이 어디예요?|Where's your home?
+방|room|제 [방]은 작아요.|My room is small.
+부엌|kitchen|엄마는 [부엌]에 있어요.|Mum is in the kitchen.
+거실|living room|[거실]에서 텔레비전을 봐요.|I watch television in the living room.
+침실|bedroom|[침실]이 두 개예요.|There are two bedrooms.
+욕실|bathroom|[욕실]이 깨끗해요.|The bathroom is clean.
+창문|window|[창문] 좀 열어 주세요.|Please open the window.
+벽|wall|[벽]에 그림이 있어요.|There's a picture on the wall.
+바닥|floor (the surface)|[바닥]이 따뜻해요.|The floor is warm.
+아파트|flat, apartment block|저는 [아파트]에 살아요.|I live in a flat.
+층|floor (storey)|몇 [층]이에요?|Which floor is it?
+마당|yard|[마당]에 나무가 있어요.|There's a tree in the yard.
+= Furniture and machines
+책상|desk|책이 [책상] 위에 있어요.|The book is on the desk.
+의자|chair|이 [의자]는 편해요.|This chair is comfortable.
+침대|bed|[침대]에서 자고 싶어요.|I want to sleep in a bed.
+옷장|wardrobe|옷은 [옷장]에 있어요.|The clothes are in the wardrobe.
+냉장고|fridge|우유는 [냉장고]에 있어요.|The milk is in the fridge.
+세탁기|washing machine|[세탁기]를 써도 돼요?|May I use the washing machine?
+텔레비전|television|밤에 [텔레비전]을 봐요.|I watch television at night.
+에어컨|air conditioner|[에어컨] 좀 켜 주세요.|Please turn on the air conditioner.
+소파|sofa|고양이가 [소파]에서 자요.|The cat is sleeping on the sofa.
+불|light, fire|[불] 좀 꺼 주세요.|Please turn off the light.
+이불|blanket, duvet|[이불] 하나 더 주세요.|One more blanket, please.
+베개|pillow|[베개]가 너무 높아요.|The pillow is too high.
+= Things you use
+휴대폰|mobile phone|[휴대폰]을 잃어버렸어요.|I lost my phone.
+컴퓨터|computer|[컴퓨터]로 일해요.|I work on a computer.
+시계|clock, watch|[시계]를 샀어요.|I bought a watch.
+신문|newspaper|아빠는 [신문]을 읽어요.|My dad reads the newspaper.
+잡지|magazine|[잡지]에서 봤어요.|I saw it in a magazine.
+볼펜|ballpoint pen|[볼펜] 좀 빌려주세요.|Please lend me a pen.
+연필|pencil|[연필]로 쓰세요.|Please write in pencil.
+공책|notebook|[공책]에 단어를 써요.|I write words in a notebook.
+사전|dictionary|[사전]을 찾아봤어요.|I looked it up in a dictionary.
+가위|scissors|[가위]로 고기를 잘라요.|I cut the meat with scissors.
+칫솔|toothbrush|[칫솔] 있어요?|Do you have a toothbrush?
+수건|towel|[수건] 두 장 주세요.|Two towels, please.
+= Around-the-house actions
+씻어요|wash (yourself)|손을 [씻어요].|I wash my hands.|씻다
+닦아요|wipe, brush|이를 [닦아요].|I brush my teeth.|닦다
+입어요|wear, put on|코트를 [입어요].|I put on a coat.|입다
+벗어요|take off|신발을 [벗어요].|I take off my shoes.|벗다
+신어요|wear (on your feet)|양말을 [신어요].|I put on socks.|신다
+열어요|open|문을 [열어요].|I open the door.|열다
+닫아요|close|창문을 [닫아요].|I close the window.|닫다
+켜요|turn on|불을 [켜요].|I turn on the light.|켜다
+꺼요|turn off|에어컨을 [꺼요].|I turn off the air conditioner.|끄다
+살아요|live|저는 서울에 [살아요].|I live in Seoul.|살다
+놀아요|play, hang out|친구하고 [놀아요].|I hang out with a friend.|놀다
+사용해요|use|매일 컴퓨터를 [사용해요].|I use a computer every day.
+= Moving about
+앉아요|sit|창문 옆에 [앉아요].|I sit by the window.|앉다
+서요|stand, stop|버스가 여기에 [서요].|The bus stops here.|서다
+누워요|lie down|침대에 [누워요].|I lie down on the bed.|눕다
+뛰어요|run, jump|늦어서 [뛰어요].|I'm running because I'm late.|뛰다
+들어가요|go in|식당에 [들어가요].|I go into the restaurant.|들어가다
+나가요|go out|여덟 시에 집에서 [나가요].|I leave home at eight.|나가다
+나와요|come out|친구가 역에서 [나와요].|My friend is coming out of the station.|나오다
+올라가요|go up|이 층으로 [올라가요].|I go up to the second floor.|올라가다
+내려가요|go down|일 층으로 [내려가요].|I go down to the first floor.|내려가다
+돌아가요|go back|내일 고향에 [돌아가요].|I go back to my home town tomorrow.|돌아가다
+지나가요|pass by|버스가 시장 앞을 [지나가요].|The bus passes in front of the market.|지나가다
+넘어졌어요|fell over|계단에서 [넘어졌어요].|I fell on the stairs.|넘어지다
+# Food
+= Fruit and vegetables
+사과|apple|[사과] 세 개 주세요.|Three apples, please.
+복숭아|peach|여름에는 [복숭아]가 맛있어요.|Peaches are good in summer.
+수박|watermelon|[수박]이 정말 커요.|The watermelon is really big.
+딸기|strawberry|[딸기] 케이크를 먹었어요.|I ate strawberry cake.
+포도|grapes|[포도]가 달아요.|The grapes are sweet.
+바나나|banana|아침에 [바나나]를 먹어요.|I eat a banana in the morning.
+귤|tangerine|제주도는 [귤]이 유명해요.|Jeju Island is famous for tangerines.
+토마토|tomato|[토마토] 주스 있어요?|Do you have tomato juice?
+감자|potato|[감자]를 넣으세요.|Put in the potatoes.
+양파|onion|[양파]는 빼 주세요.|Please leave out the onion.
+당근|carrot|토끼는 [당근]을 좋아해요.|Rabbits like carrots.
+마늘|garlic|한국 음식에는 [마늘]이 많아요.|There's a lot of garlic in Korean food.
+= Korean dishes
+비빔밥|rice mixed with vegetables|[비빔밥] 하나 주세요.|One bibimbap, please.
+불고기|sweet marinated beef|[불고기]는 안 매워요.|Bulgogi isn't spicy.
+김밥|rice rolled in seaweed|[김밥] 두 줄 주세요.|Two rolls of gimbap, please.
+떡볶이|spicy rice cakes|[떡볶이]가 너무 매워요.|The tteokbokki is too spicy.
+냉면|cold noodles|더울 때 [냉면]을 먹어요.|I eat cold noodles when it's hot.
+삼겹살|grilled pork belly|오늘 저녁에 [삼겹살] 먹을까요?|Shall we have pork belly this evening?
+된장찌개|soybean paste stew|엄마가 [된장찌개]를 끓여요.|Mum is making soybean paste stew.
+김치찌개|kimchi stew|저는 [김치찌개] 먹을래요.|I'll have the kimchi stew.
+갈비|grilled ribs|부모님은 [갈비]를 좋아하세요.|My parents like ribs.
+삼계탕|chicken soup with ginseng|여름에 [삼계탕]을 먹어요.|People eat samgyetang in summer.
+라면|instant noodles|밤에 [라면]을 먹었어요.|I ate ramyeon at night.
+죽|rice porridge|아플 때 [죽]을 먹어요.|I eat rice porridge when I'm ill.
+= How it tastes
+달아요|sweet|이 커피는 너무 [달아요].|This coffee is too sweet.|달다
+짜요|salty|국이 조금 [짜요].|The soup is a bit salty.|짜다
+시어요|sour|이 김치는 [시어요].|This kimchi is sour.|시다
+싱거워요|bland, needs salt|국이 [싱거워요].|The soup is bland.|싱겁다
+느끼해요|greasy, too rich|피자가 [느끼해요].|The pizza is greasy.
+신선해요|fresh|시장 과일은 [신선해요].|The fruit at the market is fresh.
+부드러워요|soft|케이크가 [부드러워요].|The cake is soft.|부드럽다
+딱딱해요|hard (to the touch)|빵이 [딱딱해요].|The bread is hard.
+고소해요|nutty, savoury|참기름이 [고소해요].|The sesame oil is nutty.
+시원해요|cool, refreshing|맥주가 [시원해요].|The beer is nice and cold.
+따뜻해요|warm|차가 [따뜻해요].|The tea is warm.
+진해요|strong, thick|이 커피는 [진해요].|This coffee is strong.
+= Eating out
+식당|restaurant|이 [식당]은 싸고 맛있어요.|This restaurant is cheap and good.
+주문|order|[주문]할게요.|I'd like to order.
+메뉴|menu|영어 [메뉴] 있어요?|Do you have an English menu?
+계산|paying the bill|[계산]해 주세요.|The bill, please.
+배달|delivery|호텔까지 [배달] 돼요?|Do you deliver to the hotel?
+영수증|receipt|[영수증] 필요하세요?|Do you need a receipt?
+인분|portion (for meat and stews)|삼겹살 이 [인분] 주세요.|Two portions of pork belly, please.
+디저트|dessert|[디저트] 먹을까요?|Shall we have dessert?
+아이스크림|ice cream|날씨가 더워서 [아이스크림]을 샀어요.|It was hot, so I bought ice cream.
+케이크|cake|생일 [케이크]를 만들었어요.|I made a birthday cake.
+사탕|sweets, candy|아이가 [사탕]을 먹어요.|The child is eating sweets.
+초콜릿|chocolate|[초콜릿]을 선물했어요.|I gave chocolate as a present.
+= In the kitchen
+만들어요|make|주말에 빵을 [만들어요].|I make bread at the weekend.|만들다
+끓여요|boil|물을 [끓여요].|I boil water.|끓이다
+구워요|grill, bake|고기를 [구워요].|I grill the meat.|굽다
+볶아요|stir-fry|채소를 [볶아요].|I stir-fry the vegetables.|볶다
+썰어요|slice, chop|양파를 [썰어요].|I chop the onion.|썰다
+넣어요|put in|커피에 설탕을 [넣어요].|I put sugar in my coffee.|넣다
+섞어요|mix|밥하고 고추장을 [섞어요].|I mix the rice and chilli paste.|섞다
+시켜요|order (food)|치킨을 [시켜요].|We're ordering chicken.|시키다
+골라요|choose|디저트를 [골라요].|I choose a dessert.|고르다
+나눠요|share, divide|빵을 친구하고 [나눠요].|I share the bread with a friend.|나누다
+남겼어요|left over|배불러서 밥을 [남겼어요].|I was full, so I left some rice.|남기다
+준비해요|prepare|저녁을 [준비해요].|I'm preparing dinner.
+# Out and about
+= Where is it?
+위|on, above|열쇠는 책상 [위]에 있어요.|The key is on the desk.
+아래|under, below|고양이가 의자 [아래]에 있어요.|The cat is under the chair.
+앞|in front|호텔 [앞]에서 만나요.|Let's meet in front of the hotel.
+뒤|behind|은행 [뒤]에 있어요.|It's behind the bank.
+옆|next to|편의점 [옆]에 약국이 있어요.|There's a pharmacy next to the convenience store.
+안|inside|가방 [안]에 뭐 있어요?|What's inside the bag?
+밖|outside|[밖]에 비가 와요.|It's raining outside.
+근처|nearby|이 [근처]에 병원 있어요?|Is there a hospital near here?
+가운데|middle|공원 [가운데]에 나무가 있어요.|There's a tree in the middle of the park.
+건너편|the other side of the road|약국은 [건너편]에 있어요.|The pharmacy is across the road.
+모퉁이|corner|[모퉁이]에서 오른쪽으로 가세요.|Go right at the corner.
+끝|end|이 길 [끝]에 있어요.|It's at the end of this road.
+= Buses, trains and taxis
+택시|taxi|[택시] 탈까요?|Shall we take a taxi?
+지하철|subway|[지하철]이 제일 빨라요.|The subway is fastest.
+고속버스|express coach|부산까지 [고속버스]로 가요.|I go to Busan by express coach.
+터미널|bus terminal|[터미널]이 어디예요?|Where's the bus terminal?
+출구|exit|이 번 [출구]로 나오세요.|Come out of Exit 2.
+승강장|platform|[승강장]에서 기다려요.|I'm waiting on the platform.
+호선|subway line|삼 [호선]을 타세요.|Take Line 3.
+좌석|seat (ticket)|창가 [좌석]으로 주세요.|A window seat, please.
+요금|fare, charge|택시 [요금]이 비싸요.|The taxi fare is expensive.
+교통|transport, traffic|서울은 [교통]이 편리해요.|Transport in Seoul is convenient.
+길|road, way|[길]을 잃어버렸어요.|I'm lost.
+노선도|route map|지하철 [노선도] 있어요?|Do you have a subway map?
+= On the way
+타요|get on, ride|매일 버스를 [타요].|I take the bus every day.|타다
+내려요|get off|다음 역에서 [내려요].|I get off at the next station.|내리다
+갈아타요|change (trains)|시청역에서 [갈아타요].|I change at City Hall station.|갈아타다
+건너요|cross|횡단보도를 [건너요].|I cross at the crossing.|건너다
+출발해요|depart|기차가 두 시에 [출발해요].|The train leaves at two.
+도착해요|arrive|비행기가 아침에 [도착해요].|The plane arrives in the morning.
+돌아요|turn|저기서 왼쪽으로 [돌아요].|You turn left over there.|돌다
+걸려요|take (time)|한 시간쯤 [걸려요].|It takes about an hour.|걸리다
+막혀요|be blocked, jammed|길이 많이 [막혀요].|The traffic is really bad.|막히다
+잃어버렸어요|lost (a thing)|지갑을 [잃어버렸어요].|I lost my wallet.|잃어버리다
+찾아요|look for, find|화장실을 [찾아요].|I'm looking for the toilet.|찾다
+구경해요|look around|시장을 [구경해요].|I'm looking around the market.
+= More places
+미용실|hair salon|[미용실]에서 머리를 잘랐어요.|I had my hair cut at a salon.
+세탁소|dry cleaner's|코트를 [세탁소]에 맡겼어요.|I left my coat at the dry cleaner's.
+주차장|car park|[주차장]이 넓어요.|The car park is big.
+동물원|zoo|아이하고 [동물원]에 갔어요.|I went to the zoo with my child.
+놀이공원|amusement park|[놀이공원]에 사람이 많아요.|There are lots of people at the amusement park.
+대사관|embassy|[대사관]에 전화했어요.|I phoned the embassy.
+교회|church|일요일에 [교회]에 가요.|I go to church on Sundays.
+절|Buddhist temple|산에 오래된 [절]이 있어요.|There's an old temple on the mountain.
+수영장|swimming pool|호텔에 [수영장]이 있어요?|Does the hotel have a pool?
+노래방|singing room|우리 [노래방] 갈래요?|Do you want to go to a singing room?
+찜질방|Korean sauna|[찜질방]에서 잤어요.|I slept at a Korean sauna.
+궁궐|palace|서울에는 [궁궐]이 많아요.|There are many palaces in Seoul.
+= Nature
+강|river|[강] 옆을 걸었어요.|I walked by the river.
+호수|lake|[호수]가 정말 넓어요.|The lake is really big.
+하늘|sky|오늘 [하늘]이 파래요.|The sky is blue today.
+별|star|밤에 [별]을 봤어요.|I saw the stars at night.
+달|moon|[달]이 밝아요.|The moon is bright.
+해|sun|[해]가 일찍 떠요.|The sun rises early.
+나무|tree|공원에 [나무]가 많아요.|There are lots of trees in the park.
+숲|forest|[숲]에서 산책했어요.|I walked in the forest.
+동물|animal|무슨 [동물]을 좋아해요?|What animals do you like?
+새|bird|[새]가 노래해요.|The birds are singing.
+해변|beach|[해변]에서 사진을 찍었어요.|I took photos on the beach.
+공기|air|산은 [공기]가 좋아요.|The air is good in the mountains.
+# Shopping and describing
+= Money
+돈|money|[돈]이 조금밖에 없어요.|I only have a little money.
+현금|cash|[현금]으로 계산할게요.|I'll pay in cash.
+신용카드|credit card|[신용카드] 돼요?|Do you take credit cards?
+동전|coin|[동전]이 필요해요.|I need coins.
+지폐|banknote|오만 원 [지폐]예요.|It's a 50,000 won note.
+통장|bank account book|은행에서 [통장]을 만들었어요.|I opened an account at the bank.
+가격|price|[가격]이 얼마예요?|What's the price?
+할인|discount|학생 [할인] 있어요?|Is there a student discount?
+환전|changing money|공항에서 [환전]했어요.|I changed money at the airport.
+세금|tax|[세금]을 돌려받았어요.|I got the tax back.
+쿠폰|coupon|이 [쿠폰] 쓸 수 있어요?|Can I use this coupon?
+봉투|bag, envelope|[봉투] 하나 주세요.|One bag, please.
+= More clothes
+티셔츠|T-shirt|[티셔츠]를 두 장 샀어요.|I bought two T-shirts.
+셔츠|shirt|하얀 [셔츠]를 입었어요.|I wore a white shirt.
+코트|coat|추워서 [코트]를 샀어요.|It was cold, so I bought a coat.
+스웨터|jumper, sweater|이 [스웨터]는 따뜻해요.|This jumper is warm.
+청바지|jeans|[청바지]가 편해요.|Jeans are comfortable.
+정장|suit|면접 때 [정장]을 입어요.|People wear a suit for interviews.
+구두|dress shoes|[구두]를 신어서 발이 아파요.|My feet hurt from wearing dress shoes.
+운동화|trainers, sneakers|[운동화]를 신으세요.|Wear trainers.
+목도리|scarf|할머니께 [목도리]를 드렸어요.|I gave my grandmother a scarf.
+벨트|belt|바지가 커서 [벨트]가 필요해요.|My trousers are big, so I need a belt.
+넥타이|tie|아빠 선물로 [넥타이]를 샀어요.|I bought a tie as a present for Dad.
+잠옷|pyjamas|[잠옷]을 안 가져왔어요.|I didn't bring pyjamas.
+= Colours
+빨간색|red|[빨간색] 치마를 샀어요.|I bought a red skirt.
+파란색|blue|[파란색] 버스를 타세요.|Take the blue bus.
+노란색|yellow|봄에는 [노란색] 꽃이 많아요.|There are many yellow flowers in spring.
+초록색|green|[초록색] 가방이 제 거예요.|The green bag is mine.
+까만색|black|[까만색] 구두를 신었어요.|I wore black shoes.
+하얀색|white|[하얀색] 티셔츠 있어요?|Do you have a white T-shirt?
+분홍색|pink|딸이 [분홍색]을 좋아해요.|My daughter likes pink.
+보라색|purple|[보라색] 포도가 달아요.|The purple grapes are sweet.
+갈색|brown|강아지는 [갈색]이에요.|The puppy is brown.
+회색|grey|[회색] 코트를 입었어요.|I wore a grey coat.
+주황색|orange|귤은 [주황색]이에요.|Tangerines are orange.
+하늘색|sky blue|[하늘색] 셔츠가 어울려요.|The sky blue shirt suits you.
+= At the shop
+팔아요|sell|여기서 우산 [팔아요]?|Do you sell umbrellas here?|팔다
+바꿔요|change, swap|큰 사이즈로 [바꿔요].|I swap it for a bigger size.|바꾸다
+보여 줘요|show|직원이 신발을 [보여 줘요].|The assistant shows me the shoes.|보여 주다
+어울려요|suit (someone)|그 색이 잘 [어울려요].|That colour suits you.|어울리다
+맞아요|fit, be right|이 신발이 잘 [맞아요].|These shoes fit well.|맞다
+빌려요|borrow, rent|한복을 [빌려요].|I'm renting hanbok.|빌리다
+돌려줘요|give back|친구에게 책을 [돌려줘요].|I give the book back to my friend.|돌려주다
+내요|pay, hand in|제가 돈을 [내요].|I'm paying.|내다
+깎아 줘요|give a discount|시장에서는 가끔 [깎아 줘요].|At the market they sometimes give a discount.|깎아 주다
+필요해요|need|충전기가 [필요해요].|I need a charger.
+고장 났어요|broken, out of order|에어컨이 [고장 났어요].|The air conditioner is broken.|고장 나다
+포장해요|wrap, pack to go|선물을 [포장해요].|I wrap the present.
+= Size and shape
+무거워요|heavy|짐이 너무 [무거워요].|My luggage is too heavy.|무겁다
+가벼워요|light (not heavy)|이 노트북은 [가벼워요].|This laptop is light.|가볍다
+길어요|long|바지가 조금 [길어요].|The trousers are a bit long.|길다
+짧아요|short (not long)|치마가 너무 [짧아요].|The skirt is too short.|짧다
+넓어요|spacious, wide|방이 아주 [넓어요].|The room is very spacious.|넓다
+좁아요|narrow, cramped|이 골목은 [좁아요].|This alley is narrow.|좁다
+높아요|high|산이 정말 [높아요].|The mountain is really high.|높다
+낮아요|low|책상이 [낮아요].|The desk is low.|낮다
+많아요|many, a lot|주말에는 사람이 [많아요].|There are many people at weekends.|많다
+적어요|few, little|평일에는 손님이 [적어요].|There are few customers on weekdays.|적다
+두꺼워요|thick|이 책은 [두꺼워요].|This book is thick.|두껍다
+얇아요|thin (not thick)|옷이 [얇아요].|The clothes are thin.|얇다
+= What it's like
+편해요|comfortable|이 운동화는 [편해요].|These trainers are comfortable.
+불편해요|uncomfortable|의자가 [불편해요].|The chair is uncomfortable.
+빨라요|fast|기차가 버스보다 [빨라요].|The train is faster than the bus.|빠르다
+느려요|slow|와이파이가 [느려요].|The Wi-Fi is slow.|느리다
+복잡해요|complicated, crowded|지하철역이 [복잡해요].|The subway station is complicated.
+간단해요|simple|방법이 [간단해요].|The way to do it is simple.
+새로워요|new, fresh|이 디자인은 [새로워요].|This design is new.|새롭다
+오래됐어요|old (of things)|이 건물은 [오래됐어요].|This building is old.|오래되다
+더러워요|dirty|신발이 [더러워요].|The shoes are dirty.|더럽다
+시끄러워요|noisy|밖이 너무 [시끄러워요].|It's too noisy outside.|시끄럽다
+안전해요|safe|이 동네는 밤에도 [안전해요].|This neighbourhood is safe even at night.
+위험해요|dangerous|여기서 수영하면 [위험해요].|It's dangerous to swim here.
+= Comparing things
+같아요|the same|우리는 나이가 [같아요].|We're the same age.|같다
+달라요|different|이름은 같지만 맛이 [달라요].|The name is the same but the taste is different.|다르다
+비슷해요|similar|두 단어가 [비슷해요].|The two words are similar.
+특별해요|special|오늘은 [특별해요].|Today is special.
+유명해요|famous|이 식당은 냉면이 [유명해요].|This restaurant is famous for cold noodles.
+중요해요|important|발음이 [중요해요].|Pronunciation is important.
+이상해요|strange|소리가 [이상해요].|The sound is strange.
+충분해요|enough|한 개면 [충분해요].|One is enough.
+늦었어요|late|약속 시간에 [늦었어요].|I was late to meet someone.|늦다
+일러요|early|아직 시간이 [일러요].|It's still early.|이르다
+밝아요|bright|방이 [밝아요].|The room is bright.|밝다
+어두워요|dark|밤에는 길이 [어두워요].|The road is dark at night.|어둡다
+# School and work
+= At school
+교실|classroom|[교실]이 삼 층에 있어요.|The classroom is on the third floor.
+교과서|textbook|[교과서]를 안 가져왔어요.|I didn't bring my textbook.
+질문|question|[질문] 있어요?|Any questions?
+대답|answer|[대답]을 못 했어요.|I couldn't answer.
+방학|school holidays|[방학] 때 한국에 가요.|I'm going to Korea in the school holidays.
+학기|term, semester|이번 [학기]는 바빠요.|This term is busy.
+점수|score, marks|시험 [점수]가 좋아요.|My exam score is good.
+대학교|university|[대학교]에서 한국어를 배웠어요.|I learned Korean at university.
+고등학교|high school|[고등학교] 친구를 만났어요.|I met a high school friend.
+전공|major (subject)|[전공]이 뭐예요?|What's your major?
+칠판|board|선생님이 [칠판]에 써요.|The teacher writes on the board.
+학원|private academy|저녁에 [학원]에 가요.|I go to an academy in the evening.
+= Learning
+배워요|learn|한국어를 [배워요].|I'm learning Korean.|배우다
+가르쳐요|teach|영어를 [가르쳐요].|I teach English.|가르치다
+물어봐요|ask|모르면 [물어봐요].|If I don't know, I ask.|물어보다
+대답해요|reply, answer|학생이 크게 [대답해요].|The student answers loudly.
+외워요|memorise|하루에 단어를 열 개 [외워요].|I memorise ten words a day.|외우다
+연습해요|practise|매일 발음을 [연습해요].|I practise pronunciation every day.
+알아요|know|그 노래 [알아요].|I know that song.|알다
+잊어버렸어요|forgot|비밀번호를 [잊어버렸어요].|I forgot the password.|잊어버리다
+이해해요|understand|조금 [이해해요].|I understand a little.
+틀렸어요|wrong|두 문제를 [틀렸어요].|I got two questions wrong.|틀리다
+생각해요|think|저도 그렇게 [생각해요].|I think so too.
+설명해요|explain|선생님이 쉽게 [설명해요].|The teacher explains it simply.
+= At the office
+사무실|office|[사무실]은 오 층이에요.|The office is on the fifth floor.
+월급|monthly pay|내일 [월급]을 받아요.|I get paid tomorrow.
+서류|documents|[서류]를 준비했어요.|I prepared the documents.
+이메일|email|[이메일]로 보내 주세요.|Please send it by email.
+출장|business trip|부산으로 [출장]을 가요.|I'm going to Busan on a business trip.
+동료|colleague|[동료]하고 점심을 먹어요.|I have lunch with a colleague.
+면접|job interview|오늘 [면접]을 봤어요.|I had a job interview today.
+부장님|department head|[부장님]은 회의 중이세요.|The department head is in a meeting.
+일|work, matter|[일]이 너무 많아요.|I have too much work.
+휴식|rest|[휴식]이 필요해요.|I need a rest.
+야근|working late|어제 [야근]했어요.|I worked late yesterday.
+점심시간|lunch break|[점심시간]은 열두 시부터예요.|The lunch break is from twelve.
+= Talking and giving
+말해요|speak, say|천천히 [말해요].|I speak slowly.
+이야기해요|talk, chat|친구하고 [이야기해요].|I'm chatting with a friend.
+보내요|send|엄마한테 사진을 [보내요].|I send photos to my mum.|보내다
+받아요|receive|생일에 선물을 [받아요].|I get presents on my birthday.|받다
+줘요|give|친구한테 꽃을 [줘요].|I give my friend flowers.|주다
+도와줘요|help|친구가 많이 [도와줘요].|My friend helps me a lot.|도와주다
+부탁해요|ask a favour|직원에게 [부탁해요].|I ask the staff for a favour.
+초대해요|invite|친구를 집에 [초대해요].|I invite a friend home.
+약속해요|promise|매일 연습하기로 [약속해요].|I promise to practise every day.
+소개해요|introduce|가족을 [소개해요].|I introduce my family.
+축하해요|congratulate|생일 [축하해요]!|Happy birthday!
+기억해요|remember|그날을 [기억해요].|I remember that day.
+= Getting things done
+시작해요|start|수업이 아홉 시에 [시작해요].|Class starts at nine.
+끝나요|finish, end|회의가 네 시에 [끝나요].|The meeting ends at four.|끝나다
+다녀요|go regularly, attend|한국 회사에 [다녀요].|I work at a Korean company.|다니다
+결정해요|decide|내일까지 [결정해요].|I'll decide by tomorrow.
+신청해요|apply, sign up|태권도 수업을 [신청해요].|I sign up for a taekwondo class.
+그만뒀어요|quit|지난달에 회사를 [그만뒀어요].|I quit my job last month.|그만두다
+취소해요|cancel|예약을 [취소해요].|I cancel the booking.
+노력해요|make an effort|매일 [노력해요].|I make an effort every day.
+확인해요|check|시간을 [확인해요].|I check the time.
+바빠요|busy|이번 주는 [바빠요].|I'm busy this week.|바쁘다
+한가해요|free, not busy|오후에는 [한가해요].|I'm free in the afternoon.
+모아요|collect, save up|여행 가려고 돈을 [모아요].|I'm saving money to travel.|모으다
+# Time and small words
+= The rest of the week
+화요일|Tuesday|[화요일]에 쉬어요.|We're closed on Tuesday.
+수요일|Wednesday|[수요일]에 만날까요?|Shall we meet on Wednesday?
+목요일|Thursday|[목요일]부터 비가 와요.|It rains from Thursday.
+모레|the day after tomorrow|[모레] 집에 가요.|I go home the day after tomorrow.
+그저께|the day before yesterday|[그저께] 한국에 왔어요.|I came to Korea the day before yesterday.
+평일|weekday|[평일]에는 일해요.|I work on weekdays.
+휴일|day off, holiday|[휴일]에는 늦게 일어나요.|I get up late on days off.
+이번 주|this week|[이번 주]에 시간 있어요?|Are you free this week?
+다음 주|next week|[다음 주]에 시험이 있어요.|I have an exam next week.
+지난달|last month|[지난달]에 이사했어요.|I moved house last month.
+매일|every day|[매일] 한국어를 공부해요.|I study Korean every day.
+달력|calendar|[달력]에 약속을 써요.|I write my plans on the calendar.
+= Parts of the day and year
+오전|morning, a.m.|[오전] 열 시에 열어요.|It opens at ten in the morning.
+오후|afternoon, p.m.|[오후] 세 시에 만나요.|Let's meet at three in the afternoon.
+새벽|very early morning|[새벽]에 공항에 가요.|I go to the airport before dawn.
+밤|night|[밤]에 한강이 예뻐요.|The Han River is pretty at night.
+낮|daytime|[낮]에는 따뜻해요.|It's warm in the daytime.
+올해|this year|[올해] 한국에 가고 싶어요.|I want to go to Korea this year.
+내년|next year|[내년]에 졸업해요.|I graduate next year.
+매주|every week|[매주] 수영을 배워요.|I learn swimming every week.
+요즘|these days|[요즘] 어떻게 지내요?|How are you these days?
+나중에|later|[나중에] 전화할게요.|I'll call you later.
+아까|a little while ago|[아까] 점심을 먹었어요.|I had lunch a while ago.
+옛날|long ago|[옛날]에는 여기가 시장이었어요.|This was a market long ago.
+= How often and when
+항상|always|저는 [항상] 일찍 일어나요.|I always get up early.
+자주|often|한국 음식을 [자주] 먹어요.|I often eat Korean food.
+가끔|sometimes|[가끔] 영화를 봐요.|I sometimes watch films.
+보통|usually|주말에는 [보통] 쉬어요.|I usually rest at the weekend.
+전혀|not at all|저는 술을 [전혀] 안 마셔요.|I don't drink alcohol at all.
+다시|again|[다시] 말해 주세요.|Please say it again.
+벌써|already|[벌써] 열두 시예요.|It's already twelve.
+아직|still, not yet|[아직] 밥을 안 먹었어요.|I haven't eaten yet.
+곧|soon|버스가 [곧] 와요.|The bus is coming soon.
+먼저|first|[먼저] 손을 씻으세요.|Wash your hands first.
+계속|keep doing|비가 [계속] 와요.|It keeps raining.
+갑자기|suddenly|[갑자기] 비가 왔어요.|It suddenly rained.
+= How much
+아주|very|한국어가 [아주] 재미있어요.|Korean is very fun.
+너무|too, so|[너무] 매워요.|It's too spicy.
+조금|a little|한국어를 [조금] 해요.|I speak a little Korean.
+많이|a lot|[많이] 드세요.|Please eat a lot.
+더|more|물 [더] 주세요.|More water, please.
+제일|most, the best|뭐가 [제일] 맛있어요?|What's the tastiest?
+거의|almost|[거의] 다 왔어요.|We're almost there.
+모두|all, everyone|[모두] 얼마예요?|How much is it all together?
+잘|well|노래를 [잘] 해요.|They sing well.
+빨리|quickly|[빨리] 오세요!|Come quickly!
+천천히|slowly|[천천히] 드세요.|Take your time eating.
+열심히|hard (with effort)|[열심히] 공부해요.|I study hard.
+= Joining ideas
+그리고|and|커피 주세요. [그리고] 케이크도 주세요.|Coffee, please. And cake too, please.
+하지만|but|비싸요. [하지만] 맛있어요.|It's expensive. But it's good.
+그래서|so|늦었어요. [그래서] 택시를 탔어요.|I was late. So I took a taxi.
+그런데|by the way|[그런데] 이름이 뭐예요?|By the way, what's your name?
+그러면|then, in that case|추워요? [그러면] 문을 닫을게요.|Are you cold? Then I'll close the door.
+왜냐하면|that's because|못 가요. [왜냐하면] 일이 많아요.|I can't go. That's because I have a lot of work.
+그래도|even so|힘들어요. [그래도] 재미있어요.|It's hard. Even so, it's fun.
+또는|or|버스 [또는] 지하철을 타세요.|Take the bus or the subway.
+특히|especially|과일을 좋아해요. [특히] 딸기를 좋아해요.|I like fruit. I especially like strawberries.
+아마|probably|[아마] 내일 올 거예요.|They'll probably come tomorrow.
+같이|together|우리 [같이] 가요.|Let's go together.
+혼자|alone|[혼자] 여행하고 있어요.|I'm travelling alone.
+= Question words
+누구|who|저 사람은 [누구]예요?|Who is that person?
+무엇|what (written)|취미가 [무엇]입니까?|What is your hobby?
+언제|when|[언제] 한국에 왔어요?|When did you come to Korea?
+어디|where|[어디]에 가요?|Where are you going?
+왜|why|[왜] 한국어를 배워요?|Why are you learning Korean?
+어떻게|how|역에 [어떻게] 가요?|How do I get to the station?
+얼마나|how long, how much|시간이 [얼마나] 걸려요?|How long does it take?
+몇|how many|[몇] 분이세요?|How many people?
+어느|which|[어느] 나라에서 왔어요?|Which country are you from?
+무슨|what kind of|[무슨] 음식을 좋아해요?|What kind of food do you like?
+어떤|what sort of, which|[어떤] 색이 좋아요?|Which colour do you like?
+얼마|how much (money)|이 모자 [얼마]예요?|How much is this hat?
+= Counting things
+명|counting people|친구가 세 [명] 왔어요.|Three friends came.
+분|counting people (polite)|손님 네 [분] 오셨어요.|Four guests have come.
+개|counting things|귤 다섯 [개] 주세요.|Five tangerines, please.
+잔|counting cups, glasses|커피 두 [잔] 주세요.|Two cups of coffee, please.
+병|counting bottles|맥주 한 [병] 주세요.|One bottle of beer, please.
+권|counting books|책을 두 [권] 읽었어요.|I read two books.
+마리|counting animals|고양이가 두 [마리] 있어요.|I have two cats.
+장|counting tickets, paper|표 세 [장] 주세요.|Three tickets, please.
+대|counting vehicles, machines|택시가 한 [대] 왔어요.|One taxi came.
+살|counting years of age|저는 스무 [살]이에요.|I'm twenty.
+번|counting times|제주도에 두 [번] 갔어요.|I've been to Jeju Island twice.
+송이|counting flowers|꽃 한 [송이] 샀어요.|I bought one flower.
+# Health, weather and hobbies
+= The body
+머리|head, hair|[머리]가 아파요.|My head hurts.
+눈|eye|[눈]이 예뻐요.|Your eyes are pretty.
+코|nose|[코]가 막혔어요.|My nose is blocked.
+입|mouth|[입]을 크게 여세요.|Open your mouth wide.
+귀|ear|[귀]가 안 들려요.|I can't hear.
+목|neck, throat|[목]이 많이 아파요.|My throat hurts a lot.
+팔|arm|[팔]을 다쳤어요.|I hurt my arm.
+다리|leg|많이 걸어서 [다리]가 아파요.|My legs hurt from walking a lot.
+배|belly|[배]가 불러요.|My belly is full.
+손|hand|[손]이 차가워요.|My hands are cold.
+발|foot|[발]이 커요.|I have big feet.
+등|back (of the body)|[등]이 아파서 못 자요.|I can't sleep because my back hurts.
+= Getting better
+다쳤어요|got hurt|운동하다가 [다쳤어요].|I got hurt exercising.|다치다
+나았어요|got better|감기가 다 [나았어요].|My cold is completely better.|낫다
+부러졌어요|broke (a bone)|다리가 [부러졌어요].|I broke my leg.|부러지다
+부었어요|swollen|손가락이 [부었어요].|My finger is swollen.|붓다
+어지러워요|dizzy|머리가 [어지러워요].|I feel dizzy.|어지럽다
+치과|dentist's|이가 아파서 [치과]에 가요.|My tooth hurts, so I'm going to the dentist.
+안과|eye clinic|눈이 아파서 [안과]에 갔어요.|My eyes hurt, so I went to an eye clinic.
+입원|staying in hospital|친구가 병원에 [입원]했어요.|My friend is in hospital.
+수술|operation|[수술]이 잘 끝났어요.|The operation went well.
+환자|patient|병원에 [환자]가 많아요.|There are many patients at the hospital.
+체온|body temperature|[체온]이 높아요.|Your temperature is high.
+비타민|vitamin|아침마다 [비타민]을 먹어요.|I take vitamins every morning.
+= Sports and hobbies
+독서|reading|제 취미는 [독서]예요.|My hobby is reading.
+요가|yoga|아침마다 [요가]를 해요.|I do yoga every morning.
+야구|baseball|[야구] 보러 갈래요?|Do you want to go and watch baseball?
+농구|basketball|친구들하고 [농구]를 해요.|I play basketball with friends.
+테니스|tennis|[테니스]를 배우고 싶어요.|I want to learn tennis.
+스키|skiing|겨울에 [스키]를 타요.|I go skiing in winter.
+캠핑|camping|주말에 [캠핑] 갔어요.|I went camping at the weekend.
+골프|golf|아빠는 [골프]를 치세요.|My dad plays golf.
+달리기|running|[달리기]를 시작했어요.|I've started running.
+경기|match, game|오늘 축구 [경기]가 있어요.|There's a football match today.
+이겼어요|won|우리 팀이 [이겼어요]!|Our team won!|이기다
+졌어요|lost (a game)|어제 경기에서 [졌어요].|We lost yesterday's match.|지다
+= More weather
+맑아요|clear, sunny|오늘은 하늘이 [맑아요].|The sky is clear today.|맑다
+흐려요|cloudy|아침부터 [흐려요].|It's been cloudy since morning.|흐리다
+소나기|sudden shower|오후에 [소나기]가 왔어요.|There was a sudden shower in the afternoon.
+안개|fog|[안개] 때문에 안 보여요.|I can't see because of the fog.
+기온|air temperature|내일은 [기온]이 낮아요.|The temperature is low tomorrow.
+영하|below zero|오늘은 [영하] 십 도예요.|It's ten below zero today.
+계절|season|어떤 [계절]을 좋아해요?|Which season do you like?
+장마|rainy season|칠월은 [장마]예요.|July is the rainy season.
+햇빛|sunlight|[햇빛]이 너무 강해요.|The sunlight is too strong.
+건조해요|dry|겨울에는 피부가 [건조해요].|My skin is dry in winter.
+습해요|humid|여름은 덥고 [습해요].|Summer is hot and humid.
+번개|lightning|밤에 [번개]가 쳤어요.|There was lightning at night.
+`;
+  const GROUPS = [], PACKS = [];
+  for (const l of TEXT.trim().split('\n')) {
+    if (l[0] === '#') GROUPS.push({ name: l.slice(2), from: PACKS.length, n: 0 });
+    else if (l[0] === '=') { PACKS.push([l.slice(2), []]); GROUPS[GROUPS.length - 1].n++; }
+    else { const [ko, en, ex, exEn, dic] = l.split('|'); PACKS[PACKS.length - 1][1].push([ko, en, ex, exEn, dic || (/해요$/.test(ko) ? ko.replace(/해요$/, '하다') : '')]); }
+  }
+  return { GROUPS, PACKS };
+})();
+
 // Content for beginners and for variety: first steps, word packs and short scenes. No page code here.
 const COURSE = {
   // d: [Korean, meaning, note]. try: [situation, right answer, two wrong answers, what to know].
@@ -2110,6 +2692,11 @@ const COURSE = {
 };
 // Each unit of the TOPIK path adds a word pack and a scene.
 for (const l of PATH.LEVELS) for (const u of PATH.UNITS.slice(l.first, l.first + l.n)) { COURSE.packs.push([u.name, u.words]); COURSE.scenes.push({ in: l.name, ...u.scene }); }
+// The themed packs come after those. They have examples too: [word, meaning, example, its meaning, dictionary form].
+COURSE.WORD0 = COURSE.packs.length;
+COURSE.packs.push(...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).PACKS);
+// The word packs page, group by group: [name, first pack, how many].
+COURSE.SHELVES = [['The basics', 0, PATH.PACK0], ...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).GROUPS.map(g => [g.name, COURSE.WORD0 + g.from, g.n]), ['From the TOPIK units', PATH.PACK0, PATH.UNITS.length]];
 COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.slice(0, PATH.PACK0).flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
 COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', ...PATH.LEVELS.map(l => l.name)];
 
@@ -2308,7 +2895,7 @@ const REVIEW = (() => {
     if (typeof COURSE !== 'undefined') for (const [key, sets] of [['step', COURSE.steps.map(s => s.d)], ['pack', COURSE.packs.map(p => p[1])]]) sets.forEach((d, i) => d.forEach((x, j) => {
       const id = `${key}${i}-w${j}`, s = P.rev[id]; if (!s) return;
       const o = [1, 2, 3, 4, 5].map(n => d[(j + n) % d.length]).filter(y => y[1] !== x[1]), recall = P.run?.q?.[0] === id && P.run.recall !== undefined ? P.run.recall : s.b >= 2;
-      out.push({ id, scene: 'cafe', word: true, kind: recall ? 'build' : 'hear', ko: x[0], en: x[1], wrong: [o[0][1], o[1][1]], ans: [x[0]], odd: o[0][0], why: key === 'step' ? x[2] : '' });
+      out.push({ id, scene: 'cafe', word: true, kind: recall ? 'build' : 'hear', ko: x[0], en: x[1], wrong: [o[0][1], o[1][1]], ans: [x[0]], odd: o[0][0], why: key === 'step' ? x[2] : x[3] ? `${x[2].replace(/[[\]]/g, '')} ${x[3]}` : '' });
     }));
     // Sentences from the TOPIK path, once met in a drill.
     if (typeof PATH !== 'undefined') PATH.UNITS.forEach((u, i) => { for (let n = 0; n < 16; n++) if (P.rev[`unit${i}-d${n}`]) out.push({ id: `unit${i}-d${n}`, scene: u.scene.art, kind: 'build', ...PATH.card(i, n) }); });
@@ -2418,7 +3005,7 @@ const ttsReady=Promise.resolve(window.claude?.use?.('tts')).then(t=>tts=t).catch
 const RATE={slow:.8,normal:1,cafe:1.15};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Built-in audio: one file per line and speed (s, n, f), made by make_audio.py from lines.json.
-const CLIPS=[["r","안녕하세요. 주문하시겠어요?"],["r","네? 다시 한번 말씀해 주세요."],["r","어서 오세요. 주문하시겠어요?"],["r","사이즈는 어떻게 해 드릴까요?"],["r","드시고 가세요?"],["r","네, 오천 원입니다."],["r","아이스 아메리카노 한 잔 주세요"],["r","작은 걸로 주세요"],["r","아니요, 가져갈게요"],["r","그럼 따뜻한 걸로 주세요"],["r","천천히 말해 주세요"],["r","영수증 드릴까요?"],["r","포장해 드릴까요?"],["r","적립하시겠어요?"],["r","작은 컵"],["r","큰 컵"],["r","따뜻한 물"],["r","차가운 커피"],["r","작은 컵으로 주세요"],["r","라떼로 주세요"],["r","따뜻한 물로 주세요"],["r","큰 걸로 주세요"],["r","카드로 할게요"],["r","여기서 기다릴게요"],["r","여기서 먹을게요"],["r","지금 갈게요"],["r","따뜻한 걸로 드릴까요, 차가운 걸로 드릴까요?"],["r","죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?"],["r","죄송한데, 작은 컵이 다 떨어졌어요. 큰 걸로 괜찮으세요?"],["r","지금 주문이 많아서 십 분 정도 걸려요. 괜찮으세요?"],["r","맛있게 드세요!"],["r","저희는 아메리카노랑 라떼만 있어요. 어떤 걸로 드릴까요?"],["r","네, 어떤 음료로 드릴까요?"],["r","따뜻한 걸로 드릴까요?"],["r","네, 다음에 또 오세요!"],["r","맛있게 드세요. 안녕히 가세요!"],["r","네, 사천오백 원입니다."],["r","네, 구천 원입니다."],["r","네, 만삼천오백 원입니다."],["r","네, 만팔천 원입니다."],["r","네, 만 원입니다."],["r","네, 만오천 원입니다."],["r","네, 이만 원입니다."],["r","네, 오천오백 원입니다."],["r","네, 만천 원입니다."],["r","네, 만육천오백 원입니다."],["r","네, 이만이천 원입니다."],["o","아이스 라떼 한 잔 주세요."],["o","작은 걸로 주세요."],["o","아니요, 가져갈게요."],["o","카드로 할게요."],["t","네? 다시 한번 말씀해 주세요."],["t","안녕하세요. 어디로 가세요?"],["t","몇 번 출구로 갈까요?"],["t","거의 다 왔어요. 어디에서 세워 드릴까요?"],["t","네, 만삼천오백 원입니다."],["t","서울역으로 가 주세요"],["t","일 번 출구로 가 주세요"],["t","캐나다에서 왔어요"],["t","여기서 세워 주세요"],["t","다시 말해 주세요"],["t","어디로 가세요?"],["t","어느 나라에서 오셨어요?"],["t","어디에서 세워 드릴까요?"],["t","현금 있으세요?"],["t","홍대로 가 주세요"],["t","호텔로 가 주세요"],["t","싱가포르에서 왔어요"],["t","호텔 앞에서 세워 주세요"],["t","서울역에서 내릴게요"],["t","잠깐만 기다려 주세요"],["t","창문 열어 주세요"],["t","천천히 가 주세요"],["t","사진 찍어 주세요"],["t","한국에는 처음이세요?"],["t","앞에 사고가 났어요. 좀 돌아서 가도 괜찮으세요?"],["t","어, 지나쳤네요. 유턴할까요?"],["t","죄송한데, 카드 기계가 고장 났어요. 현금 있으세요?"],["t","그럼 편의점에 잠깐 들를까요? 거기서 현금을 찾으실 수 있어요."],["t","영수증 드릴까요?"],["t","좋은 하루 보내세요. 안녕히 가세요!"],["t","죄송한데, 거기는 잘 몰라요. 서울역, 명동, 홍대, 강남 중에 어디로 갈까요?"],["t","네, 알겠습니다. 안녕히 가세요!"],["t","네, 만이천 원입니다."],["t","네, 만육천오백 원입니다."],["t","네, 만팔천 원입니다."],["t","네, 천천히 갈게요."],["t","아, 그래요? 여행 재미있게 하세요!"],["t","또 오셨네요. 반가워요!"],["t","네, 그냥 갈게요."],["t","그럼 계좌 이체도 돼요."],["o","명동역으로 가 주세요."],["o","삼 번 출구로 가 주세요."],["o","저기 편의점 앞에서 세워 주세요."],["o","카드로 할게요."],["p","네? 다시 한번 말씀해 주세요."],["p","어서 오세요. 찾으시는 거 있으세요?"],["p","네, 우산은 저기 있어요."],["p","더 필요하신 거 있으세요?"],["p","봉투 필요하세요?"],["p","네, 만이천 원입니다."],["p","물 있어요?"],["p","삼각김밥하고 물 주세요"],["p","네, 데워 주세요"],["p","봉투는 괜찮아요"],["p","한 번 더 말해 주세요"],["p","찾으시는 거 있으세요?"],["p","데워 드릴까요?"],["p","다른 카드 있으세요?"],["p","충전기 있어요?"],["p","카드 없어요"],["p","큰 거 있어요?"],["p","물이 없어요"],["p","봉투가 없어요"],["p","카드가 안 돼요"],["p","이 라면이 맛있어요"],["p","물하고 커피 주세요"],["p","삼각김밥하고 라면 주세요"],["p","우산하고 충전기 있어요?"],["p","이거하고 저거 주세요"],["p","삼천 원"],["p","천오백 원"],["p","만이천 원"],["p","이만 원"],["p","죄송한데, 삼각김밥은 다 떨어졌어요. 김밥은 어떠세요?"],["p","이거 원 플러스 원이에요. 하나 더 가져오세요!"],["p","죄송한데, 이 카드가 안 돼요. 다른 카드 있으세요?"],["p","영수증 드릴까요?"],["p","감사합니다. 안녕히 가세요!"],["p","네, 뭐 찾으세요?"],["p","네, 안녕히 가세요!"],["p","네, 삼각김밥은 저기 있어요."],["p","네, 김밥은 저기 있어요."],["p","네, 물은 저기 있어요."],["p","네, 우유는 저기 있어요."],["p","네, 커피는 저기 있어요."],["p","네, 과자는 저기 있어요."],["p","네, 라면은 저기 있어요."],["p","네, 충전기는 저기 있어요."],["p","네, 천오백 원입니다."],["p","네, 사천오백 원입니다."],["p","네, 이천오백 원입니다."],["p","네, 삼천오백 원입니다."],["p","네, 삼천 원입니다."],["p","네, 구천오백 원입니다."],["p","네, 만삼천오백 원입니다."],["p","네, 사천 원입니다."],["p","네, 오천 원입니다."],["p","네, 만천 원입니다."],["p","네, 만오천 원입니다."],["p","네, 천 원입니다."],["p","네, 구천 원입니다."],["p","네, 만삼천 원입니다."],["p","네, 이천 원입니다."],["p","네, 만 원입니다."],["p","네, 만사천 원입니다."],["p","네, 팔천 원입니다."],["p","네, 이만 원입니다."],["p","죄송해요, 한 번에 두 가지만 도와드릴 수 있어요."],["p","죄송해요, 지금은 하나씩만 있어요."],["p","네, 둘 다 저기 있어요."],["p","네, 천천히 보세요."],["p","죄송해요, 그건 없어요."],["p","네, 맞아요."],["p","그럼 현금으로 하셔도 돼요."],["o","우산 있어요?"],["o","커피하고 과자 주세요."],["o","아니요, 괜찮아요."],["o","카드로 할게요."],["b","네? 다시 한번 말씀해 주세요."],["b","어서 오세요. 몇 분이세요?"],["b","뭐 드릴까요?"],["b","조금 매운데, 괜찮으세요?"],["b","맛있게 드셨어요?"],["b","네, 구천 원입니다."],["b","두 명이요"],["b","불고기를 먹고 싶어요"],["b","안 맵게 해 주세요"],["b","저는 이거 안 시켰어요"],["b","뭐라고 하셨어요?"],["b","몇 분이세요?"],["b","더 시키실 거 있으세요?"],["b","불고기를 시켰어요"],["b","비빔밥을 먹어요"],["b","물을 마셔요"],["b","메뉴를 보여 주세요"],["b","안 매워요"],["b","고기를 안 먹어요"],["b","이거 안 시켰어요"],["b","저는 안 가요"],["b","물을 마시고 싶어요"],["b","서울역에 가고 싶어요"],["b","여기 앉고 싶어요"],["b","여기 앉으세요"],["b","이거 받으세요"],["b","잠깐만 기다리세요"],["b","맛있게 드세요"],["b","지금 자리가 없어요. 십 분 정도 기다리실 수 있으세요?"],["b","그건 이 인분부터 돼요. 이 인분 드릴까요?"],["b","냉면 나왔습니다. 맛있게 드세요!"],["b","반찬 더 드릴까요?"],["b","또 오세요. 안녕히 가세요!"],["b","조심히 가세요!"],["b","어, 잠깐만요. 이거 시키셨어요?"],["b","네, 다음에 또 오세요!"],["b","떡볶이 나왔습니다. 맛있게 드세요!"],["b","된장찌개 나왔습니다. 맛있게 드세요!"],["b","네, 만오천 원입니다."],["b","네, 삼만 원입니다."],["b","네, 사만오천 원입니다."],["b","네, 이만사천 원입니다."],["b","네, 삼만삼천 원입니다."],["b","네, 이만천 원입니다."],["b","네, 이만칠천 원입니다."],["b","네, 육만 원입니다."],["b","네, 삼만구천 원입니다."],["b","네, 사만팔천 원입니다."],["b","네, 삼만육천 원입니다."],["b","네, 사만이천 원입니다."],["b","네, 만팔천 원입니다."],["b","네, 육천 원입니다."],["b","네, 만이천 원입니다."],["b","네, 편한 데 앉으세요."],["b","고마워요. 이쪽으로 앉으세요."],["b","김치찌개는 맵고, 비빔밥은 안 매워요."],["b","네, 좀 매워요."],["b","아니요, 안 매워요."],["b","죄송해요, 지금은 이 인분까지만 돼요."],["b","죄송해요, 한 번에 두 가지만 돼요."],["b","우리 집은 불고기가 제일 맛있어요."],["b","네, 반찬 더 드릴게요!"],["b","물은 셀프예요. 저기 있어요."],["b","죄송해요, 그건 없어요."],["b","네, 안 맵게 해 드릴게요."],["b","아이고, 미안해요! 금방 바꿔 드릴게요."],["b","그럼 맛있게 드세요!"],["b","아이고, 고마워요!"],["b","네, 맞아요."],["b","네, 금방 해 드릴게요!"],["o","한 명이요."],["o","김치찌개 주세요."],["o","네, 괜찮아요."],["o","네, 맛있었어요."],["o","카드로 할게요."],["j","네? 다시 한번 말씀해 주세요."],["j","안녕하세요. 뭐 도와드릴까요?"],["j","쭉 가면 은행이 있어요. 은행 옆에 있어요."],["j","아니요, 걸어서 일 분이에요."],["j","네, 조심히 가세요!"],["j","경복궁 어디예요?"],["j","어떻게 가야 돼요?"],["j","걸어서 갈 수 있어요?"],["j","길을 잃었어요"],["j","천천히 다시 말해 주세요"],["j","뭐 도와드릴까요?"],["j","쭉 가면 왼쪽에 있어요."],["j","교통카드 있으세요?"],["j","같이 갈까요?"],["j","어디에서 배우셨어요?"],["j","화장실 어디예요?"],["j","여기가 어디예요?"],["j","약국이에요"],["j","제 친구예요"],["j","왼쪽에 있어요"],["j","경복궁에 가요"],["j","몇 시에 닫아요?"],["j","은행 옆에 있어요"],["j","쭉 가면 은행이 있어요"],["j","길을 건너면 바로 앞에 있어요"],["j","멀면 택시를 탈게요"],["j","시간이 있으면 같이 가요"],["j","버스를 타야 돼요"],["j","어디로 가야 돼요?"],["j","여기서 내려야 돼요"],["j","십 분 기다려야 돼요"],["j","쭉 가면 편의점이 있어요. 거기에서 왼쪽으로 가세요."],["j","편의점에서 어디로 가야 돼요?"],["j","아, 근데 오늘은 문을 닫았어요. 내일 가야 돼요. 괜찮으세요?"],["j","근데 걸어서 가면 멀어요. 버스를 타야 돼요. 교통카드 있으세요?"],["j","저도 그쪽으로 가요. 같이 갈까요?"],["j","한국말 잘하시네요! 어디에서 배우셨어요?"],["j","더 궁금한 거 있으세요?"],["j","좋은 하루 보내세요!"],["j","아, 그러세요? 어디 가세요?"],["j","네, 안녕히 가세요!"],["j","쭉 가면 은행이 있어요. 거기에서 오른쪽으로 가세요."],["j","은행에서 어디로 가야 돼요?"],["j","저기 횡단보도를 건너면 바로 앞에 있어요."],["j","그럼 먼저 뭘 해야 돼요?"],["j","네, 걸어서 가면 멀어요."],["j","아니요, 안 멀어요. 걸어서 오 분이에요."],["j","아니요, 걸어서 가면 멀어요."],["j","네, 걸어서 오 분이에요."],["j","죄송해요, 거기는 저도 잘 몰라요."],["j","아니요, 다시 한번 들어 보세요."],["j","네, 맞아요!"],["j","내일은 아홉 시에 열어요."],["j","그럼 편의점에서 살 수 있어요."],["j","네, 같이 가요!"],["j","와, 대단해요!"],["j","여섯 시에 닫아요."],["j","그것도 그쪽에 있어요."],["o","화장실 어디예요?"],["o","멀어요?"],["o","감사합니다!"],["c","네? 다시 한번 말씀해 주세요."],["c","안녕하세요! 저는 나비예요. 이름이 뭐예요?"],["c","한국에서 뭐 했어요?"],["c","와, 좋았겠어요!"],["c","토요일에 시간 있어요? 같이 치킨 먹을래요?"],["c","만나서 반가워요"],["c","친구하고 홍대에 갔어요"],["c","어렵지만 재미있어요"],["c","나비 씨는요?"],["c","무슨 뜻이에요?"],["c","어느 나라에서 왔어요?"],["c","매운 음식 먹을 수 있어요?"],["c","왜 한국어를 배워요?"],["c","같이 치킨 먹을래요?"],["c","저는 학생이에요"],["c","제 이름은 민지예요"],["c","한국어는 재미있어요"],["c","홍대에 갔어요"],["c","비빔밥을 먹었어요"],["c","어제 한국에 왔어요"],["c","한국어를 공부했어요"],["c","매운 음식을 먹을 수 있어요"],["c","한국어를 조금 할 수 있어요"],["c","내일 갈 수 없어요"],["c","토요일에 만날 수 있어요?"],["c","드라마를 좋아해서 배워요"],["c","맛있어서 많이 먹었어요"],["c","늦어서 미안해요"],["c","피곤해서 집에 가고 싶어요"],["c","한국어는 어렵지만 재미있어요"],["c","맵지만 맛있어요"],["c","가고 싶지만 시간이 없어요"],["c","비쌌지만 좋았어요"],["c","반가워요! 어느 나라에서 왔어요?"],["c","우리 말 놓을까요?"],["c","한국에서 뭐 했어?"],["c","매운 음식 먹을 수 있어?"],["c","한국어 공부 어때요?"],["c","한국어 공부 어때?"],["c","왜 한국어를 배워?"],["c","저한테 궁금한 거 있어요? 물어보세요!"],["c","나한테 궁금한 거 있어? 물어봐!"],["c","또 궁금한 거 있어요?"],["c","또 궁금한 거 있어?"],["c","저는 스물다섯 살이에요. 몇 살이에요?"],["c","오늘 정말 재미있었어요. 또 만나요!"],["c","오늘 정말 재미있었어. 또 만나!"],["c","조심히 가요!"],["c","조심히 가!"],["c","네, 다음에 또 봐요!"],["c","응, 다음에 또 봐!"],["c","응? 다시 한번 말해 줘."],["c","이름이 예뻐요!"],["c","와, 저도 가 보고 싶어요!"],["c","좋아! 이제 우리 친구야!"],["c","네, 그럼 존댓말로 해요."],["c","맛있었겠어요!"],["c","맛있었겠다!"],["c","와, 좋았겠다!"],["c","괜찮아요. 아직 시간이 많아요!"],["c","괜찮아. 아직 시간이 많아!"],["c","진짜요? 대단해요!"],["c","진짜? 대단해!"],["c","괜찮아요. 저도 잘 못 먹어요."],["c","괜찮아. 나도 잘 못 먹어."],["c","맞아요, 저도 그 마음 알아요."],["c","맞아, 나도 그 마음 알아."],["c","그래도 정말 잘해요!"],["c","그래도 정말 잘해!"],["c","다행이에요!"],["c","다행이다!"],["c","저도 좋아해요!"],["c","나도 좋아해!"],["c","와, 멋있어요!"],["c","와, 멋있다!"],["c","그럼 나중에 물어보세요!"],["c","그럼 나중에 물어봐!"],["c","아, 그렇군요!"],["c","와, 우리 동갑이에요!"],["c","좋아요! 토요일에 봐요!"],["c","네, 그날도 좋아요!"],["c","괜찮아요. 다음에 같이 가요."],["c","저는 나비예요!"],["c","나는 나비야!"],["c","저는 스물다섯 살이에요."],["c","나는 스물다섯 살이야."],["c","저는 카페에서 일해요."],["c","나는 카페에서 일해."],["c","저는 서울에 살아요."],["c","나는 서울에 살아."],["c","저는 라면하고 낮잠을 좋아해요."],["c","나는 라면하고 낮잠을 좋아해."],["c","아니요, 아직 못 가 봤어요."],["c","아니, 아직 못 가 봤어."],["c","영어는 조금 할 수 있어요."],["c","영어는 조금 할 수 있어."],["c","그건 비밀이에요!"],["c","그건 비밀이야!"],["c","저는 어제 한강에서 놀았어요."],["c","나는 어제 한강에서 놀았어."],["c","저는 조금만 먹을 수 있어요."],["c","나는 조금만 먹을 수 있어."],["c","저는 영어 공부가 어려워요."],["c","나는 영어 공부가 어려워."],["c","음, 저도 잘 모르겠어요."],["c","음, 나도 잘 모르겠어."],["c","저는 수지라고 해요"],["c","저는 싱가포르 사람이에요"],["c","네, 말 편하게 하세요"],["c","어제 친구랑 홍대에서 놀았어요"],["c","네, 매운 거 잘 먹어요"],["c","한국 드라마를 좋아해서요"],["c","주말에 보통 뭐 해요?"],["c","몇 년생이에요?"],["c","좋아요! 몇 시에 만날까요?"],["c","오늘 즐거웠어요. 연락할게요!"],["o","저는 수달이에요. 만나서 반가워요."],["o","어제 부산에 갔어요."],["o","네, 비쌌지만 재미있었어요."],["o","네, 좋아요!"],["r","아이"],["r","어머니"],["r","오이"],["r","우유"],["r","음식"],["r","이름"],["r","가방"],["r","나무"],["r","다리"],["r","라면"],["r","머리"],["r","바다"],["r","사과"],["r","지하철"],["r","하늘"],["r","치킨"],["r","커피"],["r","택시"],["r","포도"],["r","야구"],["r","여행"],["r","요리"],["r","새우"],["r","가게"],["r","과자"],["r","병원"],["r","회사"],["r","빵"],["r","딸기"],["r","꽃"],["r","밥"],["r","물"],["r","방"],["r","책"],["r","화장실"],["r","출구"],["r","입구"],["r","영업 중"],["r","휴무"],["r","금지"],["r","무료"],["r","할인"],["r","약국"],["r","매표소"],["r","미세요"],["r","당기세요"],["r","일, 이, 삼, 사, 오"],["r","육, 칠, 팔, 구, 십"],["r","하나, 둘, 셋, 넷, 다섯"],["r","여섯, 일곱, 여덟, 아홉, 열"],["r","백, 천, 만"],["r","지금 세 시예요."],["r","네 시 반에 만나요."],["r","일곱 시 십 분에 출발해요."],["r","열 시에 문을 열어요."],["r","열한 시 반에 문을 닫아요."],["r","여섯 시 이십 분 기차예요."],["r","여덟 시 오십 분에 도착해요."],["r","두 시 사십오 분이에요."],["r","다섯 시 오 분에 와요."],["r","열두 시 반에 점심을 먹어요."],["r","도와주세요!"],["r","영어 하는 사람 있어요?"],["r","병원에 가야 돼요"],["r","여기가 아파요"],["r","구급차를 불러 주세요"],["r","경찰을 불러 주세요"],["r","여권을 잃어버렸어요"],["r","휴대폰을 잃어버렸어요"],["r","땅콩 알레르기가 있어요"],["r","해산물 알레르기가 있어요"],["r","저는 고기를 안 먹어요"],["r","이거 뭐가 들어 있어요?"],["r","와이파이 비밀번호가 뭐예요?"],["r","사진 좀 찍어 주세요"],["r","여기에 써 주세요"],["r","핸드폰 충전할 수 있어요?"],["r","따뜻한 라떼 한 잔 주세요"],["r","차가운 걸로 주세요"],["r","따뜻한 걸로 주세요"],["r","네, 먹고 갈게요"],["r","다음에 올게요"],["r","네, 큰 걸로 주세요"],["r","여기요"],["r","네, 주세요"],["r","아무 데나 괜찮아요"],["r","네, 처음이에요"],["r","아니요, 두 번째예요"],["r","아니요, 그냥 가 주세요"],["r","네, 유턴해 주세요"],["r","아니요, 여기서 내릴게요"],["r","저기 앞에서 세워 주세요"],["r","현금으로 할게요"],["r","네, 있어요"],["r","아니요, 없어요"],["r","네, 그렇게 해 주세요"],["r","삼각김밥도 있어요?"],["r","아니요, 이게 다예요"],["r","네, 김밥 주세요"],["r","네, 가져올게요"],["r","아니요, 하나만 할게요"],["r","네, 봉투 주세요"],["r","혼자예요"],["r","네, 기다릴게요"],["r","안 매운 거 있어요?"],["r","네, 이 인분 주세요"],["r","비빔밥도 주세요"],["r","네, 감사합니다"],["r","네, 더 주세요"],["r","아니요, 배불러요"],["r","네, 잘 먹었습니다"],["r","안녕히 계세요"],["r","잘 먹었습니다"],["r","왼쪽으로 가야 돼요"],["r","오른쪽으로 가야 돼요"],["r","횡단보도를 건너야 돼요"],["r","그럼 내일 갈게요"],["r","앱으로 배웠어요"],["r","혼자 배웠어요"],["r","정말 감사합니다"],["r","저는 수지예요"],["r","제 이름은 마이클이에요"],["r","미국 사람이에요"],["r","아니요, 존댓말이 편해요"],["r","네, 먹을 수 있어요"],["r","아니요, 매운 음식은 못 먹어요"],["r","조금 어려워요"],["r","한국 친구가 있어서 배워요"],["r","뭐 좋아해요?"],["r","어디에 살아요?"],["r","저는 서른 살이에요"],["r","비밀이에요"],["r","미안해요, 토요일은 바빠요"],["r","네, 또 만나요!"],["r","저도 재미있었어요"],["r","안녕하세요"],["r","안녕히 가세요"],["r","반가워요"],["r","또 만나요"],["r","잘 자요"],["r","고마워요"],["r","죄송합니다"],["r","괜찮아요"],["r","실례합니다"],["r","저기요"],["r","네"],["r","아니요"],["r","좋아요"],["r","싫어요"],["r","몰라요"],["r","알겠어요"],["r","잠깐만요"],["r","다시 한번요"],["r","한국어 잘 못해요"],["r","영어 할 수 있어요?"],["r","이해했어요"],["r","이거"],["r","그거"],["r","저거"],["r","이거 주세요"],["r","이거 뭐예요?"],["r","얼마예요?"],["r","물 주세요"],["r","커피 주세요"],["r","메뉴 주세요"],["r","영수증 주세요"],["r","하나 더 주세요"],["r","이거 두 개 주세요"],["r","저는 회사원이에요"],["r","저는 여행 왔어요"],["r","여기는 제 친구예요"],["r","처음 뵙겠습니다"],["r","있어요"],["r","없어요"],["r","화장실 있어요?"],["r","어디예요?"],["r","여기예요"],["r","저기예요"],["r","맛있어요"],["r","매워요"],["r","비싸요"],["r","싸요"],["r","예뻐요"],["r","재미있어요"],["r","가요"],["r","와요"],["r","먹어요"],["r","마셔요"],["r","해요"],["r","봐요"],["r","고기"],["r","생선"],["r","닭고기"],["r","계란"],["r","채소"],["r","과일"],["r","국수"],["r","만두"],["r","두부"],["r","반찬"],["r","떡"],["r","김치"],["r","녹차"],["r","주스"],["r","맥주"],["r","소주"],["r","얼음"],["r","컵"],["r","숟가락"],["r","젓가락"],["r","접시"],["r","소금"],["r","설탕"],["r","휴지"],["r","은행"],["r","시장"],["r","공원"],["r","학교"],["r","호텔"],["r","우체국"],["r","영화관"],["r","박물관"],["r","백화점"],["r","경찰서"],["r","서점"],["r","편의점"],["r","버스"],["r","기차"],["r","비행기"],["r","자전거"],["r","공항"],["r","지하철역"],["r","정류장"],["r","교통카드"],["r","왼쪽"],["r","오른쪽"],["r","횡단보도"],["r","신호등"],["r","오늘"],["r","내일"],["r","어제"],["r","지금"],["r","아침"],["r","점심"],["r","저녁"],["r","주말"],["r","월요일"],["r","금요일"],["r","토요일"],["r","일요일"],["r","친구"],["r","가족"],["r","엄마"],["r","아빠"],["r","남자"],["r","여자"],["r","사람"],["r","선생님"],["r","학생"],["r","남편"],["r","아내"],["r","손님"],["r","얼굴"],["r","어깨"],["r","허리"],["r","무릎"],["r","손가락"],["r","감기"],["r","두통"],["r","배탈"],["r","기침"],["r","의사"],["r","감기약"],["r","반창고"],["r","날씨"],["r","비가 와요"],["r","눈이 와요"],["r","바람"],["r","구름"],["r","우산"],["r","태풍"],["r","봄"],["r","여름"],["r","가을"],["r","겨울"],["r","더워요"],["r","옷"],["r","신발"],["r","모자"],["r","바지"],["r","치마"],["r","양말"],["r","안경"],["r","화장품"],["r","선물"],["r","지갑"],["r","사이즈"],["r","색깔"],["r","커요"],["r","작아요"],["r","나빠요"],["r","추워요"],["r","차가워요"],["r","뜨거워요"],["r","맛없어요"],["r","가까워요"],["r","멀어요"],["r","쉬워요"],["r","어려워요"],["r","깨끗해요"],["r","자요"],["r","일어나요"],["r","일해요"],["r","공부해요"],["r","읽어요"],["r","써요"],["r","들어요"],["r","사요"],["r","만나요"],["r","기다려요"],["r","걸어요"],["r","쉬어요"],["r","행복해요"],["r","슬퍼요"],["r","피곤해요"],["r","배고파요"],["r","배불러요"],["r","목말라요"],["r","심심해요"],["r","무서워요"],["r","화났어요"],["r","놀랐어요"],["r","아파요"],["r","긴장돼요"],["o","이 사과 얼마예요?"],["b","다섯 개에 만 원이에요."],["o","조금만 깎아 주세요."],["b","그럼 하나 더 줄게요."],["o","와, 감사합니다!"],["b","맛있게 먹어요!"],["o","죄송한데, 사진 좀 찍어 주세요."],["c","네, 좋아요. 하나, 둘, 셋!"],["o","한 장 더 찍어 주세요."],["c","이번에는 웃으세요!"],["o","정말 감사합니다. 사진 찍어 드릴까요?"],["c","네, 부탁해요!"],["c","어서 와요! 신발은 여기 벗으세요."],["o","초대해 줘서 고마워요. 이거 선물이에요."],["c","와, 고마워요! 배고파요?"],["o","네, 조금 배고파요."],["c","많이 먹어요!"],["o","잘 먹겠습니다!"],["p","어서 오세요. 예약하셨어요?"],["o","네, 예약했어요."],["p","여권 보여 주세요."],["o","여기 있어요."],["p","방은 삼백오 호예요. 아침은 일곱 시부터예요."],["o","와이파이 비밀번호가 뭐예요?"],["p","카드에 있어요. 편히 쉬세요."],["o","저기요, 홍대입구역에 어떻게 가요?"],["j","이 호선을 타세요."],["o","여기서 타요?"],["j","아니요, 반대쪽에서 타세요."],["o","몇 정거장이에요?"],["j","네 정거장이에요."],["c","어디가 아프세요?"],["o","머리가 아파요."],["c","언제부터 아팠어요?"],["o","어제부터요."],["c","이 약을 하루에 세 번 드세요."],["o","밥 먹고 먹어요?"],["c","네, 식후 삼십 분에 드세요."],["o","이거 입어 봐도 돼요?"],["r","네, 탈의실은 저쪽이에요."],["o","조금 커요. 작은 사이즈 있어요?"],["r","네, 여기 있어요."],["o","좋아요. 이걸로 할게요."],["r","교환은 일주일 안에 돼요."],["b","여보세요, 할머니 식당입니다."],["o","오늘 저녁에 예약하고 싶어요."],["b","몇 시에 오세요?"],["o","일곱 시에 세 명이요."],["b","일곱 시는 자리가 없어요. 여덟 시는 괜찮아요?"],["o","네, 여덟 시 좋아요."],["b","네, 이따가 봐요!"],["r","내일 뭐 해요?"],["o","한강에 갈 거예요."],["r","내일 비가 와요."],["o","정말요? 그럼 영화를 볼까요?"],["r","좋아요. 몇 시에 만날까요?"],["o","세 시에 영화관 앞에서 만나요."],["j","무슨 일이세요?"],["o","지하철에서 가방을 잃어버렸어요."],["j","어떤 가방이에요?"],["o","작은 검은색 가방이에요."],["j","몇 시에 내리셨어요?"],["o","두 시쯤요."],["j","찾으면 전화할게요."],["r","지하철로 가요"],["r","커피와 빵을 샀어요"],["r","빵과 커피를 샀어요"],["r","친구랑 갔어요"],["r","동생이랑 갔어요"],["r","민지가 왔어요"],["r","민지는 자요"],["r","누가 왔어요?"],["r","차는 안 좋아해요"],["r","시간이 없어요"],["r","고기가 아니에요"],["r","이 카페가 좋아요"],["r","오늘은 바빠요"],["r","커피를 좋아해요"],["r","커피가 좋아요"],["r","친구를 만나요"],["r","친구가 와요"],["r","버스를 타요"],["r","시간이 있어요?"],["r","빵을 먹어요"],["r","화장실이 어디예요?"],["r","지갑을 잃어버렸어요"],["r","뭐가 맛있어요?"],["r","영화를 봐요"],["r","한국어를 배워요"],["r","카페에 가요"],["r","카페에서 일해요"],["r","친구가 카페에 있어요"],["r","집에서 쉬어요"],["r","세 시에 만나요"],["r","식당에서 밥을 먹어요"],["r","월요일에 가요"],["r","학교에서 공부해요"],["r","제가 할게요"],["r","누가 해요?"],["r","물이 있어요?"],["r","학생이 아니에요"],["r","친구를 만났어요"],["r","서울로 가요"],["r","내일 가요"],["r","지금 가요"],["r","고기는 안 먹어요"],["r","버스로 가요"],["c","뭐 샀어요?"],["c","뭐 먹었어요?"],["c","어디에 갔어요?"],["c","뭐 했어요?"],["c","무슨 음식을 좋아해요?"],["c","주말에 뭐 해요?"],["c","아침에 뭐 마셔요?"],["c","어떤 음악을 들어요?"],["c","토요일에 뭐 하고 싶어요?"],["c","내일 어디에 갈 거예요?"],["c","저녁에 뭐 먹고 싶어요?"],["c","몇 시에 만날까요?"],["c","어디에서 왔어요?"],["c","무슨 일을 해요?"],["c","한국에 얼마나 있을 거예요?"],["c","한국 어때요?"],["c","서울은 뭐가 좋아요?"],["c","여행 어땠어요?"],["r","스킨케어 제품을 샀어요."],["r","명동에서 스킨케어 제품을 샀어요."],["r","명동에서 스킨케어 제품을 샀어요. 피부가 건조해서요. 나비 씨는요?"],["r","떡볶이를 먹었어요."],["r","시장에서 떡볶이를 먹었어요."],["r","시장에서 떡볶이를 먹었어요. 조금 매웠지만 맛있었어요. 나비 씨는 뭐 먹었어요?"],["r","경복궁에 갔어요."],["r","친구하고 경복궁에 갔어요."],["r","친구하고 경복궁에 갔어요. 한복도 입었어요. 나비 씨는 어디에 갔어요?"],["r","산책을 했어요."],["r","한강 공원에서 산책을 했어요."],["r","한강 공원에서 산책을 했어요. 날씨가 정말 좋았어요. 나비 씨는 뭐 했어요?"],["r","비빔밥을 좋아해요."],["r","비빔밥을 제일 좋아해요."],["r","비빔밥을 제일 좋아해요. 야채가 많아서 좋아요. 나비 씨는 무슨 음식을 좋아해요?"],["r","집에서 영화를 봐요."],["r","집에서 영화를 봐요. 요즘 한국 드라마도 봐요. 나비 씨는 주말에 뭐 해요?"],["r","커피를 마셔요."],["r","매일 커피를 마셔요."],["r","매일 커피를 마셔요. 커피가 없으면 졸려요. 나비 씨는 뭐 마셔요?"],["r","케이팝을 들어요."],["r","지하철에서 케이팝을 들어요."],["r","지하철에서 케이팝을 들어요. 가사가 재미있어요. 나비 씨는 어떤 음악을 들어요?"],["r","영화를 보고 싶어요."],["r","친구하고 영화를 보고 싶어요."],["r","친구하고 영화를 보고 싶어요. 요즘 재미있는 영화가 많아요. 나비 씨는 뭐 하고 싶어요?"],["r","홍대에 갈 거예요."],["r","지하철로 홍대에 갈 거예요."],["r","지하철로 홍대에 갈 거예요. 옷을 사고 싶어요. 나비 씨는 내일 뭐 할 거예요?"],["r","치킨을 먹고 싶어요."],["r","한강에서 치킨을 먹고 싶어요."],["r","한강에서 치킨을 먹고 싶어요. 배가 너무 고파요. 나비 씨는 뭐 먹고 싶어요?"],["r","세 시에 홍대역에서 만나요."],["r","세 시에 홍대역에서 만나요. 역 앞에 카페가 있어요. 세 시 괜찮아요?"],["r","지난주에 싱가포르에서 왔어요."],["r","지난주에 싱가포르에서 왔어요. 한국은 처음이에요. 나비 씨는 어디에서 왔어요?"],["r","회사에서 일해요."],["r","작은 회사에서 일해요."],["r","작은 회사에서 일해요. 일이 많지만 재미있어요. 나비 씨는 무슨 일을 해요?"],["r","한국 드라마를 좋아해서 배워요."],["r","한국 드라마를 좋아해서 배워요. 친구하고 한국어로 얘기하고 싶어요. 나비 씨는 드라마 좋아해요?"],["r","일주일 동안 있을 거예요."],["r","서울에 일주일 동안 있을 거예요."],["r","서울에 일주일 동안 있을 거예요. 부산에도 가고 싶어요. 부산은 어때요?"],["r","음식이 맛있어요."],["r","음식이 정말 맛있어요."],["r","음식이 정말 맛있어요. 특히 김치찌개가 좋아요. 나비 씨는 김치찌개 좋아해요?"],["r","지하철이 편해요."],["r","지하철이 아주 편해요."],["r","지하철이 아주 편해요. 어디나 빨리 갈 수 있어요. 나비 씨는 서울이 좋아요?"],["r","떡볶이를 먹을 수 있어요."],["r","조금 매운 떡볶이를 먹을 수 있어요."],["r","조금 매운 떡볶이를 먹을 수 있어요. 너무 매우면 물을 많이 마셔요. 나비 씨는 매운 음식 잘 먹어요?"],["r","날씨가 좋았어요."],["r","날씨가 매일 좋았어요."],["r","날씨가 매일 좋았어요. 사진을 많이 찍었어요. 나비 씨는 여행 좋아해요?"],["j","여기서 쭉 가서 두 번째 골목에서 오른쪽으로 가세요."],["o","죄송해요, 다시 한번 말씀해 주세요."],["j","두 번째 골목에서 오른쪽이요."],["o","조금만 천천히 말씀해 주세요."],["j","네. 두 번째, 골목, 오른쪽!"],["o","아, 오른쪽이요?"],["j","네, 맞아요! 한국어 잘하시네요."],["o","아니에요. 아직 배우고 있어요."],["t","어느 나라에서 왔어요?"],["o","싱가포르에서 왔어요."],["t","몇 살이에요?"],["o","스물여덟 살이에요."],["t","무슨 일 해요?"],["o","회사에서 일해요."],["t","한국에는 왜 왔어요?"],["o","여행 왔어요. 한국 음식을 좋아해요."],["t","하하, 한국에 잘 왔어요!"],["o","교통카드 충전해 주세요."],["p","얼마 충전해 드릴까요?"],["o","만 원이요."],["p","충전은 현금만 돼요."],["o","네, 여기 있어요."],["p","카드를 여기에 올려 주세요."],["o","다 됐어요?"],["p","네, 다 됐어요!"],["b","네, 할머니 치킨입니다."],["o","한강 공원에 배달 돼요?"],["b","네, 돼요. 뭐 드릴까요?"],["o","프라이드 반, 양념 반 주세요."],["b","삼십 분쯤 걸려요."],["o","네. 카드로 계산할게요."],["b","도착하면 전화할게요!"],["r","찾으시는 거 있으세요?"],["o","선크림 찾고 있어요."],["r","피부가 어떠세요?"],["o","좀 건조해요."],["r","그럼 이거 써 보세요. 촉촉해요."],["o","테스트해 봐도 돼요?"],["r","네, 여기 테스터 있어요."],["o","좋네요! 두 개 주세요. 세금 환급도 돼요?"],["r","네, 여권 보여 주세요."],["o","이거 교환하고 싶어요."],["p","무슨 문제가 있으세요?"],["o","사이즈가 안 맞아요. 작아요."],["p","영수증 있으세요?"],["p","죄송해요. 큰 사이즈는 다 팔렸어요."],["o","그럼 환불해 주세요."],["p","네, 카드 주세요."],["r","머리 어떻게 해 드릴까요?"],["o","조금만 잘라 주세요."],["r","이 정도요?"],["o","네. 앞머리는 자르지 마세요."],["r","샴푸도 해 드릴까요?"],["o","네, 부탁해요."],["r","다 됐어요. 마음에 드세요?"],["o","네, 정말 마음에 들어요!"],["c","어떻게 오셨어요?"],["o","목이 아프고 열이 나요."],["c","기침도 하세요?"],["o","네, 조금 해요."],["c","입을 크게 벌려 보세요. 감기네요."],["o","저는 땅콩 알레르기가 있어요."],["c","네, 알겠어요. 처방전 드릴게요. 약국에 가세요."],["o","이거 싱가포르로 보내고 싶어요."],["j","안에 뭐가 있어요?"],["o","옷하고 과자예요."],["j","비행기로 보낼까요, 배로 보낼까요?"],["o","비행기로 보내 주세요. 얼마나 걸려요?"],["j","일주일쯤 걸려요. 여기에 주소를 써 주세요."],["o","네, 알겠어요."],["c","우리 노래방 갈래요?"],["o","좋아요! 그런데 저는 노래를 잘 못해요."],["c","괜찮아요! 무슨 노래 부를래요?"],["o","케이팝 부르고 싶어요. 같이 불러요!"],["c","좋아요! 한 시간 할까요?"],["o","네, 한 시간만 해요."],["c","와, 노래 잘하는데요?"],["o","아니에요. 한 곡 더 할까요?"],["c","어서 오세요! 뭐 드릴까요?"],["c","안녕하세요! 날씨가 정말 좋네요."],["c","어서 와요! 배고파요?"],["c","어서 오세요. 예약하셨어요?"],["c","도와드릴까요?"],["c","어서 오세요. 어디가 아프세요?"],["c","어서 오세요! 천천히 보세요."],["c","여보세요, 할머니 식당입니다."],["c","내일 뭐 해요?"],["c","무슨 일이세요?"],["c","네, 어디 가세요?"],["c","안녕하세요! 어느 나라에서 왔어요?"],["c","어서 오세요! 뭐 도와드릴까요?"],["c","네, 치킨집입니다. 주문하시겠어요?"],["c","찾으시는 거 있으세요?"],["c","네, 무엇을 도와드릴까요?"],["c","안녕하세요! 머리 어떻게 해 드릴까요?"],["c","안녕하세요. 어떻게 오셨어요?"],["c","어서 오세요. 뭐 보내실 거예요?"],["c","우리 뭐 부를까요?"],["r","저는 부산에 살아요."],["r","주말에 운동해요."],["r","저는 한국어를 배워요."],["r","저는 학생이 아니에요."],["r","저는 가수가 아니에요."],["r","이거 제 가방이 아니에요."],["r","오늘은 월요일이 아니에요."],["r","저도 커피를 좋아해요."],["r","차도 좋아해요."],["r","일요일에도 가요."],["r","제 친구도 간호사예요."],["r","제 이름은 미나예요."],["r","민지 씨의 취미는 뭐예요?"],["r","친구의 사진이에요."],["r","제 고향은 제주도예요."],["r","저는 학생이 아니에요. 요리사예요."],["r","제 취미는 사진이에요."],["r","저도 운동을 좋아해요."],["r","매일 한국어를 배워요."],["r","제 고향은 서울이 아니에요. 지금 서울에 살아요."],["r","아홉 시부터 일해요."],["r","수업은 세 시까지예요."],["r","월요일부터 금요일까지 일해요."],["r","여기에서 명동까지 어떻게 가요?"],["r","샤워를 하고 출근해요."],["r","싸고 맛있어요."],["r","밥을 먹고 약을 먹었어요."],["r","커피도 맛있고요."],["r","자기 전에 물을 마셔요."],["r","먹기 전에 손을 씻어요."],["r","퇴근한 후에 산책해요."],["r","밥을 먹은 후에 약을 먹어요."],["r","물만 주세요."],["r","아침에만 커피를 마셔요."],["r","십 분만 기다려 주세요."],["r","일요일에만 쉬어요."],["r","아홉 시부터 여섯 시까지 일해요."],["r","출근하기 전에 음악을 들어요."],["r","저녁을 먹고 숙제를 해요."],["r","수업이 끝난 후에 운동해요."],["r","주말에만 요리해요."],["r","시장에서 먹을까요?"],["r","여기에 앉을까요?"],["r","영화 보러 가요."],["r","저녁 먹으러 갈까요?"],["r","한국어를 배우러 왔어요."],["r","명동에 쇼핑하러 가요."],["r","오늘은 못 가요."],["r","어제 잠을 못 잤어요."],["r","수영을 못해요."],["r","많이 먹지 못했어요."],["r","친구랑 영화를 봤어요."],["r","선생님이랑 이야기했어요."],["r","월요일과 목요일에 만나요."],["r","커피와 케이크를 주문했어요."],["r","토요일에 영화 보러 갈까요?"],["r","내일은 못 가요. 약속이 있어요."],["r","어디에서 만날까요?"],["r","친구랑 쇼핑하러 갔어요."],["r","매운 음식을 못 먹어요. 국수 먹을까요?"],["r","제주도에 갈 거예요."],["r","집에서 먹을 거예요."],["r","삼 일 동안 있을 거예요."],["r","내일은 추울 거예요."],["r","기차를 타려고 해요."],["r","주말에 쉬려고 해요."],["r","여행을 가려고 돈을 모았어요."],["r","사진을 찍으려고 해요."],["r","비가 오니까 택시 타요."],["r","늦었으니까 집에 가요."],["r","머니까 버스를 타세요."],["r","시간이 있으니까 천천히 가요."],["r","맛있겠어요!"],["r","피곤하겠어요."],["r","내일 전화하겠습니다."],["r","내일은 비가 오겠습니다."],["r","토요일에 부산에 갈 거예요."],["r","바다를 보고 생선을 먹으려고 해요."],["r","추우니까 내일 가요."],["r","경치가 예쁘겠어요!"],["r","사람이 많으니까 예약할 거예요."],["r","친구한테 선물을 줬어요."],["r","동생한테 전화할 거예요."],["r","친구에게 편지를 썼어요."],["r","부모님께 꽃을 드렸어요."],["r","이게 그거보다 싸요."],["r","버스가 택시보다 싸요."],["r","커피보다 차를 더 좋아해요."],["r","오늘이 어제보다 더 추워요."],["r","할머니께서 집에 계세요."],["r","아버지는 선생님이세요."],["r","할아버지께서 책을 읽으세요."],["r","어머니는 은행에서 일하세요."],["r","선물을 찾고 있어요."],["r","지금 뭐 하고 있어요?"],["r","아이가 자고 있어요."],["r","한국어를 배우고 있어요."],["r","부모님 선물을 찾고 있어요."],["r","동생한테 장갑을 줬어요."],["r","이게 그거보다 예뻐요."],["r","할머니께서 부산에 사세요."],["r","할머니께서 커피보다 차를 더 좋아하세요."],["r","기차가 출발합니다."],["r","화장실은 왼쪽에 있습니다."],["r","표가 있습니까?"],["r","저는 학생입니다."],["r","안으로 들어오십시오."],["r","여기에 앉으십시오."],["r","잠시만 기다리십시오."],["r","사진을 찍지 마십시오."],["r","이제 출발합시다."],["r","같이 먹읍시다."],["r","십 분만 쉽시다."],["r","세 시에 여기에서 만납시다."],["r","여기에서 멀지 않아요."],["r","고기를 먹지 않아요."],["r","별로 비싸지 않습니다."],["r","어제는 비가 오지 않았어요."],["r","저는 관광객입니다."],["r","엘리베이터가 어디에 있습니까?"],["r","멀지 않습니다. 걸어서 갑시다."],["r","여기에서 기다리십시오."],["c","취미가 뭐예요?"],["c","이 사람은 가수예요?"],["r","몇 시까지 일해요?"],["r","밥을 먹기 전에 뭐 해요?"],["c","같이 저녁 먹으러 갈까요?"],["c","왜 파티에 못 왔어요?"],["t","이번 휴가에 뭐 할 거예요?"],["t","밖에 비가 많이 와요."],["p","지금 뭐 하고 있어요?"],["p","누구한테 선물할 거예요?"],["j","잠시 후 열차가 도착합니다. 뒤로 물러나 주십시오."],["j","안내 말씀 드립니다. 오늘은 여섯 시에 문을 닫습니다."],["c","처음 오셨어요? 저는 나비예요."],["o","네, 반가워요. 나비 씨는 학생이에요?"],["c","아니요, 학생이 아니에요. 카페에서 일해요."],["o","저도 커피를 좋아해요! 매일 마셔요."],["c","그래요? 취미가 뭐예요?"],["o","제 취미는 사진이에요. 주말에 사진을 찍어요."],["c","저도요! 그럼 다음에 같이 찍어요."],["o","좋아요! 다음 주에도 와요?"],["r","요즘 바빠요?"],["o","네, 월요일부터 금요일까지 일해요."],["r","몇 시부터 몇 시까지 일해요?"],["o","아홉 시부터 여섯 시까지요."],["r","퇴근한 후에 뭐 해요?"],["o","운동을 하고 저녁을 먹어요."],["r","커피는 매일 마셔요?"],["o","네, 그런데 아침에만 마셔요. 자기 전에는 차를 마셔요."],["c","토요일에 영화 보러 갈까요?"],["o","미안해요. 토요일에는 못 가요. 친구랑 약속이 있어요."],["c","그럼 일요일은 어때요?"],["o","일요일은 좋아요! 몇 시에 만날까요?"],["c","두 시에 영화관 앞에서 만나요."],["o","네. 영화 보고 저녁 먹으러 갈까요?"],["c","좋아요! 매운 음식 어때요?"],["o","저는 매운 음식을 못 먹어요. 국수 먹을까요?"],["t","이번 휴가에 어디 가세요?"],["o","제주도에 갈 거예요."],["t","와, 좋으시겠어요! 거기서 뭐 하실 거예요?"],["o","바다도 보고 산에도 가려고 해요."],["t","사람이 많으니까 숙소를 먼저 예약하세요."],["o","네, 오늘 예약하려고 해요."],["t","바람이 많이 부니까 따뜻한 옷도 가져가세요."],["o","감사합니다. 사진을 많이 찍을 거예요!"],["p","어서 오세요. 뭐 찾고 계세요?"],["o","할머니 선물을 찾고 있어요."],["p","할머니께서 꽃을 좋아하세요?"],["o","네, 그런데 꽃보다 따뜻한 옷을 더 좋아하세요."],["p","그럼 이 장갑은 어떠세요? 저것보다 따뜻해요."],["o","예쁘네요. 할머니께 드릴 거예요. 포장해 주세요."],["p","네. 할머니께서 좋아하시겠어요!"],["o","동생한테도 하나 줄 거예요. 두 개 주세요."],["j","안녕하십니까? 궁궐 투어에 오신 것을 환영합니다."],["o","안녕하세요. 사진을 찍어도 돼요?"],["j","네, 밖에서는 괜찮습니다. 안에서는 찍지 마십시오."],["o","알겠습니다. 많이 걸어요?"],["j","멀지 않습니다. 한 시간쯤 걸립니다."],["o","좋아요. 화장실이 어디에 있습니까?"],["j","저 문 옆에 있습니다. 십 분 후에 출발합시다."],["o","네, 금방 오겠습니다!"],["c","안녕하세요! 여기 처음이에요?"],["c","요즘 바빠요?"],["c","주말에 뭐 할까요?"],["c","여행 오셨어요? 이제 어디 가실 거예요?"],["c","어서 오세요. 누구 선물 찾으세요?"],["c","안녕하십니까? 질문 있으십니까?"],["r","나라"],["r","직업"],["r","취미"],["r","요리사"],["r","간호사"],["r","가수"],["r","운동"],["r","사진"],["r","외국인"],["r","고향"],["r","수업"],["r","숙제"],["r","회의"],["r","샤워"],["r","청소"],["r","빨래"],["r","출근"],["r","퇴근"],["r","산책"],["r","약"],["r","약속"],["r","영화"],["r","표"],["r","콘서트"],["r","전시회"],["r","쇼핑"],["r","노래"],["r","축구"],["r","공연"],["r","파티"],["r","생일"],["r","계획"],["r","휴가"],["r","산"],["r","섬"],["r","숙소"],["r","예약"],["r","짐"],["r","지도"],["r","여권"],["r","기념품"],["r","경치"],["r","할머니"],["r","할아버지"],["r","부모님"],["r","동생"],["r","언니"],["r","형"],["r","편지"],["r","목걸이"],["r","장갑"],["r","포장"],["r","안내"],["r","문"],["r","출발"],["r","도착"],["r","사용"],["r","주의"],["r","관광객"],["r","계단"],["r","엘리베이터"],["r","입장"],["r","삼계탕을 먹어 봤어요."],["r","한번 입어 보세요."],["r","부산에 가 봤어요."],["r","한복을 입어 보고 싶어요."],["r","온천에 간 적이 있어요."],["r","낚시를 한 적이 없어요."],["r","이 책을 읽은 적이 있어요."],["r","축제에 가 본 적이 있어요?"],["r","시간이 있을 때 책을 읽어요."],["r","심심할 때 영화를 봐요."],["r","한국에 갔을 때 축제를 봤어요."],["r","길을 건널 때 조심하세요."],["r","한국어를 배운 지 일 년 됐어요."],["r","한국에 온 지 한 달 됐어요."],["r","밥을 먹은 지 오래됐어요."],["r","여기에서 일한 지 얼마나 됐어요?"],["r","불고기를 먹어 봤어요."],["r","제주도에 간 적이 없어요."],["r","시간이 있을 때 음악을 들어요."],["r","한국에 온 지 일주일 됐어요."],["r","이거 한번 먹어 보세요."],["r","정말 예쁘네요!"],["r","한국어 잘하시네요!"],["r","오늘 춥네요!"],["r","아, 여기에서 일하는군요."],["r","좋아하는 색이 뭐예요?"],["r","어제 산 옷이에요."],["r","저기 있는 거 보여 주세요."],["r","내일 입을 옷을 사요."],["r","맛있어 보여요."],["r","오늘 피곤해 보여요."],["r","더 젊어 보여요."],["r","그 옷이 편해 보여요."],["r","저는 이거 살래요."],["r","뭐 마실래요?"],["r","저는 안 갈래요."],["r","여기에 앉을래요?"],["r","좋아하는 음식이 뭐예요?"],["r","싸네요! 이거 살래요."],["r","그거 맛있어 보여요."],["r","어제 산 반지예요."],["r","뭐 먹을래요?"],["r","여기 앉아도 돼요?"],["r","사진 찍어도 돼요?"],["r","이거 먹어도 돼요?"],["r","지금 들어가도 돼요."],["r","여기서 담배를 피우면 안 돼요."],["r","여기에 주차하면 안 돼요."],["r","크게 말하면 안 돼요."],["r","이 물은 마시면 안 돼요."],["r","걱정하지 마세요."],["r","만지지 마세요."],["r","여기에 쓰레기를 버리지 마세요."],["r","늦지 마세요."],["r","여기에 쓰면 돼요."],["r","이 버스를 타면 돼요."],["r","세 시까지 오면 돼요."],["r","어떻게 하면 돼요?"],["r","여기서 사진 찍어도 돼요?"],["r","여기에 쓰레기를 버리면 안 돼요."],["r","걱정하지 마세요. 이 버스를 타면 돼요."],["r","와이파이를 써도 돼요?"],["r","몇 시까지 오면 돼요?"],["r","열이 있기 때문에 쉬어야 돼요."],["r","바쁘기 때문에 못 가요."],["r","감기 때문에 못 잤어요."],["r","비가 왔기 때문에 안 갔어요."],["r","약을 먹었는데 아직 아파요."],["r","머리가 아픈데 약 있어요?"],["r","저는 관광객인데 병원이 어디예요?"],["r","열은 없는데 목이 아파요."],["r","감기에 걸린 것 같아요."],["r","비가 올 것 같아요."],["r","밖에 비가 오는 것 같아요."],["r","이게 더 좋은 것 같아요."],["r","날씨가 추워졌어요."],["r","많이 좋아졌어요."],["r","얼굴이 빨개졌어요."],["r","한국어가 재미있어졌어요."],["r","배가 아픈데 약 있어요?"],["r","스트레스 때문에 못 잤어요."],["r","눈이 올 것 같아요."],["r","음악을 들으면서 운동해요."],["r","커피를 마시면서 이야기해요."],["r","밥을 먹으면서 드라마를 봐요."],["r","운전하면서 문자를 보내지 마세요."],["r","책을 읽거나 영화를 봐요."],["r","주말에는 쉬거나 친구를 만나요."],["r","커피나 차 주세요."],["r","지하철이나 버스를 타세요."],["r","영화를 보다가 잤어요."],["r","집에 가다가 친구를 만났어요."],["r","요리하다가 손을 다쳤어요."],["r","쭉 가다가 오른쪽으로 가세요."],["r","제가 요리하는 동안 쉬세요."],["r","비행기를 기다리는 동안 책을 읽었어요."],["r","아이가 자는 동안 청소했어요."],["r","일주일 동안 여행했어요."],["r","일하면서 커피를 마셔요."],["r","주말에는 쉬거나 게임을 해요."],["r","드라마를 보다가 잤어요."],["r","제가 청소하는 동안 쉬세요."],["r","차나 주스 주세요."],["r","저는 요리하는 것을 좋아해요."],["r","한국어를 배우는 게 재미있어요."],["r","사진 찍는 걸 좋아해요."],["r","제 취미는 그림을 그리는 거예요."],["r","이 단어는 외우기 어려워요."],["r","여기는 찾기 쉬워요."],["r","피아노를 배우기 시작했어요."],["r","아침에 일어나기 싫어요."],["r","수영할 줄 알아요."],["r","한글을 읽을 줄 알아요."],["r","저는 운전할 줄 몰라요."],["r","김치 만들 줄 알아요?"],["r","날마다 연습해요."],["r","주말마다 등산해요."],["r","사람마다 달라요."],["r","한 시간마다 버스가 와요."],["r","저는 노래하는 걸 좋아해요."],["r","피아노를 칠 줄 알아요."],["r","주말마다 태권도를 배워요."],["r","이 단어는 읽기 어려워요."],["r","기타를 배우기 시작했어요."],["r","한국에 가기로 했어요."],["r","내일 친구를 만나기로 했어요."],["r","담배를 안 피우기로 했어요."],["r","우리 여섯 시에 출발하기로 해요."],["r","서울에서 살게 됐어요."],["r","김치를 좋아하게 됐어요."],["r","친구 때문에 한국어를 배우게 됐어요."],["r","일찍 떠나게 됐어요."],["r","명동에 가려면 어떻게 해야 돼요?"],["r","표를 사려면 일찍 가야 돼요."],["r","한국 회사에 취직하려면 한국어를 잘해야 돼요."],["r","사진을 찍으려면 저기로 가세요."],["r","내일 날씨가 좋으면 좋겠어요."],["r","시험을 잘 봤으면 좋겠어요."],["r","친구가 빨리 나으면 좋겠어요."],["r","방이 더 컸으면 좋겠어요."],["r","내년에 한국에 가기로 했어요."],["r","서울역에 가려면 어떻게 해야 돼요?"],["r","한국 음식을 좋아하게 됐어요."],["r","시험이 쉬우면 좋겠어요."],["r","우리 여섯 시에 만나기로 했어요."],["r","한국 사람처럼 말하고 싶어요."],["r","배우처럼 멋있어요."],["r","아이같이 웃어요."],["r","오늘은 여름처럼 더워요."],["r","만 원밖에 없어요."],["r","한국어를 조금밖에 못해요."],["r","한 개밖에 안 남았어요."],["r","물밖에 안 마셔요."],["r","커피를 다섯 잔이나 마셨어요."],["r","두 시간이나 기다렸어요."],["r","고양이가 네 마리나 있어요."],["r","벌써 세 번이나 봤어요."],["r","오늘 덥죠?"],["r","이 집 맛있죠?"],["r","한국 분이시죠?"],["r","우리 전에 만났죠?"],["r","오늘은 겨울처럼 추워요."],["r","오천 원밖에 없어요."],["r","커피를 세 잔이나 마셨어요."],["r","정말 맛있죠?"],["r","세 시간밖에 못 잤어요."],["r","나 지금 집에 가."],["r","뭐 해?"],["r","어제 영화 봤어."],["r","나도 좋아."],["r","내 친구야."],["r","오늘 내 생일이야."],["r","그거 아니야."],["r","이거 뭐야?"],["r","같이 가자."],["r","밥 먹자."],["r","내일 만나자."],["r","오늘은 나가지 말자."],["r","잠깐만 기다려."],["r","사진 좀 찍어 줘."],["r","걱정하지 마."],["r","응, 알았어."],["r","지금 뭐 해?"],["r","같이 저녁 먹으러 가자."],["r","내 동생이야."],["r","어제 부산에 갔어. 정말 재미있었어."],["c","한복을 입어 본 적이 있어요?"],["c","한국에 온 지 얼마나 됐어요?"],["p","이 원피스 어떠세요?"],["p","뭐 마실래요?"],["j","여기 앉아도 돼요?"],["j","박물관 안에서는 음식을 드시면 안 됩니다. 일 층 카페를 이용해 주십시오."],["p","왜 어제 안 왔어요?"],["p","밖에 비가 와요?"],["r","왜 손을 다쳤어요?"],["c","수영할 줄 알아요?"],["c","얼마나 자주 운동해요?"],["b","이번 휴가에 뭐 하기로 했어요?"],["b","서울역에 가려면 어떻게 해야 돼요?"],["j","오늘 정말 덥죠?"],["j","한국어 잘하시네요!"],["c","뭐 먹을래?"],["c","내일 시간 있어?"],["c","낚시를 해 본 적이 있어요?"],["o","아니요, 한 적이 없어요. 나비 씨는 자주 해요?"],["c","네, 심심할 때 한강에서 해요."],["o","재미있겠어요. 저도 해 보고 싶어요."],["o","한 달 됐어요. 지난주에 한복도 입어 봤어요."],["c","와, 사진 찍었어요?"],["o","네, 경복궁에 갔을 때 많이 찍었어요."],["p","어떤 옷을 찾으세요?"],["o","여행 갈 때 입을 원피스를 찾고 있어요."],["p","이거 어떠세요? 요즘 제일 인기 있는 디자인이에요."],["o","와, 예쁘네요! 그런데 조금 작아 보여요."],["p","그럼 큰 사이즈로 드릴게요. 탈의실은 저쪽이에요."],["o","감사합니다. 정말 편하네요!"],["p","잘 어울리시네요! 색도 예쁘죠?"],["o","네, 이거 살래요."],["j","여기 열쇠예요. 궁금한 거 있으세요?"],["o","네, 방에서 음식을 먹어도 돼요?"],["j","방에서는 먹으면 안 돼요. 일 층에서 드시면 돼요."],["o","알겠어요. 와이파이 비밀번호는 뭐예요?"],["j","열쇠에 있어요. 걱정하지 마세요."],["o","아침은 몇 시까지 오면 돼요?"],["j","열 시까지 오시면 돼요. 밤에는 크게 말하지 마세요."],["o","네. 친구가 와도 돼요?"],["p","어디가 아프세요?"],["o","열은 없는데 목이 아파요. 감기에 걸린 것 같아요."],["p","언제부터 아프셨어요?"],["o","어제부터요. 날씨가 갑자기 추워졌어요."],["p","이 약은 하루에 세 번 드세요."],["o","먹으면 졸려요? 운전해야 되는데요."],["p","네, 졸리기 때문에 운전하면 안 돼요."],["o","그럼 다른 약이 좋을 것 같아요."],["r","어제 뭐 했어요?"],["o","집에서 청소하다가 잤어요."],["r","피곤했군요! 저는 음악을 들으면서 빵을 만들었어요."],["o","와, 저는 주말에 보통 친구를 만나거나 게임을 해요."],["r","그럼 다음 주말에 카페에 오세요. 커피 마시면서 이야기해요."],["o","좋아요! 빵이나 케이크도 먹고 싶어요."],["r","제가 빵을 만드는 동안 케이크를 드세요."],["o","하하, 제가 도와 드릴게요!"],["c","쉬는 날에 뭐 하는 걸 좋아해요?"],["o","저는 기타 치는 걸 좋아해요."],["c","와, 저는 기타를 칠 줄 몰라요."],["o","배우기 쉬워요. 저는 날마다 연습해요."],["c","저는 주말마다 춤을 배워요."],["o","재미있겠어요! 어렵지 않아요?"],["c","처음에는 외우기 어려웠는데 지금은 괜찮아요."],["o","그럼 우리 같이 공연할까요?"],["b","요즘 어떻게 지내요?"],["o","저 한국에서 일하게 됐어요!"],["b","정말요? 축하해요! 언제부터 일해요?"],["o","다음 달부터 일하기로 했어요. 이사도 해야 돼요."],["b","좋은 집을 구하려면 빨리 찾아야 돼요."],["o","네, 회사에서 가까우면 좋겠어요."],["b","우리 식당 근처는 어때요? 조용하고 싸요."],["o","좋아요! 그럼 날마다 여기서 먹게 될 것 같아요."],["j","새로 이사 오셨죠?"],["o","네, 지난주에 왔어요. 이 동네 정말 조용하네요."],["j","그렇죠? 저는 여기에서 십 년이나 살았어요."],["o","와! 그럼 맛있는 식당도 아시죠?"],["j","저 골목 식당이 좋아요. 할머니가 엄마처럼 잘해 주세요."],["o","꼭 가 볼게요. 비싸지 않죠?"],["j","네, 팔천 원밖에 안 해요."],["o","정말 싸네요! 같이 가실래요?"],["c","우리 동갑이죠? 말 놓을까요?"],["o","네, 좋아요! 아니, 응, 좋아!"],["c","하하, 잘하네! 지금 뭐 해?"],["o","그냥 쉬고 있어. 너는?"],["c","나는 심심해. 치킨 먹으러 가자!"],["o","응, 좋아! 어디서 만날까?"],["c","한강에서 만나자. 늦지 마!"],["o","알았어. 이따 봐!"],["c","한국에서 뭐 해 봤어요?"],["c","어서 오세요! 어떤 옷 찾으세요?"],["c","어서 오세요! 방은 이 층이에요. 궁금한 거 있으세요?"],["c","이번 주말에 뭐 했어요?"],["c","안녕하세요! 뭐 하는 걸 좋아해요?"],["c","요즘 어떻게 지내요? 새 소식 있어요?"],["c","새로 이사 오셨죠? 반가워요!"],["c","우리 이제 반말하자! 지금 뭐 해?"],["r","경험"],["r","처음"],["r","한복"],["r","낚시"],["r","등산"],["r","온천"],["r","축제"],["r","유학"],["r","외국"],["r","지난주"],["r","작년"],["r","추억"],["r","디자인"],["r","원피스"],["r","거울"],["r","반지"],["r","귀걸이"],["r","향수"],["r","인기"],["r","세일"],["r","교환"],["r","환불"],["r","주머니"],["r","탈의실"],["r","규칙"],["r","주차"],["r","담배"],["r","음료수"],["r","쓰레기"],["r","반려동물"],["r","자리"],["r","도서관"],["r","비밀번호"],["r","와이파이"],["r","열쇠"],["r","소리"],["r","증상"],["r","열"],["r","콧물"],["r","알레르기"],["r","주사"],["r","스트레스"],["r","잠"],["r","건강"],["r","이유"],["r","문제"],["r","음악"],["r","라디오"],["r","전화"],["r","문자"],["r","드라마"],["r","뉴스"],["r","간식"],["r","설거지"],["r","준비"],["r","게임"],["r","낮잠"],["r","운전"],["r","수영"],["r","피아노"],["r","기타"],["r","그림"],["r","춤"],["r","태권도"],["r","연습"],["r","선수"],["r","대회"],["r","동호회"],["r","발음"],["r","단어"],["r","결정"],["r","이사"],["r","졸업"],["r","취직"],["r","시험"],["r","공부"],["r","꿈"],["r","미래"],["r","결혼"],["r","목표"],["r","방법"],["r","신청"],["r","동네"],["r","이웃"],["r","소문"],["r","골목"],["r","단골"],["r","배우"],["r","물건"],["r","값"],["r","장소"],["r","고양이"],["r","강아지"],["r","반말"],["r","존댓말"],["r","나"],["r","너"],["r","우리"],["r","나이"],["r","동갑"],["r","선배"],["r","후배"],["r","사이"],["r","농담"],["r","비밀"]],KEY={slow:'s',normal:'n',cafe:'f'};
+const CLIPS=[["r","안녕하세요. 주문하시겠어요?"],["r","네? 다시 한번 말씀해 주세요."],["r","어서 오세요. 주문하시겠어요?"],["r","사이즈는 어떻게 해 드릴까요?"],["r","드시고 가세요?"],["r","네, 오천 원입니다."],["r","아이스 아메리카노 한 잔 주세요"],["r","작은 걸로 주세요"],["r","아니요, 가져갈게요"],["r","그럼 따뜻한 걸로 주세요"],["r","천천히 말해 주세요"],["r","영수증 드릴까요?"],["r","포장해 드릴까요?"],["r","적립하시겠어요?"],["r","작은 컵"],["r","큰 컵"],["r","따뜻한 물"],["r","차가운 커피"],["r","작은 컵으로 주세요"],["r","라떼로 주세요"],["r","따뜻한 물로 주세요"],["r","큰 걸로 주세요"],["r","카드로 할게요"],["r","여기서 기다릴게요"],["r","여기서 먹을게요"],["r","지금 갈게요"],["r","따뜻한 걸로 드릴까요, 차가운 걸로 드릴까요?"],["r","죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?"],["r","죄송한데, 작은 컵이 다 떨어졌어요. 큰 걸로 괜찮으세요?"],["r","지금 주문이 많아서 십 분 정도 걸려요. 괜찮으세요?"],["r","맛있게 드세요!"],["r","저희는 아메리카노랑 라떼만 있어요. 어떤 걸로 드릴까요?"],["r","네, 어떤 음료로 드릴까요?"],["r","따뜻한 걸로 드릴까요?"],["r","네, 다음에 또 오세요!"],["r","맛있게 드세요. 안녕히 가세요!"],["r","네, 사천오백 원입니다."],["r","네, 구천 원입니다."],["r","네, 만삼천오백 원입니다."],["r","네, 만팔천 원입니다."],["r","네, 만 원입니다."],["r","네, 만오천 원입니다."],["r","네, 이만 원입니다."],["r","네, 오천오백 원입니다."],["r","네, 만천 원입니다."],["r","네, 만육천오백 원입니다."],["r","네, 이만이천 원입니다."],["o","아이스 라떼 한 잔 주세요."],["o","작은 걸로 주세요."],["o","아니요, 가져갈게요."],["o","카드로 할게요."],["t","네? 다시 한번 말씀해 주세요."],["t","안녕하세요. 어디로 가세요?"],["t","몇 번 출구로 갈까요?"],["t","거의 다 왔어요. 어디에서 세워 드릴까요?"],["t","네, 만삼천오백 원입니다."],["t","서울역으로 가 주세요"],["t","일 번 출구로 가 주세요"],["t","캐나다에서 왔어요"],["t","여기서 세워 주세요"],["t","다시 말해 주세요"],["t","어디로 가세요?"],["t","어느 나라에서 오셨어요?"],["t","어디에서 세워 드릴까요?"],["t","현금 있으세요?"],["t","홍대로 가 주세요"],["t","호텔로 가 주세요"],["t","싱가포르에서 왔어요"],["t","호텔 앞에서 세워 주세요"],["t","서울역에서 내릴게요"],["t","잠깐만 기다려 주세요"],["t","창문 열어 주세요"],["t","천천히 가 주세요"],["t","사진 찍어 주세요"],["t","한국에는 처음이세요?"],["t","앞에 사고가 났어요. 좀 돌아서 가도 괜찮으세요?"],["t","어, 지나쳤네요. 유턴할까요?"],["t","죄송한데, 카드 기계가 고장 났어요. 현금 있으세요?"],["t","그럼 편의점에 잠깐 들를까요? 거기서 현금을 찾으실 수 있어요."],["t","영수증 드릴까요?"],["t","좋은 하루 보내세요. 안녕히 가세요!"],["t","죄송한데, 거기는 잘 몰라요. 서울역, 명동, 홍대, 강남 중에 어디로 갈까요?"],["t","네, 알겠습니다. 안녕히 가세요!"],["t","네, 만이천 원입니다."],["t","네, 만육천오백 원입니다."],["t","네, 만팔천 원입니다."],["t","네, 천천히 갈게요."],["t","아, 그래요? 여행 재미있게 하세요!"],["t","또 오셨네요. 반가워요!"],["t","네, 그냥 갈게요."],["t","그럼 계좌 이체도 돼요."],["o","명동역으로 가 주세요."],["o","삼 번 출구로 가 주세요."],["o","저기 편의점 앞에서 세워 주세요."],["o","카드로 할게요."],["p","네? 다시 한번 말씀해 주세요."],["p","어서 오세요. 찾으시는 거 있으세요?"],["p","네, 우산은 저기 있어요."],["p","더 필요하신 거 있으세요?"],["p","봉투 필요하세요?"],["p","네, 만이천 원입니다."],["p","물 있어요?"],["p","삼각김밥하고 물 주세요"],["p","네, 데워 주세요"],["p","봉투는 괜찮아요"],["p","한 번 더 말해 주세요"],["p","찾으시는 거 있으세요?"],["p","데워 드릴까요?"],["p","다른 카드 있으세요?"],["p","충전기 있어요?"],["p","카드 없어요"],["p","큰 거 있어요?"],["p","물이 없어요"],["p","봉투가 없어요"],["p","카드가 안 돼요"],["p","이 라면이 맛있어요"],["p","물하고 커피 주세요"],["p","삼각김밥하고 라면 주세요"],["p","우산하고 충전기 있어요?"],["p","이거하고 저거 주세요"],["p","삼천 원"],["p","천오백 원"],["p","만이천 원"],["p","이만 원"],["p","죄송한데, 삼각김밥은 다 떨어졌어요. 김밥은 어떠세요?"],["p","이거 원 플러스 원이에요. 하나 더 가져오세요!"],["p","죄송한데, 이 카드가 안 돼요. 다른 카드 있으세요?"],["p","영수증 드릴까요?"],["p","감사합니다. 안녕히 가세요!"],["p","네, 뭐 찾으세요?"],["p","네, 안녕히 가세요!"],["p","네, 삼각김밥은 저기 있어요."],["p","네, 김밥은 저기 있어요."],["p","네, 물은 저기 있어요."],["p","네, 우유는 저기 있어요."],["p","네, 커피는 저기 있어요."],["p","네, 과자는 저기 있어요."],["p","네, 라면은 저기 있어요."],["p","네, 충전기는 저기 있어요."],["p","네, 천오백 원입니다."],["p","네, 사천오백 원입니다."],["p","네, 이천오백 원입니다."],["p","네, 삼천오백 원입니다."],["p","네, 삼천 원입니다."],["p","네, 구천오백 원입니다."],["p","네, 만삼천오백 원입니다."],["p","네, 사천 원입니다."],["p","네, 오천 원입니다."],["p","네, 만천 원입니다."],["p","네, 만오천 원입니다."],["p","네, 천 원입니다."],["p","네, 구천 원입니다."],["p","네, 만삼천 원입니다."],["p","네, 이천 원입니다."],["p","네, 만 원입니다."],["p","네, 만사천 원입니다."],["p","네, 팔천 원입니다."],["p","네, 이만 원입니다."],["p","죄송해요, 한 번에 두 가지만 도와드릴 수 있어요."],["p","죄송해요, 지금은 하나씩만 있어요."],["p","네, 둘 다 저기 있어요."],["p","네, 천천히 보세요."],["p","죄송해요, 그건 없어요."],["p","네, 맞아요."],["p","그럼 현금으로 하셔도 돼요."],["o","우산 있어요?"],["o","커피하고 과자 주세요."],["o","아니요, 괜찮아요."],["o","카드로 할게요."],["b","네? 다시 한번 말씀해 주세요."],["b","어서 오세요. 몇 분이세요?"],["b","뭐 드릴까요?"],["b","조금 매운데, 괜찮으세요?"],["b","맛있게 드셨어요?"],["b","네, 구천 원입니다."],["b","두 명이요"],["b","불고기를 먹고 싶어요"],["b","안 맵게 해 주세요"],["b","저는 이거 안 시켰어요"],["b","뭐라고 하셨어요?"],["b","몇 분이세요?"],["b","더 시키실 거 있으세요?"],["b","불고기를 시켰어요"],["b","비빔밥을 먹어요"],["b","물을 마셔요"],["b","메뉴를 보여 주세요"],["b","안 매워요"],["b","고기를 안 먹어요"],["b","이거 안 시켰어요"],["b","저는 안 가요"],["b","물을 마시고 싶어요"],["b","서울역에 가고 싶어요"],["b","여기 앉고 싶어요"],["b","여기 앉으세요"],["b","이거 받으세요"],["b","잠깐만 기다리세요"],["b","맛있게 드세요"],["b","지금 자리가 없어요. 십 분 정도 기다리실 수 있으세요?"],["b","그건 이 인분부터 돼요. 이 인분 드릴까요?"],["b","냉면 나왔습니다. 맛있게 드세요!"],["b","반찬 더 드릴까요?"],["b","또 오세요. 안녕히 가세요!"],["b","조심히 가세요!"],["b","어, 잠깐만요. 이거 시키셨어요?"],["b","네, 다음에 또 오세요!"],["b","떡볶이 나왔습니다. 맛있게 드세요!"],["b","된장찌개 나왔습니다. 맛있게 드세요!"],["b","네, 만오천 원입니다."],["b","네, 삼만 원입니다."],["b","네, 사만오천 원입니다."],["b","네, 이만사천 원입니다."],["b","네, 삼만삼천 원입니다."],["b","네, 이만천 원입니다."],["b","네, 이만칠천 원입니다."],["b","네, 육만 원입니다."],["b","네, 삼만구천 원입니다."],["b","네, 사만팔천 원입니다."],["b","네, 삼만육천 원입니다."],["b","네, 사만이천 원입니다."],["b","네, 만팔천 원입니다."],["b","네, 육천 원입니다."],["b","네, 만이천 원입니다."],["b","네, 편한 데 앉으세요."],["b","고마워요. 이쪽으로 앉으세요."],["b","김치찌개는 맵고, 비빔밥은 안 매워요."],["b","네, 좀 매워요."],["b","아니요, 안 매워요."],["b","죄송해요, 지금은 이 인분까지만 돼요."],["b","죄송해요, 한 번에 두 가지만 돼요."],["b","우리 집은 불고기가 제일 맛있어요."],["b","네, 반찬 더 드릴게요!"],["b","물은 셀프예요. 저기 있어요."],["b","죄송해요, 그건 없어요."],["b","네, 안 맵게 해 드릴게요."],["b","아이고, 미안해요! 금방 바꿔 드릴게요."],["b","그럼 맛있게 드세요!"],["b","아이고, 고마워요!"],["b","네, 맞아요."],["b","네, 금방 해 드릴게요!"],["o","한 명이요."],["o","김치찌개 주세요."],["o","네, 괜찮아요."],["o","네, 맛있었어요."],["o","카드로 할게요."],["j","네? 다시 한번 말씀해 주세요."],["j","안녕하세요. 뭐 도와드릴까요?"],["j","쭉 가면 은행이 있어요. 은행 옆에 있어요."],["j","아니요, 걸어서 일 분이에요."],["j","네, 조심히 가세요!"],["j","경복궁 어디예요?"],["j","어떻게 가야 돼요?"],["j","걸어서 갈 수 있어요?"],["j","길을 잃었어요"],["j","천천히 다시 말해 주세요"],["j","뭐 도와드릴까요?"],["j","쭉 가면 왼쪽에 있어요."],["j","교통카드 있으세요?"],["j","같이 갈까요?"],["j","어디에서 배우셨어요?"],["j","화장실 어디예요?"],["j","여기가 어디예요?"],["j","약국이에요"],["j","제 친구예요"],["j","왼쪽에 있어요"],["j","경복궁에 가요"],["j","몇 시에 닫아요?"],["j","은행 옆에 있어요"],["j","쭉 가면 은행이 있어요"],["j","길을 건너면 바로 앞에 있어요"],["j","멀면 택시를 탈게요"],["j","시간이 있으면 같이 가요"],["j","버스를 타야 돼요"],["j","어디로 가야 돼요?"],["j","여기서 내려야 돼요"],["j","십 분 기다려야 돼요"],["j","쭉 가면 편의점이 있어요. 거기에서 왼쪽으로 가세요."],["j","편의점에서 어디로 가야 돼요?"],["j","아, 근데 오늘은 문을 닫았어요. 내일 가야 돼요. 괜찮으세요?"],["j","근데 걸어서 가면 멀어요. 버스를 타야 돼요. 교통카드 있으세요?"],["j","저도 그쪽으로 가요. 같이 갈까요?"],["j","한국말 잘하시네요! 어디에서 배우셨어요?"],["j","더 궁금한 거 있으세요?"],["j","좋은 하루 보내세요!"],["j","아, 그러세요? 어디 가세요?"],["j","네, 안녕히 가세요!"],["j","쭉 가면 은행이 있어요. 거기에서 오른쪽으로 가세요."],["j","은행에서 어디로 가야 돼요?"],["j","저기 횡단보도를 건너면 바로 앞에 있어요."],["j","그럼 먼저 뭘 해야 돼요?"],["j","네, 걸어서 가면 멀어요."],["j","아니요, 안 멀어요. 걸어서 오 분이에요."],["j","아니요, 걸어서 가면 멀어요."],["j","네, 걸어서 오 분이에요."],["j","죄송해요, 거기는 저도 잘 몰라요."],["j","아니요, 다시 한번 들어 보세요."],["j","네, 맞아요!"],["j","내일은 아홉 시에 열어요."],["j","그럼 편의점에서 살 수 있어요."],["j","네, 같이 가요!"],["j","와, 대단해요!"],["j","여섯 시에 닫아요."],["j","그것도 그쪽에 있어요."],["o","화장실 어디예요?"],["o","멀어요?"],["o","감사합니다!"],["c","네? 다시 한번 말씀해 주세요."],["c","안녕하세요! 저는 나비예요. 이름이 뭐예요?"],["c","한국에서 뭐 했어요?"],["c","와, 좋았겠어요!"],["c","토요일에 시간 있어요? 같이 치킨 먹을래요?"],["c","만나서 반가워요"],["c","친구하고 홍대에 갔어요"],["c","어렵지만 재미있어요"],["c","나비 씨는요?"],["c","무슨 뜻이에요?"],["c","어느 나라에서 왔어요?"],["c","매운 음식 먹을 수 있어요?"],["c","왜 한국어를 배워요?"],["c","같이 치킨 먹을래요?"],["c","저는 학생이에요"],["c","제 이름은 민지예요"],["c","한국어는 재미있어요"],["c","홍대에 갔어요"],["c","비빔밥을 먹었어요"],["c","어제 한국에 왔어요"],["c","한국어를 공부했어요"],["c","매운 음식을 먹을 수 있어요"],["c","한국어를 조금 할 수 있어요"],["c","내일 갈 수 없어요"],["c","토요일에 만날 수 있어요?"],["c","드라마를 좋아해서 배워요"],["c","맛있어서 많이 먹었어요"],["c","늦어서 미안해요"],["c","피곤해서 집에 가고 싶어요"],["c","한국어는 어렵지만 재미있어요"],["c","맵지만 맛있어요"],["c","가고 싶지만 시간이 없어요"],["c","비쌌지만 좋았어요"],["c","반가워요! 어느 나라에서 왔어요?"],["c","우리 말 놓을까요?"],["c","한국에서 뭐 했어?"],["c","매운 음식 먹을 수 있어?"],["c","한국어 공부 어때요?"],["c","한국어 공부 어때?"],["c","왜 한국어를 배워?"],["c","저한테 궁금한 거 있어요? 물어보세요!"],["c","나한테 궁금한 거 있어? 물어봐!"],["c","또 궁금한 거 있어요?"],["c","또 궁금한 거 있어?"],["c","저는 스물다섯 살이에요. 몇 살이에요?"],["c","오늘 정말 재미있었어요. 또 만나요!"],["c","오늘 정말 재미있었어. 또 만나!"],["c","조심히 가요!"],["c","조심히 가!"],["c","네, 다음에 또 봐요!"],["c","응, 다음에 또 봐!"],["c","응? 다시 한번 말해 줘."],["c","이름이 예뻐요!"],["c","와, 저도 가 보고 싶어요!"],["c","좋아! 이제 우리 친구야!"],["c","네, 그럼 존댓말로 해요."],["c","맛있었겠어요!"],["c","맛있었겠다!"],["c","와, 좋았겠다!"],["c","괜찮아요. 아직 시간이 많아요!"],["c","괜찮아. 아직 시간이 많아!"],["c","진짜요? 대단해요!"],["c","진짜? 대단해!"],["c","괜찮아요. 저도 잘 못 먹어요."],["c","괜찮아. 나도 잘 못 먹어."],["c","맞아요, 저도 그 마음 알아요."],["c","맞아, 나도 그 마음 알아."],["c","그래도 정말 잘해요!"],["c","그래도 정말 잘해!"],["c","다행이에요!"],["c","다행이다!"],["c","저도 좋아해요!"],["c","나도 좋아해!"],["c","와, 멋있어요!"],["c","와, 멋있다!"],["c","그럼 나중에 물어보세요!"],["c","그럼 나중에 물어봐!"],["c","아, 그렇군요!"],["c","와, 우리 동갑이에요!"],["c","좋아요! 토요일에 봐요!"],["c","네, 그날도 좋아요!"],["c","괜찮아요. 다음에 같이 가요."],["c","저는 나비예요!"],["c","나는 나비야!"],["c","저는 스물다섯 살이에요."],["c","나는 스물다섯 살이야."],["c","저는 카페에서 일해요."],["c","나는 카페에서 일해."],["c","저는 서울에 살아요."],["c","나는 서울에 살아."],["c","저는 라면하고 낮잠을 좋아해요."],["c","나는 라면하고 낮잠을 좋아해."],["c","아니요, 아직 못 가 봤어요."],["c","아니, 아직 못 가 봤어."],["c","영어는 조금 할 수 있어요."],["c","영어는 조금 할 수 있어."],["c","그건 비밀이에요!"],["c","그건 비밀이야!"],["c","저는 어제 한강에서 놀았어요."],["c","나는 어제 한강에서 놀았어."],["c","저는 조금만 먹을 수 있어요."],["c","나는 조금만 먹을 수 있어."],["c","저는 영어 공부가 어려워요."],["c","나는 영어 공부가 어려워."],["c","음, 저도 잘 모르겠어요."],["c","음, 나도 잘 모르겠어."],["c","저는 수지라고 해요"],["c","저는 싱가포르 사람이에요"],["c","네, 말 편하게 하세요"],["c","어제 친구랑 홍대에서 놀았어요"],["c","네, 매운 거 잘 먹어요"],["c","한국 드라마를 좋아해서요"],["c","주말에 보통 뭐 해요?"],["c","몇 년생이에요?"],["c","좋아요! 몇 시에 만날까요?"],["c","오늘 즐거웠어요. 연락할게요!"],["o","저는 수달이에요. 만나서 반가워요."],["o","어제 부산에 갔어요."],["o","네, 비쌌지만 재미있었어요."],["o","네, 좋아요!"],["r","아이"],["r","어머니"],["r","오이"],["r","우유"],["r","음식"],["r","이름"],["r","가방"],["r","나무"],["r","다리"],["r","라면"],["r","머리"],["r","바다"],["r","사과"],["r","지하철"],["r","하늘"],["r","치킨"],["r","커피"],["r","택시"],["r","포도"],["r","야구"],["r","여행"],["r","요리"],["r","새우"],["r","가게"],["r","과자"],["r","병원"],["r","회사"],["r","빵"],["r","딸기"],["r","꽃"],["r","밥"],["r","물"],["r","방"],["r","책"],["r","화장실"],["r","출구"],["r","입구"],["r","영업 중"],["r","휴무"],["r","금지"],["r","무료"],["r","할인"],["r","약국"],["r","매표소"],["r","미세요"],["r","당기세요"],["r","일, 이, 삼, 사, 오"],["r","육, 칠, 팔, 구, 십"],["r","하나, 둘, 셋, 넷, 다섯"],["r","여섯, 일곱, 여덟, 아홉, 열"],["r","백, 천, 만"],["r","지금 세 시예요."],["r","네 시 반에 만나요."],["r","일곱 시 십 분에 출발해요."],["r","열 시에 문을 열어요."],["r","열한 시 반에 문을 닫아요."],["r","여섯 시 이십 분 기차예요."],["r","여덟 시 오십 분에 도착해요."],["r","두 시 사십오 분이에요."],["r","다섯 시 오 분에 와요."],["r","열두 시 반에 점심을 먹어요."],["r","도와주세요!"],["r","영어 하는 사람 있어요?"],["r","병원에 가야 돼요"],["r","여기가 아파요"],["r","구급차를 불러 주세요"],["r","경찰을 불러 주세요"],["r","여권을 잃어버렸어요"],["r","휴대폰을 잃어버렸어요"],["r","땅콩 알레르기가 있어요"],["r","해산물 알레르기가 있어요"],["r","저는 고기를 안 먹어요"],["r","이거 뭐가 들어 있어요?"],["r","와이파이 비밀번호가 뭐예요?"],["r","사진 좀 찍어 주세요"],["r","여기에 써 주세요"],["r","핸드폰 충전할 수 있어요?"],["r","따뜻한 라떼 한 잔 주세요"],["r","차가운 걸로 주세요"],["r","따뜻한 걸로 주세요"],["r","네, 먹고 갈게요"],["r","다음에 올게요"],["r","네, 큰 걸로 주세요"],["r","여기요"],["r","네, 주세요"],["r","아무 데나 괜찮아요"],["r","네, 처음이에요"],["r","아니요, 두 번째예요"],["r","아니요, 그냥 가 주세요"],["r","네, 유턴해 주세요"],["r","아니요, 여기서 내릴게요"],["r","저기 앞에서 세워 주세요"],["r","현금으로 할게요"],["r","네, 있어요"],["r","아니요, 없어요"],["r","네, 그렇게 해 주세요"],["r","삼각김밥도 있어요?"],["r","아니요, 이게 다예요"],["r","네, 김밥 주세요"],["r","네, 가져올게요"],["r","아니요, 하나만 할게요"],["r","네, 봉투 주세요"],["r","혼자예요"],["r","네, 기다릴게요"],["r","안 매운 거 있어요?"],["r","네, 이 인분 주세요"],["r","비빔밥도 주세요"],["r","네, 감사합니다"],["r","네, 더 주세요"],["r","아니요, 배불러요"],["r","네, 잘 먹었습니다"],["r","안녕히 계세요"],["r","잘 먹었습니다"],["r","왼쪽으로 가야 돼요"],["r","오른쪽으로 가야 돼요"],["r","횡단보도를 건너야 돼요"],["r","그럼 내일 갈게요"],["r","앱으로 배웠어요"],["r","혼자 배웠어요"],["r","정말 감사합니다"],["r","저는 수지예요"],["r","제 이름은 마이클이에요"],["r","미국 사람이에요"],["r","아니요, 존댓말이 편해요"],["r","네, 먹을 수 있어요"],["r","아니요, 매운 음식은 못 먹어요"],["r","조금 어려워요"],["r","한국 친구가 있어서 배워요"],["r","뭐 좋아해요?"],["r","어디에 살아요?"],["r","저는 서른 살이에요"],["r","비밀이에요"],["r","미안해요, 토요일은 바빠요"],["r","네, 또 만나요!"],["r","저도 재미있었어요"],["r","안녕하세요"],["r","안녕히 가세요"],["r","반가워요"],["r","또 만나요"],["r","잘 자요"],["r","고마워요"],["r","죄송합니다"],["r","괜찮아요"],["r","실례합니다"],["r","저기요"],["r","네"],["r","아니요"],["r","좋아요"],["r","싫어요"],["r","몰라요"],["r","알겠어요"],["r","잠깐만요"],["r","다시 한번요"],["r","한국어 잘 못해요"],["r","영어 할 수 있어요?"],["r","이해했어요"],["r","이거"],["r","그거"],["r","저거"],["r","이거 주세요"],["r","이거 뭐예요?"],["r","얼마예요?"],["r","물 주세요"],["r","커피 주세요"],["r","메뉴 주세요"],["r","영수증 주세요"],["r","하나 더 주세요"],["r","이거 두 개 주세요"],["r","저는 회사원이에요"],["r","저는 여행 왔어요"],["r","여기는 제 친구예요"],["r","처음 뵙겠습니다"],["r","있어요"],["r","없어요"],["r","화장실 있어요?"],["r","어디예요?"],["r","여기예요"],["r","저기예요"],["r","맛있어요"],["r","매워요"],["r","비싸요"],["r","싸요"],["r","예뻐요"],["r","재미있어요"],["r","가요"],["r","와요"],["r","먹어요"],["r","마셔요"],["r","해요"],["r","봐요"],["r","고기"],["r","생선"],["r","닭고기"],["r","계란"],["r","채소"],["r","과일"],["r","국수"],["r","만두"],["r","두부"],["r","반찬"],["r","떡"],["r","김치"],["r","녹차"],["r","주스"],["r","맥주"],["r","소주"],["r","얼음"],["r","컵"],["r","숟가락"],["r","젓가락"],["r","접시"],["r","소금"],["r","설탕"],["r","휴지"],["r","은행"],["r","시장"],["r","공원"],["r","학교"],["r","호텔"],["r","우체국"],["r","영화관"],["r","박물관"],["r","백화점"],["r","경찰서"],["r","서점"],["r","편의점"],["r","버스"],["r","기차"],["r","비행기"],["r","자전거"],["r","공항"],["r","지하철역"],["r","정류장"],["r","교통카드"],["r","왼쪽"],["r","오른쪽"],["r","횡단보도"],["r","신호등"],["r","오늘"],["r","내일"],["r","어제"],["r","지금"],["r","아침"],["r","점심"],["r","저녁"],["r","주말"],["r","월요일"],["r","금요일"],["r","토요일"],["r","일요일"],["r","친구"],["r","가족"],["r","엄마"],["r","아빠"],["r","남자"],["r","여자"],["r","사람"],["r","선생님"],["r","학생"],["r","남편"],["r","아내"],["r","손님"],["r","얼굴"],["r","어깨"],["r","허리"],["r","무릎"],["r","손가락"],["r","감기"],["r","두통"],["r","배탈"],["r","기침"],["r","의사"],["r","감기약"],["r","반창고"],["r","날씨"],["r","비가 와요"],["r","눈이 와요"],["r","바람"],["r","구름"],["r","우산"],["r","태풍"],["r","봄"],["r","여름"],["r","가을"],["r","겨울"],["r","더워요"],["r","옷"],["r","신발"],["r","모자"],["r","바지"],["r","치마"],["r","양말"],["r","안경"],["r","화장품"],["r","선물"],["r","지갑"],["r","사이즈"],["r","색깔"],["r","커요"],["r","작아요"],["r","나빠요"],["r","추워요"],["r","차가워요"],["r","뜨거워요"],["r","맛없어요"],["r","가까워요"],["r","멀어요"],["r","쉬워요"],["r","어려워요"],["r","깨끗해요"],["r","자요"],["r","일어나요"],["r","일해요"],["r","공부해요"],["r","읽어요"],["r","써요"],["r","들어요"],["r","사요"],["r","만나요"],["r","기다려요"],["r","걸어요"],["r","쉬어요"],["r","행복해요"],["r","슬퍼요"],["r","피곤해요"],["r","배고파요"],["r","배불러요"],["r","목말라요"],["r","심심해요"],["r","무서워요"],["r","화났어요"],["r","놀랐어요"],["r","아파요"],["r","긴장돼요"],["o","이 사과 얼마예요?"],["b","다섯 개에 만 원이에요."],["o","조금만 깎아 주세요."],["b","그럼 하나 더 줄게요."],["o","와, 감사합니다!"],["b","맛있게 먹어요!"],["o","죄송한데, 사진 좀 찍어 주세요."],["c","네, 좋아요. 하나, 둘, 셋!"],["o","한 장 더 찍어 주세요."],["c","이번에는 웃으세요!"],["o","정말 감사합니다. 사진 찍어 드릴까요?"],["c","네, 부탁해요!"],["c","어서 와요! 신발은 여기 벗으세요."],["o","초대해 줘서 고마워요. 이거 선물이에요."],["c","와, 고마워요! 배고파요?"],["o","네, 조금 배고파요."],["c","많이 먹어요!"],["o","잘 먹겠습니다!"],["p","어서 오세요. 예약하셨어요?"],["o","네, 예약했어요."],["p","여권 보여 주세요."],["o","여기 있어요."],["p","방은 삼백오 호예요. 아침은 일곱 시부터예요."],["o","와이파이 비밀번호가 뭐예요?"],["p","카드에 있어요. 편히 쉬세요."],["o","저기요, 홍대입구역에 어떻게 가요?"],["j","이 호선을 타세요."],["o","여기서 타요?"],["j","아니요, 반대쪽에서 타세요."],["o","몇 정거장이에요?"],["j","네 정거장이에요."],["c","어디가 아프세요?"],["o","머리가 아파요."],["c","언제부터 아팠어요?"],["o","어제부터요."],["c","이 약을 하루에 세 번 드세요."],["o","밥 먹고 먹어요?"],["c","네, 식후 삼십 분에 드세요."],["o","이거 입어 봐도 돼요?"],["r","네, 탈의실은 저쪽이에요."],["o","조금 커요. 작은 사이즈 있어요?"],["r","네, 여기 있어요."],["o","좋아요. 이걸로 할게요."],["r","교환은 일주일 안에 돼요."],["b","여보세요, 할머니 식당입니다."],["o","오늘 저녁에 예약하고 싶어요."],["b","몇 시에 오세요?"],["o","일곱 시에 세 명이요."],["b","일곱 시는 자리가 없어요. 여덟 시는 괜찮아요?"],["o","네, 여덟 시 좋아요."],["b","네, 이따가 봐요!"],["r","내일 뭐 해요?"],["o","한강에 갈 거예요."],["r","내일 비가 와요."],["o","정말요? 그럼 영화를 볼까요?"],["r","좋아요. 몇 시에 만날까요?"],["o","세 시에 영화관 앞에서 만나요."],["j","무슨 일이세요?"],["o","지하철에서 가방을 잃어버렸어요."],["j","어떤 가방이에요?"],["o","작은 검은색 가방이에요."],["j","몇 시에 내리셨어요?"],["o","두 시쯤요."],["j","찾으면 전화할게요."],["r","지하철로 가요"],["r","커피와 빵을 샀어요"],["r","빵과 커피를 샀어요"],["r","친구랑 갔어요"],["r","동생이랑 갔어요"],["r","민지가 왔어요"],["r","민지는 자요"],["r","누가 왔어요?"],["r","차는 안 좋아해요"],["r","시간이 없어요"],["r","고기가 아니에요"],["r","이 카페가 좋아요"],["r","오늘은 바빠요"],["r","커피를 좋아해요"],["r","커피가 좋아요"],["r","친구를 만나요"],["r","친구가 와요"],["r","버스를 타요"],["r","시간이 있어요?"],["r","빵을 먹어요"],["r","화장실이 어디예요?"],["r","지갑을 잃어버렸어요"],["r","뭐가 맛있어요?"],["r","영화를 봐요"],["r","한국어를 배워요"],["r","카페에 가요"],["r","카페에서 일해요"],["r","친구가 카페에 있어요"],["r","집에서 쉬어요"],["r","세 시에 만나요"],["r","식당에서 밥을 먹어요"],["r","월요일에 가요"],["r","학교에서 공부해요"],["r","제가 할게요"],["r","누가 해요?"],["r","물이 있어요?"],["r","학생이 아니에요"],["r","친구를 만났어요"],["r","서울로 가요"],["r","내일 가요"],["r","지금 가요"],["r","고기는 안 먹어요"],["r","버스로 가요"],["c","뭐 샀어요?"],["c","뭐 먹었어요?"],["c","어디에 갔어요?"],["c","뭐 했어요?"],["c","무슨 음식을 좋아해요?"],["c","주말에 뭐 해요?"],["c","아침에 뭐 마셔요?"],["c","어떤 음악을 들어요?"],["c","토요일에 뭐 하고 싶어요?"],["c","내일 어디에 갈 거예요?"],["c","저녁에 뭐 먹고 싶어요?"],["c","몇 시에 만날까요?"],["c","어디에서 왔어요?"],["c","무슨 일을 해요?"],["c","한국에 얼마나 있을 거예요?"],["c","한국 어때요?"],["c","서울은 뭐가 좋아요?"],["c","여행 어땠어요?"],["r","스킨케어 제품을 샀어요."],["r","명동에서 스킨케어 제품을 샀어요."],["r","명동에서 스킨케어 제품을 샀어요. 피부가 건조해서요. 나비 씨는요?"],["r","떡볶이를 먹었어요."],["r","시장에서 떡볶이를 먹었어요."],["r","시장에서 떡볶이를 먹었어요. 조금 매웠지만 맛있었어요. 나비 씨는 뭐 먹었어요?"],["r","경복궁에 갔어요."],["r","친구하고 경복궁에 갔어요."],["r","친구하고 경복궁에 갔어요. 한복도 입었어요. 나비 씨는 어디에 갔어요?"],["r","산책을 했어요."],["r","한강 공원에서 산책을 했어요."],["r","한강 공원에서 산책을 했어요. 날씨가 정말 좋았어요. 나비 씨는 뭐 했어요?"],["r","비빔밥을 좋아해요."],["r","비빔밥을 제일 좋아해요."],["r","비빔밥을 제일 좋아해요. 야채가 많아서 좋아요. 나비 씨는 무슨 음식을 좋아해요?"],["r","집에서 영화를 봐요."],["r","집에서 영화를 봐요. 요즘 한국 드라마도 봐요. 나비 씨는 주말에 뭐 해요?"],["r","커피를 마셔요."],["r","매일 커피를 마셔요."],["r","매일 커피를 마셔요. 커피가 없으면 졸려요. 나비 씨는 뭐 마셔요?"],["r","케이팝을 들어요."],["r","지하철에서 케이팝을 들어요."],["r","지하철에서 케이팝을 들어요. 가사가 재미있어요. 나비 씨는 어떤 음악을 들어요?"],["r","영화를 보고 싶어요."],["r","친구하고 영화를 보고 싶어요."],["r","친구하고 영화를 보고 싶어요. 요즘 재미있는 영화가 많아요. 나비 씨는 뭐 하고 싶어요?"],["r","홍대에 갈 거예요."],["r","지하철로 홍대에 갈 거예요."],["r","지하철로 홍대에 갈 거예요. 옷을 사고 싶어요. 나비 씨는 내일 뭐 할 거예요?"],["r","치킨을 먹고 싶어요."],["r","한강에서 치킨을 먹고 싶어요."],["r","한강에서 치킨을 먹고 싶어요. 배가 너무 고파요. 나비 씨는 뭐 먹고 싶어요?"],["r","세 시에 홍대역에서 만나요."],["r","세 시에 홍대역에서 만나요. 역 앞에 카페가 있어요. 세 시 괜찮아요?"],["r","지난주에 싱가포르에서 왔어요."],["r","지난주에 싱가포르에서 왔어요. 한국은 처음이에요. 나비 씨는 어디에서 왔어요?"],["r","회사에서 일해요."],["r","작은 회사에서 일해요."],["r","작은 회사에서 일해요. 일이 많지만 재미있어요. 나비 씨는 무슨 일을 해요?"],["r","한국 드라마를 좋아해서 배워요."],["r","한국 드라마를 좋아해서 배워요. 친구하고 한국어로 얘기하고 싶어요. 나비 씨는 드라마 좋아해요?"],["r","일주일 동안 있을 거예요."],["r","서울에 일주일 동안 있을 거예요."],["r","서울에 일주일 동안 있을 거예요. 부산에도 가고 싶어요. 부산은 어때요?"],["r","음식이 맛있어요."],["r","음식이 정말 맛있어요."],["r","음식이 정말 맛있어요. 특히 김치찌개가 좋아요. 나비 씨는 김치찌개 좋아해요?"],["r","지하철이 편해요."],["r","지하철이 아주 편해요."],["r","지하철이 아주 편해요. 어디나 빨리 갈 수 있어요. 나비 씨는 서울이 좋아요?"],["r","떡볶이를 먹을 수 있어요."],["r","조금 매운 떡볶이를 먹을 수 있어요."],["r","조금 매운 떡볶이를 먹을 수 있어요. 너무 매우면 물을 많이 마셔요. 나비 씨는 매운 음식 잘 먹어요?"],["r","날씨가 좋았어요."],["r","날씨가 매일 좋았어요."],["r","날씨가 매일 좋았어요. 사진을 많이 찍었어요. 나비 씨는 여행 좋아해요?"],["j","여기서 쭉 가서 두 번째 골목에서 오른쪽으로 가세요."],["o","죄송해요, 다시 한번 말씀해 주세요."],["j","두 번째 골목에서 오른쪽이요."],["o","조금만 천천히 말씀해 주세요."],["j","네. 두 번째, 골목, 오른쪽!"],["o","아, 오른쪽이요?"],["j","네, 맞아요! 한국어 잘하시네요."],["o","아니에요. 아직 배우고 있어요."],["t","어느 나라에서 왔어요?"],["o","싱가포르에서 왔어요."],["t","몇 살이에요?"],["o","스물여덟 살이에요."],["t","무슨 일 해요?"],["o","회사에서 일해요."],["t","한국에는 왜 왔어요?"],["o","여행 왔어요. 한국 음식을 좋아해요."],["t","하하, 한국에 잘 왔어요!"],["o","교통카드 충전해 주세요."],["p","얼마 충전해 드릴까요?"],["o","만 원이요."],["p","충전은 현금만 돼요."],["o","네, 여기 있어요."],["p","카드를 여기에 올려 주세요."],["o","다 됐어요?"],["p","네, 다 됐어요!"],["b","네, 할머니 치킨입니다."],["o","한강 공원에 배달 돼요?"],["b","네, 돼요. 뭐 드릴까요?"],["o","프라이드 반, 양념 반 주세요."],["b","삼십 분쯤 걸려요."],["o","네. 카드로 계산할게요."],["b","도착하면 전화할게요!"],["r","찾으시는 거 있으세요?"],["o","선크림 찾고 있어요."],["r","피부가 어떠세요?"],["o","좀 건조해요."],["r","그럼 이거 써 보세요. 촉촉해요."],["o","테스트해 봐도 돼요?"],["r","네, 여기 테스터 있어요."],["o","좋네요! 두 개 주세요. 세금 환급도 돼요?"],["r","네, 여권 보여 주세요."],["o","이거 교환하고 싶어요."],["p","무슨 문제가 있으세요?"],["o","사이즈가 안 맞아요. 작아요."],["p","영수증 있으세요?"],["p","죄송해요. 큰 사이즈는 다 팔렸어요."],["o","그럼 환불해 주세요."],["p","네, 카드 주세요."],["r","머리 어떻게 해 드릴까요?"],["o","조금만 잘라 주세요."],["r","이 정도요?"],["o","네. 앞머리는 자르지 마세요."],["r","샴푸도 해 드릴까요?"],["o","네, 부탁해요."],["r","다 됐어요. 마음에 드세요?"],["o","네, 정말 마음에 들어요!"],["c","어떻게 오셨어요?"],["o","목이 아프고 열이 나요."],["c","기침도 하세요?"],["o","네, 조금 해요."],["c","입을 크게 벌려 보세요. 감기네요."],["o","저는 땅콩 알레르기가 있어요."],["c","네, 알겠어요. 처방전 드릴게요. 약국에 가세요."],["o","이거 싱가포르로 보내고 싶어요."],["j","안에 뭐가 있어요?"],["o","옷하고 과자예요."],["j","비행기로 보낼까요, 배로 보낼까요?"],["o","비행기로 보내 주세요. 얼마나 걸려요?"],["j","일주일쯤 걸려요. 여기에 주소를 써 주세요."],["o","네, 알겠어요."],["c","우리 노래방 갈래요?"],["o","좋아요! 그런데 저는 노래를 잘 못해요."],["c","괜찮아요! 무슨 노래 부를래요?"],["o","케이팝 부르고 싶어요. 같이 불러요!"],["c","좋아요! 한 시간 할까요?"],["o","네, 한 시간만 해요."],["c","와, 노래 잘하는데요?"],["o","아니에요. 한 곡 더 할까요?"],["c","어서 오세요! 뭐 드릴까요?"],["c","안녕하세요! 날씨가 정말 좋네요."],["c","어서 와요! 배고파요?"],["c","어서 오세요. 예약하셨어요?"],["c","도와드릴까요?"],["c","어서 오세요. 어디가 아프세요?"],["c","어서 오세요! 천천히 보세요."],["c","여보세요, 할머니 식당입니다."],["c","내일 뭐 해요?"],["c","무슨 일이세요?"],["c","네, 어디 가세요?"],["c","안녕하세요! 어느 나라에서 왔어요?"],["c","어서 오세요! 뭐 도와드릴까요?"],["c","네, 치킨집입니다. 주문하시겠어요?"],["c","찾으시는 거 있으세요?"],["c","네, 무엇을 도와드릴까요?"],["c","안녕하세요! 머리 어떻게 해 드릴까요?"],["c","안녕하세요. 어떻게 오셨어요?"],["c","어서 오세요. 뭐 보내실 거예요?"],["c","우리 뭐 부를까요?"],["r","저는 부산에 살아요."],["r","주말에 운동해요."],["r","저는 한국어를 배워요."],["r","저는 학생이 아니에요."],["r","저는 가수가 아니에요."],["r","이거 제 가방이 아니에요."],["r","오늘은 월요일이 아니에요."],["r","저도 커피를 좋아해요."],["r","차도 좋아해요."],["r","일요일에도 가요."],["r","제 친구도 간호사예요."],["r","제 이름은 미나예요."],["r","민지 씨의 취미는 뭐예요?"],["r","친구의 사진이에요."],["r","제 고향은 제주도예요."],["r","저는 학생이 아니에요. 요리사예요."],["r","제 취미는 사진이에요."],["r","저도 운동을 좋아해요."],["r","매일 한국어를 배워요."],["r","제 고향은 서울이 아니에요. 지금 서울에 살아요."],["r","아홉 시부터 일해요."],["r","수업은 세 시까지예요."],["r","월요일부터 금요일까지 일해요."],["r","여기에서 명동까지 어떻게 가요?"],["r","샤워를 하고 출근해요."],["r","싸고 맛있어요."],["r","밥을 먹고 약을 먹었어요."],["r","커피도 맛있고요."],["r","자기 전에 물을 마셔요."],["r","먹기 전에 손을 씻어요."],["r","퇴근한 후에 산책해요."],["r","밥을 먹은 후에 약을 먹어요."],["r","물만 주세요."],["r","아침에만 커피를 마셔요."],["r","십 분만 기다려 주세요."],["r","일요일에만 쉬어요."],["r","아홉 시부터 여섯 시까지 일해요."],["r","출근하기 전에 음악을 들어요."],["r","저녁을 먹고 숙제를 해요."],["r","수업이 끝난 후에 운동해요."],["r","주말에만 요리해요."],["r","시장에서 먹을까요?"],["r","여기에 앉을까요?"],["r","영화 보러 가요."],["r","저녁 먹으러 갈까요?"],["r","한국어를 배우러 왔어요."],["r","명동에 쇼핑하러 가요."],["r","오늘은 못 가요."],["r","어제 잠을 못 잤어요."],["r","수영을 못해요."],["r","많이 먹지 못했어요."],["r","친구랑 영화를 봤어요."],["r","선생님이랑 이야기했어요."],["r","월요일과 목요일에 만나요."],["r","커피와 케이크를 주문했어요."],["r","토요일에 영화 보러 갈까요?"],["r","내일은 못 가요. 약속이 있어요."],["r","어디에서 만날까요?"],["r","친구랑 쇼핑하러 갔어요."],["r","매운 음식을 못 먹어요. 국수 먹을까요?"],["r","제주도에 갈 거예요."],["r","집에서 먹을 거예요."],["r","삼 일 동안 있을 거예요."],["r","내일은 추울 거예요."],["r","기차를 타려고 해요."],["r","주말에 쉬려고 해요."],["r","여행을 가려고 돈을 모았어요."],["r","사진을 찍으려고 해요."],["r","비가 오니까 택시 타요."],["r","늦었으니까 집에 가요."],["r","머니까 버스를 타세요."],["r","시간이 있으니까 천천히 가요."],["r","맛있겠어요!"],["r","피곤하겠어요."],["r","내일 전화하겠습니다."],["r","내일은 비가 오겠습니다."],["r","토요일에 부산에 갈 거예요."],["r","바다를 보고 생선을 먹으려고 해요."],["r","추우니까 내일 가요."],["r","경치가 예쁘겠어요!"],["r","사람이 많으니까 예약할 거예요."],["r","친구한테 선물을 줬어요."],["r","동생한테 전화할 거예요."],["r","친구에게 편지를 썼어요."],["r","부모님께 꽃을 드렸어요."],["r","이게 그거보다 싸요."],["r","버스가 택시보다 싸요."],["r","커피보다 차를 더 좋아해요."],["r","오늘이 어제보다 더 추워요."],["r","할머니께서 집에 계세요."],["r","아버지는 선생님이세요."],["r","할아버지께서 책을 읽으세요."],["r","어머니는 은행에서 일하세요."],["r","선물을 찾고 있어요."],["r","지금 뭐 하고 있어요?"],["r","아이가 자고 있어요."],["r","한국어를 배우고 있어요."],["r","부모님 선물을 찾고 있어요."],["r","동생한테 장갑을 줬어요."],["r","이게 그거보다 예뻐요."],["r","할머니께서 부산에 사세요."],["r","할머니께서 커피보다 차를 더 좋아하세요."],["r","기차가 출발합니다."],["r","화장실은 왼쪽에 있습니다."],["r","표가 있습니까?"],["r","저는 학생입니다."],["r","안으로 들어오십시오."],["r","여기에 앉으십시오."],["r","잠시만 기다리십시오."],["r","사진을 찍지 마십시오."],["r","이제 출발합시다."],["r","같이 먹읍시다."],["r","십 분만 쉽시다."],["r","세 시에 여기에서 만납시다."],["r","여기에서 멀지 않아요."],["r","고기를 먹지 않아요."],["r","별로 비싸지 않습니다."],["r","어제는 비가 오지 않았어요."],["r","저는 관광객입니다."],["r","엘리베이터가 어디에 있습니까?"],["r","멀지 않습니다. 걸어서 갑시다."],["r","여기에서 기다리십시오."],["c","취미가 뭐예요?"],["c","이 사람은 가수예요?"],["r","몇 시까지 일해요?"],["r","밥을 먹기 전에 뭐 해요?"],["c","같이 저녁 먹으러 갈까요?"],["c","왜 파티에 못 왔어요?"],["t","이번 휴가에 뭐 할 거예요?"],["t","밖에 비가 많이 와요."],["p","지금 뭐 하고 있어요?"],["p","누구한테 선물할 거예요?"],["j","잠시 후 열차가 도착합니다. 뒤로 물러나 주십시오."],["j","안내 말씀 드립니다. 오늘은 여섯 시에 문을 닫습니다."],["c","처음 오셨어요? 저는 나비예요."],["o","네, 반가워요. 나비 씨는 학생이에요?"],["c","아니요, 학생이 아니에요. 카페에서 일해요."],["o","저도 커피를 좋아해요! 매일 마셔요."],["c","그래요? 취미가 뭐예요?"],["o","제 취미는 사진이에요. 주말에 사진을 찍어요."],["c","저도요! 그럼 다음에 같이 찍어요."],["o","좋아요! 다음 주에도 와요?"],["r","요즘 바빠요?"],["o","네, 월요일부터 금요일까지 일해요."],["r","몇 시부터 몇 시까지 일해요?"],["o","아홉 시부터 여섯 시까지요."],["r","퇴근한 후에 뭐 해요?"],["o","운동을 하고 저녁을 먹어요."],["r","커피는 매일 마셔요?"],["o","네, 그런데 아침에만 마셔요. 자기 전에는 차를 마셔요."],["c","토요일에 영화 보러 갈까요?"],["o","미안해요. 토요일에는 못 가요. 친구랑 약속이 있어요."],["c","그럼 일요일은 어때요?"],["o","일요일은 좋아요! 몇 시에 만날까요?"],["c","두 시에 영화관 앞에서 만나요."],["o","네. 영화 보고 저녁 먹으러 갈까요?"],["c","좋아요! 매운 음식 어때요?"],["o","저는 매운 음식을 못 먹어요. 국수 먹을까요?"],["t","이번 휴가에 어디 가세요?"],["o","제주도에 갈 거예요."],["t","와, 좋으시겠어요! 거기서 뭐 하실 거예요?"],["o","바다도 보고 산에도 가려고 해요."],["t","사람이 많으니까 숙소를 먼저 예약하세요."],["o","네, 오늘 예약하려고 해요."],["t","바람이 많이 부니까 따뜻한 옷도 가져가세요."],["o","감사합니다. 사진을 많이 찍을 거예요!"],["p","어서 오세요. 뭐 찾고 계세요?"],["o","할머니 선물을 찾고 있어요."],["p","할머니께서 꽃을 좋아하세요?"],["o","네, 그런데 꽃보다 따뜻한 옷을 더 좋아하세요."],["p","그럼 이 장갑은 어떠세요? 저것보다 따뜻해요."],["o","예쁘네요. 할머니께 드릴 거예요. 포장해 주세요."],["p","네. 할머니께서 좋아하시겠어요!"],["o","동생한테도 하나 줄 거예요. 두 개 주세요."],["j","안녕하십니까? 궁궐 투어에 오신 것을 환영합니다."],["o","안녕하세요. 사진을 찍어도 돼요?"],["j","네, 밖에서는 괜찮습니다. 안에서는 찍지 마십시오."],["o","알겠습니다. 많이 걸어요?"],["j","멀지 않습니다. 한 시간쯤 걸립니다."],["o","좋아요. 화장실이 어디에 있습니까?"],["j","저 문 옆에 있습니다. 십 분 후에 출발합시다."],["o","네, 금방 오겠습니다!"],["c","안녕하세요! 여기 처음이에요?"],["c","요즘 바빠요?"],["c","주말에 뭐 할까요?"],["c","여행 오셨어요? 이제 어디 가실 거예요?"],["c","어서 오세요. 누구 선물 찾으세요?"],["c","안녕하십니까? 질문 있으십니까?"],["r","나라"],["r","직업"],["r","취미"],["r","요리사"],["r","간호사"],["r","가수"],["r","운동"],["r","사진"],["r","외국인"],["r","고향"],["r","수업"],["r","숙제"],["r","회의"],["r","샤워"],["r","청소"],["r","빨래"],["r","출근"],["r","퇴근"],["r","산책"],["r","약"],["r","약속"],["r","영화"],["r","표"],["r","콘서트"],["r","전시회"],["r","쇼핑"],["r","노래"],["r","축구"],["r","공연"],["r","파티"],["r","생일"],["r","계획"],["r","휴가"],["r","산"],["r","섬"],["r","숙소"],["r","예약"],["r","짐"],["r","지도"],["r","여권"],["r","기념품"],["r","경치"],["r","할머니"],["r","할아버지"],["r","부모님"],["r","동생"],["r","언니"],["r","형"],["r","편지"],["r","목걸이"],["r","장갑"],["r","포장"],["r","안내"],["r","문"],["r","출발"],["r","도착"],["r","사용"],["r","주의"],["r","관광객"],["r","계단"],["r","엘리베이터"],["r","입장"],["r","삼계탕을 먹어 봤어요."],["r","한번 입어 보세요."],["r","부산에 가 봤어요."],["r","한복을 입어 보고 싶어요."],["r","온천에 간 적이 있어요."],["r","낚시를 한 적이 없어요."],["r","이 책을 읽은 적이 있어요."],["r","축제에 가 본 적이 있어요?"],["r","시간이 있을 때 책을 읽어요."],["r","심심할 때 영화를 봐요."],["r","한국에 갔을 때 축제를 봤어요."],["r","길을 건널 때 조심하세요."],["r","한국어를 배운 지 일 년 됐어요."],["r","한국에 온 지 한 달 됐어요."],["r","밥을 먹은 지 오래됐어요."],["r","여기에서 일한 지 얼마나 됐어요?"],["r","불고기를 먹어 봤어요."],["r","제주도에 간 적이 없어요."],["r","시간이 있을 때 음악을 들어요."],["r","한국에 온 지 일주일 됐어요."],["r","이거 한번 먹어 보세요."],["r","정말 예쁘네요!"],["r","한국어 잘하시네요!"],["r","오늘 춥네요!"],["r","아, 여기에서 일하는군요."],["r","좋아하는 색이 뭐예요?"],["r","어제 산 옷이에요."],["r","저기 있는 거 보여 주세요."],["r","내일 입을 옷을 사요."],["r","맛있어 보여요."],["r","오늘 피곤해 보여요."],["r","더 젊어 보여요."],["r","그 옷이 편해 보여요."],["r","저는 이거 살래요."],["r","뭐 마실래요?"],["r","저는 안 갈래요."],["r","여기에 앉을래요?"],["r","좋아하는 음식이 뭐예요?"],["r","싸네요! 이거 살래요."],["r","그거 맛있어 보여요."],["r","어제 산 반지예요."],["r","뭐 먹을래요?"],["r","여기 앉아도 돼요?"],["r","사진 찍어도 돼요?"],["r","이거 먹어도 돼요?"],["r","지금 들어가도 돼요."],["r","여기서 담배를 피우면 안 돼요."],["r","여기에 주차하면 안 돼요."],["r","크게 말하면 안 돼요."],["r","이 물은 마시면 안 돼요."],["r","걱정하지 마세요."],["r","만지지 마세요."],["r","여기에 쓰레기를 버리지 마세요."],["r","늦지 마세요."],["r","여기에 쓰면 돼요."],["r","이 버스를 타면 돼요."],["r","세 시까지 오면 돼요."],["r","어떻게 하면 돼요?"],["r","여기서 사진 찍어도 돼요?"],["r","여기에 쓰레기를 버리면 안 돼요."],["r","걱정하지 마세요. 이 버스를 타면 돼요."],["r","와이파이를 써도 돼요?"],["r","몇 시까지 오면 돼요?"],["r","열이 있기 때문에 쉬어야 돼요."],["r","바쁘기 때문에 못 가요."],["r","감기 때문에 못 잤어요."],["r","비가 왔기 때문에 안 갔어요."],["r","약을 먹었는데 아직 아파요."],["r","머리가 아픈데 약 있어요?"],["r","저는 관광객인데 병원이 어디예요?"],["r","열은 없는데 목이 아파요."],["r","감기에 걸린 것 같아요."],["r","비가 올 것 같아요."],["r","밖에 비가 오는 것 같아요."],["r","이게 더 좋은 것 같아요."],["r","날씨가 추워졌어요."],["r","많이 좋아졌어요."],["r","얼굴이 빨개졌어요."],["r","한국어가 재미있어졌어요."],["r","배가 아픈데 약 있어요?"],["r","스트레스 때문에 못 잤어요."],["r","눈이 올 것 같아요."],["r","음악을 들으면서 운동해요."],["r","커피를 마시면서 이야기해요."],["r","밥을 먹으면서 드라마를 봐요."],["r","운전하면서 문자를 보내지 마세요."],["r","책을 읽거나 영화를 봐요."],["r","주말에는 쉬거나 친구를 만나요."],["r","커피나 차 주세요."],["r","지하철이나 버스를 타세요."],["r","영화를 보다가 잤어요."],["r","집에 가다가 친구를 만났어요."],["r","요리하다가 손을 다쳤어요."],["r","쭉 가다가 오른쪽으로 가세요."],["r","제가 요리하는 동안 쉬세요."],["r","비행기를 기다리는 동안 책을 읽었어요."],["r","아이가 자는 동안 청소했어요."],["r","일주일 동안 여행했어요."],["r","일하면서 커피를 마셔요."],["r","주말에는 쉬거나 게임을 해요."],["r","드라마를 보다가 잤어요."],["r","제가 청소하는 동안 쉬세요."],["r","차나 주스 주세요."],["r","저는 요리하는 것을 좋아해요."],["r","한국어를 배우는 게 재미있어요."],["r","사진 찍는 걸 좋아해요."],["r","제 취미는 그림을 그리는 거예요."],["r","이 단어는 외우기 어려워요."],["r","여기는 찾기 쉬워요."],["r","피아노를 배우기 시작했어요."],["r","아침에 일어나기 싫어요."],["r","수영할 줄 알아요."],["r","한글을 읽을 줄 알아요."],["r","저는 운전할 줄 몰라요."],["r","김치 만들 줄 알아요?"],["r","날마다 연습해요."],["r","주말마다 등산해요."],["r","사람마다 달라요."],["r","한 시간마다 버스가 와요."],["r","저는 노래하는 걸 좋아해요."],["r","피아노를 칠 줄 알아요."],["r","주말마다 태권도를 배워요."],["r","이 단어는 읽기 어려워요."],["r","기타를 배우기 시작했어요."],["r","한국에 가기로 했어요."],["r","내일 친구를 만나기로 했어요."],["r","담배를 안 피우기로 했어요."],["r","우리 여섯 시에 출발하기로 해요."],["r","서울에서 살게 됐어요."],["r","김치를 좋아하게 됐어요."],["r","친구 때문에 한국어를 배우게 됐어요."],["r","일찍 떠나게 됐어요."],["r","명동에 가려면 어떻게 해야 돼요?"],["r","표를 사려면 일찍 가야 돼요."],["r","한국 회사에 취직하려면 한국어를 잘해야 돼요."],["r","사진을 찍으려면 저기로 가세요."],["r","내일 날씨가 좋으면 좋겠어요."],["r","시험을 잘 봤으면 좋겠어요."],["r","친구가 빨리 나으면 좋겠어요."],["r","방이 더 컸으면 좋겠어요."],["r","내년에 한국에 가기로 했어요."],["r","서울역에 가려면 어떻게 해야 돼요?"],["r","한국 음식을 좋아하게 됐어요."],["r","시험이 쉬우면 좋겠어요."],["r","우리 여섯 시에 만나기로 했어요."],["r","한국 사람처럼 말하고 싶어요."],["r","배우처럼 멋있어요."],["r","아이같이 웃어요."],["r","오늘은 여름처럼 더워요."],["r","만 원밖에 없어요."],["r","한국어를 조금밖에 못해요."],["r","한 개밖에 안 남았어요."],["r","물밖에 안 마셔요."],["r","커피를 다섯 잔이나 마셨어요."],["r","두 시간이나 기다렸어요."],["r","고양이가 네 마리나 있어요."],["r","벌써 세 번이나 봤어요."],["r","오늘 덥죠?"],["r","이 집 맛있죠?"],["r","한국 분이시죠?"],["r","우리 전에 만났죠?"],["r","오늘은 겨울처럼 추워요."],["r","오천 원밖에 없어요."],["r","커피를 세 잔이나 마셨어요."],["r","정말 맛있죠?"],["r","세 시간밖에 못 잤어요."],["r","나 지금 집에 가."],["r","뭐 해?"],["r","어제 영화 봤어."],["r","나도 좋아."],["r","내 친구야."],["r","오늘 내 생일이야."],["r","그거 아니야."],["r","이거 뭐야?"],["r","같이 가자."],["r","밥 먹자."],["r","내일 만나자."],["r","오늘은 나가지 말자."],["r","잠깐만 기다려."],["r","사진 좀 찍어 줘."],["r","걱정하지 마."],["r","응, 알았어."],["r","지금 뭐 해?"],["r","같이 저녁 먹으러 가자."],["r","내 동생이야."],["r","어제 부산에 갔어. 정말 재미있었어."],["c","한복을 입어 본 적이 있어요?"],["c","한국에 온 지 얼마나 됐어요?"],["p","이 원피스 어떠세요?"],["p","뭐 마실래요?"],["j","여기 앉아도 돼요?"],["j","박물관 안에서는 음식을 드시면 안 됩니다. 일 층 카페를 이용해 주십시오."],["p","왜 어제 안 왔어요?"],["p","밖에 비가 와요?"],["r","왜 손을 다쳤어요?"],["c","수영할 줄 알아요?"],["c","얼마나 자주 운동해요?"],["b","이번 휴가에 뭐 하기로 했어요?"],["b","서울역에 가려면 어떻게 해야 돼요?"],["j","오늘 정말 덥죠?"],["j","한국어 잘하시네요!"],["c","뭐 먹을래?"],["c","내일 시간 있어?"],["c","낚시를 해 본 적이 있어요?"],["o","아니요, 한 적이 없어요. 나비 씨는 자주 해요?"],["c","네, 심심할 때 한강에서 해요."],["o","재미있겠어요. 저도 해 보고 싶어요."],["o","한 달 됐어요. 지난주에 한복도 입어 봤어요."],["c","와, 사진 찍었어요?"],["o","네, 경복궁에 갔을 때 많이 찍었어요."],["p","어떤 옷을 찾으세요?"],["o","여행 갈 때 입을 원피스를 찾고 있어요."],["p","이거 어떠세요? 요즘 제일 인기 있는 디자인이에요."],["o","와, 예쁘네요! 그런데 조금 작아 보여요."],["p","그럼 큰 사이즈로 드릴게요. 탈의실은 저쪽이에요."],["o","감사합니다. 정말 편하네요!"],["p","잘 어울리시네요! 색도 예쁘죠?"],["o","네, 이거 살래요."],["j","여기 열쇠예요. 궁금한 거 있으세요?"],["o","네, 방에서 음식을 먹어도 돼요?"],["j","방에서는 먹으면 안 돼요. 일 층에서 드시면 돼요."],["o","알겠어요. 와이파이 비밀번호는 뭐예요?"],["j","열쇠에 있어요. 걱정하지 마세요."],["o","아침은 몇 시까지 오면 돼요?"],["j","열 시까지 오시면 돼요. 밤에는 크게 말하지 마세요."],["o","네. 친구가 와도 돼요?"],["p","어디가 아프세요?"],["o","열은 없는데 목이 아파요. 감기에 걸린 것 같아요."],["p","언제부터 아프셨어요?"],["o","어제부터요. 날씨가 갑자기 추워졌어요."],["p","이 약은 하루에 세 번 드세요."],["o","먹으면 졸려요? 운전해야 되는데요."],["p","네, 졸리기 때문에 운전하면 안 돼요."],["o","그럼 다른 약이 좋을 것 같아요."],["r","어제 뭐 했어요?"],["o","집에서 청소하다가 잤어요."],["r","피곤했군요! 저는 음악을 들으면서 빵을 만들었어요."],["o","와, 저는 주말에 보통 친구를 만나거나 게임을 해요."],["r","그럼 다음 주말에 카페에 오세요. 커피 마시면서 이야기해요."],["o","좋아요! 빵이나 케이크도 먹고 싶어요."],["r","제가 빵을 만드는 동안 케이크를 드세요."],["o","하하, 제가 도와 드릴게요!"],["c","쉬는 날에 뭐 하는 걸 좋아해요?"],["o","저는 기타 치는 걸 좋아해요."],["c","와, 저는 기타를 칠 줄 몰라요."],["o","배우기 쉬워요. 저는 날마다 연습해요."],["c","저는 주말마다 춤을 배워요."],["o","재미있겠어요! 어렵지 않아요?"],["c","처음에는 외우기 어려웠는데 지금은 괜찮아요."],["o","그럼 우리 같이 공연할까요?"],["b","요즘 어떻게 지내요?"],["o","저 한국에서 일하게 됐어요!"],["b","정말요? 축하해요! 언제부터 일해요?"],["o","다음 달부터 일하기로 했어요. 이사도 해야 돼요."],["b","좋은 집을 구하려면 빨리 찾아야 돼요."],["o","네, 회사에서 가까우면 좋겠어요."],["b","우리 식당 근처는 어때요? 조용하고 싸요."],["o","좋아요! 그럼 날마다 여기서 먹게 될 것 같아요."],["j","새로 이사 오셨죠?"],["o","네, 지난주에 왔어요. 이 동네 정말 조용하네요."],["j","그렇죠? 저는 여기에서 십 년이나 살았어요."],["o","와! 그럼 맛있는 식당도 아시죠?"],["j","저 골목 식당이 좋아요. 할머니가 엄마처럼 잘해 주세요."],["o","꼭 가 볼게요. 비싸지 않죠?"],["j","네, 팔천 원밖에 안 해요."],["o","정말 싸네요! 같이 가실래요?"],["c","우리 동갑이죠? 말 놓을까요?"],["o","네, 좋아요! 아니, 응, 좋아!"],["c","하하, 잘하네! 지금 뭐 해?"],["o","그냥 쉬고 있어. 너는?"],["c","나는 심심해. 치킨 먹으러 가자!"],["o","응, 좋아! 어디서 만날까?"],["c","한강에서 만나자. 늦지 마!"],["o","알았어. 이따 봐!"],["c","한국에서 뭐 해 봤어요?"],["c","어서 오세요! 어떤 옷 찾으세요?"],["c","어서 오세요! 방은 이 층이에요. 궁금한 거 있으세요?"],["c","이번 주말에 뭐 했어요?"],["c","안녕하세요! 뭐 하는 걸 좋아해요?"],["c","요즘 어떻게 지내요? 새 소식 있어요?"],["c","새로 이사 오셨죠? 반가워요!"],["c","우리 이제 반말하자! 지금 뭐 해?"],["r","경험"],["r","처음"],["r","한복"],["r","낚시"],["r","등산"],["r","온천"],["r","축제"],["r","유학"],["r","외국"],["r","지난주"],["r","작년"],["r","추억"],["r","디자인"],["r","원피스"],["r","거울"],["r","반지"],["r","귀걸이"],["r","향수"],["r","인기"],["r","세일"],["r","교환"],["r","환불"],["r","주머니"],["r","탈의실"],["r","규칙"],["r","주차"],["r","담배"],["r","음료수"],["r","쓰레기"],["r","반려동물"],["r","자리"],["r","도서관"],["r","비밀번호"],["r","와이파이"],["r","열쇠"],["r","소리"],["r","증상"],["r","열"],["r","콧물"],["r","알레르기"],["r","주사"],["r","스트레스"],["r","잠"],["r","건강"],["r","이유"],["r","문제"],["r","음악"],["r","라디오"],["r","전화"],["r","문자"],["r","드라마"],["r","뉴스"],["r","간식"],["r","설거지"],["r","준비"],["r","게임"],["r","낮잠"],["r","운전"],["r","수영"],["r","피아노"],["r","기타"],["r","그림"],["r","춤"],["r","태권도"],["r","연습"],["r","선수"],["r","대회"],["r","동호회"],["r","발음"],["r","단어"],["r","결정"],["r","이사"],["r","졸업"],["r","취직"],["r","시험"],["r","공부"],["r","꿈"],["r","미래"],["r","결혼"],["r","목표"],["r","방법"],["r","신청"],["r","동네"],["r","이웃"],["r","소문"],["r","골목"],["r","단골"],["r","배우"],["r","물건"],["r","값"],["r","장소"],["r","고양이"],["r","강아지"],["r","반말"],["r","존댓말"],["r","나"],["r","너"],["r","우리"],["r","나이"],["r","동갑"],["r","선배"],["r","후배"],["r","사이"],["r","농담"],["r","비밀"],["r","오빠"],["r","오빠는 서울에 살아요."],["r","누나"],["r","누나가 요리를 잘해요."],["r","여동생"],["r","여동생이 두 명 있어요."],["r","남동생"],["r","남동생은 학생이에요."],["r","아들"],["r","아들이 다섯 살이에요."],["r","딸"],["r","딸하고 여행 왔어요."],["r","부부"],["r","두 사람은 부부예요."],["r","이모"],["r","이모가 용돈을 줬어요."],["r","삼촌"],["r","삼촌은 부산에 있어요."],["r","아저씨"],["r","아저씨가 길을 알려 줬어요."],["r","아주머니"],["r","옆집 아주머니는 친절해요."],["r","어른"],["r","어른 두 명, 아이 한 명이요."],["r","경찰관"],["r","경찰관에게 물어보세요."],["r","기자"],["r","제 친구는 기자예요."],["r","기사님"],["r","기사님, 여기서 내려 주세요."],["r","변호사"],["r","언니는 변호사예요."],["r","화가"],["r","이 그림의 화가가 누구예요?"],["r","미용사"],["r","미용사가 머리를 잘라 줬어요."],["r","직원"],["r","직원을 불러 주세요."],["r","사장님"],["r","사장님, 여기 물 좀 주세요."],["r","군인"],["r","오빠는 지금 군인이에요."],["r","작가"],["r","이 책의 작가를 좋아해요."],["r","회사원"],["r","저는 회사원이에요."],["r","대학생"],["r","동생은 대학생이에요."],["r","친절해요"],["r","직원이 아주 친절해요."],["r","똑똑해요"],["r","우리 딸은 똑똑해요."],["r","착해요"],["r","제 동생은 정말 착해요."],["r","조용해요"],["r","이 카페는 조용해요."],["r","재미없어요"],["r","이 영화는 재미없어요."],["r","멋있어요"],["r","그 배우는 멋있어요."],["r","귀여워요"],["r","강아지가 너무 귀여워요."],["r","부지런해요"],["r","엄마는 부지런해요."],["r","게을러요"],["r","저는 주말에 게을러요."],["r","키가 커요"],["r","형은 키가 커요."],["r","날씬해요"],["r","언니는 날씬해요."],["r","젊어요"],["r","사장님이 젊어요."],["r","기뻐요"],["r","선물을 받아서 기뻐요."],["r","걱정돼요"],["r","시험이 걱정돼요."],["r","외로워요"],["r","혼자 살아서 외로워요."],["r","부끄러워요"],["r","노래하는 게 부끄러워요."],["r","답답해요"],["r","말을 못 해서 답답해요."],["r","궁금해요"],["r","이 음식 이름이 궁금해요."],["r","즐거워요"],["r","여행이 정말 즐거워요."],["r","부러워요"],["r","한국에 사는 친구가 부러워요."],["r","기분이 좋아요"],["r","날씨가 좋아서 기분이 좋아요."],["r","그리워요"],["r","고향이 그리워요."],["r","짜증 나요"],["r","너무 시끄러워서 짜증 나요."],["r","힘들어요"],["r","계단이 많아서 힘들어요."],["r","초대"],["r","초대해 주셔서 감사합니다."],["r","인사"],["r","선생님께 인사했어요."],["r","소개"],["r","친구를 소개할게요."],["r","연락"],["r","나중에 연락 주세요."],["r","모임"],["r","토요일에 모임이 있어요."],["r","데이트"],["r","오늘 저녁에 데이트해요."],["r","결혼식"],["r","친구 결혼식에 가요."],["r","집들이"],["r","집들이에 뭐 사 갈까요?"],["r","주소"],["r","호텔 주소가 뭐예요?"],["r","전화번호"],["r","식당 전화번호 알아요?"],["r","이야기"],["r","재미있는 이야기를 들었어요."],["r","축하"],["r","졸업 축하해요!"],["r","집"],["r","집이 어디예요?"],["r","제 방은 작아요."],["r","부엌"],["r","엄마는 부엌에 있어요."],["r","거실"],["r","거실에서 텔레비전을 봐요."],["r","침실"],["r","침실이 두 개예요."],["r","욕실"],["r","욕실이 깨끗해요."],["r","창문"],["r","창문 좀 열어 주세요."],["r","벽"],["r","벽에 그림이 있어요."],["r","바닥"],["r","바닥이 따뜻해요."],["r","아파트"],["r","저는 아파트에 살아요."],["r","층"],["r","몇 층이에요?"],["r","마당"],["r","마당에 나무가 있어요."],["r","책상"],["r","책이 책상 위에 있어요."],["r","의자"],["r","이 의자는 편해요."],["r","침대"],["r","침대에서 자고 싶어요."],["r","옷장"],["r","옷은 옷장에 있어요."],["r","냉장고"],["r","우유는 냉장고에 있어요."],["r","세탁기"],["r","세탁기를 써도 돼요?"],["r","텔레비전"],["r","밤에 텔레비전을 봐요."],["r","에어컨"],["r","에어컨 좀 켜 주세요."],["r","소파"],["r","고양이가 소파에서 자요."],["r","불"],["r","불 좀 꺼 주세요."],["r","이불"],["r","이불 하나 더 주세요."],["r","베개"],["r","베개가 너무 높아요."],["r","휴대폰"],["r","휴대폰을 잃어버렸어요."],["r","컴퓨터"],["r","컴퓨터로 일해요."],["r","시계"],["r","시계를 샀어요."],["r","신문"],["r","아빠는 신문을 읽어요."],["r","잡지"],["r","잡지에서 봤어요."],["r","볼펜"],["r","볼펜 좀 빌려주세요."],["r","연필"],["r","연필로 쓰세요."],["r","공책"],["r","공책에 단어를 써요."],["r","사전"],["r","사전을 찾아봤어요."],["r","가위"],["r","가위로 고기를 잘라요."],["r","칫솔"],["r","칫솔 있어요?"],["r","수건"],["r","수건 두 장 주세요."],["r","씻어요"],["r","손을 씻어요."],["r","닦아요"],["r","이를 닦아요."],["r","입어요"],["r","코트를 입어요."],["r","벗어요"],["r","신발을 벗어요."],["r","신어요"],["r","양말을 신어요."],["r","열어요"],["r","문을 열어요."],["r","닫아요"],["r","창문을 닫아요."],["r","켜요"],["r","불을 켜요."],["r","꺼요"],["r","에어컨을 꺼요."],["r","살아요"],["r","놀아요"],["r","친구하고 놀아요."],["r","사용해요"],["r","매일 컴퓨터를 사용해요."],["r","앉아요"],["r","창문 옆에 앉아요."],["r","서요"],["r","버스가 여기에 서요."],["r","누워요"],["r","침대에 누워요."],["r","뛰어요"],["r","늦어서 뛰어요."],["r","들어가요"],["r","식당에 들어가요."],["r","나가요"],["r","여덟 시에 집에서 나가요."],["r","나와요"],["r","친구가 역에서 나와요."],["r","올라가요"],["r","이 층으로 올라가요."],["r","내려가요"],["r","일 층으로 내려가요."],["r","돌아가요"],["r","내일 고향에 돌아가요."],["r","지나가요"],["r","버스가 시장 앞을 지나가요."],["r","넘어졌어요"],["r","계단에서 넘어졌어요."],["r","사과 세 개 주세요."],["r","복숭아"],["r","여름에는 복숭아가 맛있어요."],["r","수박"],["r","수박이 정말 커요."],["r","딸기 케이크를 먹었어요."],["r","포도가 달아요."],["r","바나나"],["r","아침에 바나나를 먹어요."],["r","귤"],["r","제주도는 귤이 유명해요."],["r","토마토"],["r","토마토 주스 있어요?"],["r","감자"],["r","감자를 넣으세요."],["r","양파"],["r","양파는 빼 주세요."],["r","당근"],["r","토끼는 당근을 좋아해요."],["r","마늘"],["r","한국 음식에는 마늘이 많아요."],["r","비빔밥"],["r","비빔밥 하나 주세요."],["r","불고기"],["r","불고기는 안 매워요."],["r","김밥"],["r","김밥 두 줄 주세요."],["r","떡볶이"],["r","떡볶이가 너무 매워요."],["r","냉면"],["r","더울 때 냉면을 먹어요."],["r","삼겹살"],["r","오늘 저녁에 삼겹살 먹을까요?"],["r","된장찌개"],["r","엄마가 된장찌개를 끓여요."],["r","김치찌개"],["r","저는 김치찌개 먹을래요."],["r","갈비"],["r","부모님은 갈비를 좋아하세요."],["r","삼계탕"],["r","여름에 삼계탕을 먹어요."],["r","밤에 라면을 먹었어요."],["r","죽"],["r","아플 때 죽을 먹어요."],["r","달아요"],["r","이 커피는 너무 달아요."],["r","짜요"],["r","국이 조금 짜요."],["r","시어요"],["r","이 김치는 시어요."],["r","싱거워요"],["r","국이 싱거워요."],["r","느끼해요"],["r","피자가 느끼해요."],["r","신선해요"],["r","시장 과일은 신선해요."],["r","부드러워요"],["r","케이크가 부드러워요."],["r","딱딱해요"],["r","빵이 딱딱해요."],["r","고소해요"],["r","참기름이 고소해요."],["r","시원해요"],["r","맥주가 시원해요."],["r","따뜻해요"],["r","차가 따뜻해요."],["r","진해요"],["r","이 커피는 진해요."],["r","식당"],["r","이 식당은 싸고 맛있어요."],["r","주문"],["r","주문할게요."],["r","메뉴"],["r","영어 메뉴 있어요?"],["r","계산"],["r","계산해 주세요."],["r","배달"],["r","호텔까지 배달 돼요?"],["r","영수증"],["r","영수증 필요하세요?"],["r","인분"],["r","삼겹살 이 인분 주세요."],["r","디저트"],["r","디저트 먹을까요?"],["r","아이스크림"],["r","날씨가 더워서 아이스크림을 샀어요."],["r","케이크"],["r","생일 케이크를 만들었어요."],["r","사탕"],["r","아이가 사탕을 먹어요."],["r","초콜릿"],["r","초콜릿을 선물했어요."],["r","만들어요"],["r","주말에 빵을 만들어요."],["r","끓여요"],["r","물을 끓여요."],["r","구워요"],["r","고기를 구워요."],["r","볶아요"],["r","채소를 볶아요."],["r","썰어요"],["r","양파를 썰어요."],["r","넣어요"],["r","커피에 설탕을 넣어요."],["r","섞어요"],["r","밥하고 고추장을 섞어요."],["r","시켜요"],["r","치킨을 시켜요."],["r","골라요"],["r","디저트를 골라요."],["r","나눠요"],["r","빵을 친구하고 나눠요."],["r","남겼어요"],["r","배불러서 밥을 남겼어요."],["r","준비해요"],["r","저녁을 준비해요."],["r","위"],["r","열쇠는 책상 위에 있어요."],["r","아래"],["r","고양이가 의자 아래에 있어요."],["r","앞"],["r","호텔 앞에서 만나요."],["r","뒤"],["r","은행 뒤에 있어요."],["r","옆"],["r","편의점 옆에 약국이 있어요."],["r","안"],["r","가방 안에 뭐 있어요?"],["r","밖"],["r","밖에 비가 와요."],["r","근처"],["r","이 근처에 병원 있어요?"],["r","가운데"],["r","공원 가운데에 나무가 있어요."],["r","건너편"],["r","약국은 건너편에 있어요."],["r","모퉁이"],["r","모퉁이에서 오른쪽으로 가세요."],["r","끝"],["r","이 길 끝에 있어요."],["r","택시 탈까요?"],["r","지하철이 제일 빨라요."],["r","고속버스"],["r","부산까지 고속버스로 가요."],["r","터미널"],["r","터미널이 어디예요?"],["r","이 번 출구로 나오세요."],["r","승강장"],["r","승강장에서 기다려요."],["r","호선"],["r","삼 호선을 타세요."],["r","좌석"],["r","창가 좌석으로 주세요."],["r","요금"],["r","택시 요금이 비싸요."],["r","교통"],["r","서울은 교통이 편리해요."],["r","길"],["r","길을 잃어버렸어요."],["r","노선도"],["r","지하철 노선도 있어요?"],["r","타요"],["r","매일 버스를 타요."],["r","내려요"],["r","다음 역에서 내려요."],["r","갈아타요"],["r","시청역에서 갈아타요."],["r","건너요"],["r","횡단보도를 건너요."],["r","출발해요"],["r","기차가 두 시에 출발해요."],["r","도착해요"],["r","비행기가 아침에 도착해요."],["r","돌아요"],["r","저기서 왼쪽으로 돌아요."],["r","걸려요"],["r","한 시간쯤 걸려요."],["r","막혀요"],["r","길이 많이 막혀요."],["r","잃어버렸어요"],["r","지갑을 잃어버렸어요."],["r","찾아요"],["r","화장실을 찾아요."],["r","구경해요"],["r","시장을 구경해요."],["r","미용실"],["r","미용실에서 머리를 잘랐어요."],["r","세탁소"],["r","코트를 세탁소에 맡겼어요."],["r","주차장"],["r","주차장이 넓어요."],["r","동물원"],["r","아이하고 동물원에 갔어요."],["r","놀이공원"],["r","놀이공원에 사람이 많아요."],["r","대사관"],["r","대사관에 전화했어요."],["r","교회"],["r","일요일에 교회에 가요."],["r","절"],["r","산에 오래된 절이 있어요."],["r","수영장"],["r","호텔에 수영장이 있어요?"],["r","노래방"],["r","찜질방"],["r","찜질방에서 잤어요."],["r","궁궐"],["r","서울에는 궁궐이 많아요."],["r","강"],["r","강 옆을 걸었어요."],["r","호수"],["r","호수가 정말 넓어요."],["r","오늘 하늘이 파래요."],["r","별"],["r","밤에 별을 봤어요."],["r","달"],["r","달이 밝아요."],["r","해"],["r","해가 일찍 떠요."],["r","공원에 나무가 많아요."],["r","숲"],["r","숲에서 산책했어요."],["r","동물"],["r","무슨 동물을 좋아해요?"],["r","새"],["r","새가 노래해요."],["r","해변"],["r","해변에서 사진을 찍었어요."],["r","공기"],["r","산은 공기가 좋아요."],["r","돈"],["r","돈이 조금밖에 없어요."],["r","현금"],["r","현금으로 계산할게요."],["r","신용카드"],["r","신용카드 돼요?"],["r","동전"],["r","동전이 필요해요."],["r","지폐"],["r","오만 원 지폐예요."],["r","통장"],["r","은행에서 통장을 만들었어요."],["r","가격"],["r","가격이 얼마예요?"],["r","학생 할인 있어요?"],["r","환전"],["r","공항에서 환전했어요."],["r","세금"],["r","세금을 돌려받았어요."],["r","쿠폰"],["r","이 쿠폰 쓸 수 있어요?"],["r","봉투"],["r","봉투 하나 주세요."],["r","티셔츠"],["r","티셔츠를 두 장 샀어요."],["r","셔츠"],["r","하얀 셔츠를 입었어요."],["r","코트"],["r","추워서 코트를 샀어요."],["r","스웨터"],["r","이 스웨터는 따뜻해요."],["r","청바지"],["r","청바지가 편해요."],["r","정장"],["r","면접 때 정장을 입어요."],["r","구두"],["r","구두를 신어서 발이 아파요."],["r","운동화"],["r","운동화를 신으세요."],["r","목도리"],["r","할머니께 목도리를 드렸어요."],["r","벨트"],["r","바지가 커서 벨트가 필요해요."],["r","넥타이"],["r","아빠 선물로 넥타이를 샀어요."],["r","잠옷"],["r","잠옷을 안 가져왔어요."],["r","빨간색"],["r","빨간색 치마를 샀어요."],["r","파란색"],["r","파란색 버스를 타세요."],["r","노란색"],["r","봄에는 노란색 꽃이 많아요."],["r","초록색"],["r","초록색 가방이 제 거예요."],["r","까만색"],["r","까만색 구두를 신었어요."],["r","하얀색"],["r","하얀색 티셔츠 있어요?"],["r","분홍색"],["r","딸이 분홍색을 좋아해요."],["r","보라색"],["r","보라색 포도가 달아요."],["r","갈색"],["r","강아지는 갈색이에요."],["r","회색"],["r","회색 코트를 입었어요."],["r","주황색"],["r","귤은 주황색이에요."],["r","하늘색"],["r","하늘색 셔츠가 어울려요."],["r","팔아요"],["r","여기서 우산 팔아요?"],["r","바꿔요"],["r","큰 사이즈로 바꿔요."],["r","보여 줘요"],["r","직원이 신발을 보여 줘요."],["r","어울려요"],["r","그 색이 잘 어울려요."],["r","맞아요"],["r","이 신발이 잘 맞아요."],["r","빌려요"],["r","한복을 빌려요."],["r","돌려줘요"],["r","친구에게 책을 돌려줘요."],["r","내요"],["r","제가 돈을 내요."],["r","깎아 줘요"],["r","시장에서는 가끔 깎아 줘요."],["r","필요해요"],["r","충전기가 필요해요."],["r","고장 났어요"],["r","에어컨이 고장 났어요."],["r","포장해요"],["r","선물을 포장해요."],["r","무거워요"],["r","짐이 너무 무거워요."],["r","가벼워요"],["r","이 노트북은 가벼워요."],["r","길어요"],["r","바지가 조금 길어요."],["r","짧아요"],["r","치마가 너무 짧아요."],["r","넓어요"],["r","방이 아주 넓어요."],["r","좁아요"],["r","이 골목은 좁아요."],["r","높아요"],["r","산이 정말 높아요."],["r","낮아요"],["r","책상이 낮아요."],["r","많아요"],["r","주말에는 사람이 많아요."],["r","적어요"],["r","평일에는 손님이 적어요."],["r","두꺼워요"],["r","이 책은 두꺼워요."],["r","얇아요"],["r","옷이 얇아요."],["r","편해요"],["r","이 운동화는 편해요."],["r","불편해요"],["r","의자가 불편해요."],["r","빨라요"],["r","기차가 버스보다 빨라요."],["r","느려요"],["r","와이파이가 느려요."],["r","복잡해요"],["r","지하철역이 복잡해요."],["r","간단해요"],["r","방법이 간단해요."],["r","새로워요"],["r","이 디자인은 새로워요."],["r","오래됐어요"],["r","이 건물은 오래됐어요."],["r","더러워요"],["r","신발이 더러워요."],["r","시끄러워요"],["r","밖이 너무 시끄러워요."],["r","안전해요"],["r","이 동네는 밤에도 안전해요."],["r","위험해요"],["r","여기서 수영하면 위험해요."],["r","같아요"],["r","우리는 나이가 같아요."],["r","달라요"],["r","이름은 같지만 맛이 달라요."],["r","비슷해요"],["r","두 단어가 비슷해요."],["r","특별해요"],["r","오늘은 특별해요."],["r","유명해요"],["r","이 식당은 냉면이 유명해요."],["r","중요해요"],["r","발음이 중요해요."],["r","이상해요"],["r","소리가 이상해요."],["r","충분해요"],["r","한 개면 충분해요."],["r","늦었어요"],["r","약속 시간에 늦었어요."],["r","일러요"],["r","아직 시간이 일러요."],["r","밝아요"],["r","방이 밝아요."],["r","어두워요"],["r","밤에는 길이 어두워요."],["r","교실"],["r","교실이 삼 층에 있어요."],["r","교과서"],["r","교과서를 안 가져왔어요."],["r","질문"],["r","질문 있어요?"],["r","대답"],["r","대답을 못 했어요."],["r","방학"],["r","방학 때 한국에 가요."],["r","학기"],["r","이번 학기는 바빠요."],["r","점수"],["r","시험 점수가 좋아요."],["r","대학교"],["r","대학교에서 한국어를 배웠어요."],["r","고등학교"],["r","고등학교 친구를 만났어요."],["r","전공"],["r","전공이 뭐예요?"],["r","칠판"],["r","선생님이 칠판에 써요."],["r","학원"],["r","저녁에 학원에 가요."],["r","배워요"],["r","한국어를 배워요."],["r","가르쳐요"],["r","영어를 가르쳐요."],["r","물어봐요"],["r","모르면 물어봐요."],["r","대답해요"],["r","학생이 크게 대답해요."],["r","외워요"],["r","하루에 단어를 열 개 외워요."],["r","연습해요"],["r","매일 발음을 연습해요."],["r","알아요"],["r","그 노래 알아요."],["r","잊어버렸어요"],["r","비밀번호를 잊어버렸어요."],["r","이해해요"],["r","조금 이해해요."],["r","틀렸어요"],["r","두 문제를 틀렸어요."],["r","생각해요"],["r","저도 그렇게 생각해요."],["r","설명해요"],["r","선생님이 쉽게 설명해요."],["r","사무실"],["r","사무실은 오 층이에요."],["r","월급"],["r","내일 월급을 받아요."],["r","서류"],["r","서류를 준비했어요."],["r","이메일"],["r","이메일로 보내 주세요."],["r","출장"],["r","부산으로 출장을 가요."],["r","동료"],["r","동료하고 점심을 먹어요."],["r","면접"],["r","오늘 면접을 봤어요."],["r","부장님"],["r","부장님은 회의 중이세요."],["r","일"],["r","일이 너무 많아요."],["r","휴식"],["r","휴식이 필요해요."],["r","야근"],["r","어제 야근했어요."],["r","점심시간"],["r","점심시간은 열두 시부터예요."],["r","말해요"],["r","천천히 말해요."],["r","이야기해요"],["r","친구하고 이야기해요."],["r","보내요"],["r","엄마한테 사진을 보내요."],["r","받아요"],["r","생일에 선물을 받아요."],["r","줘요"],["r","친구한테 꽃을 줘요."],["r","도와줘요"],["r","친구가 많이 도와줘요."],["r","부탁해요"],["r","직원에게 부탁해요."],["r","초대해요"],["r","친구를 집에 초대해요."],["r","약속해요"],["r","매일 연습하기로 약속해요."],["r","소개해요"],["r","가족을 소개해요."],["r","축하해요"],["r","생일 축하해요!"],["r","기억해요"],["r","그날을 기억해요."],["r","시작해요"],["r","수업이 아홉 시에 시작해요."],["r","끝나요"],["r","회의가 네 시에 끝나요."],["r","다녀요"],["r","한국 회사에 다녀요."],["r","결정해요"],["r","내일까지 결정해요."],["r","신청해요"],["r","태권도 수업을 신청해요."],["r","그만뒀어요"],["r","지난달에 회사를 그만뒀어요."],["r","취소해요"],["r","예약을 취소해요."],["r","노력해요"],["r","매일 노력해요."],["r","확인해요"],["r","시간을 확인해요."],["r","바빠요"],["r","이번 주는 바빠요."],["r","한가해요"],["r","오후에는 한가해요."],["r","모아요"],["r","여행 가려고 돈을 모아요."],["r","화요일"],["r","화요일에 쉬어요."],["r","수요일"],["r","수요일에 만날까요?"],["r","목요일"],["r","목요일부터 비가 와요."],["r","모레"],["r","모레 집에 가요."],["r","그저께"],["r","그저께 한국에 왔어요."],["r","평일"],["r","평일에는 일해요."],["r","휴일"],["r","휴일에는 늦게 일어나요."],["r","이번 주"],["r","이번 주에 시간 있어요?"],["r","다음 주"],["r","다음 주에 시험이 있어요."],["r","지난달"],["r","지난달에 이사했어요."],["r","매일"],["r","매일 한국어를 공부해요."],["r","달력"],["r","달력에 약속을 써요."],["r","오전"],["r","오전 열 시에 열어요."],["r","오후"],["r","오후 세 시에 만나요."],["r","새벽"],["r","새벽에 공항에 가요."],["r","밤"],["r","밤에 한강이 예뻐요."],["r","낮"],["r","낮에는 따뜻해요."],["r","올해"],["r","올해 한국에 가고 싶어요."],["r","내년"],["r","내년에 졸업해요."],["r","매주"],["r","매주 수영을 배워요."],["r","요즘"],["r","나중에"],["r","나중에 전화할게요."],["r","아까"],["r","아까 점심을 먹었어요."],["r","옛날"],["r","옛날에는 여기가 시장이었어요."],["r","항상"],["r","저는 항상 일찍 일어나요."],["r","자주"],["r","한국 음식을 자주 먹어요."],["r","가끔"],["r","가끔 영화를 봐요."],["r","보통"],["r","주말에는 보통 쉬어요."],["r","전혀"],["r","저는 술을 전혀 안 마셔요."],["r","다시"],["r","다시 말해 주세요."],["r","벌써"],["r","벌써 열두 시예요."],["r","아직"],["r","아직 밥을 안 먹었어요."],["r","곧"],["r","버스가 곧 와요."],["r","먼저"],["r","먼저 손을 씻으세요."],["r","계속"],["r","비가 계속 와요."],["r","갑자기"],["r","갑자기 비가 왔어요."],["r","아주"],["r","한국어가 아주 재미있어요."],["r","너무"],["r","너무 매워요."],["r","조금"],["r","한국어를 조금 해요."],["r","많이"],["r","많이 드세요."],["r","더"],["r","물 더 주세요."],["r","제일"],["r","뭐가 제일 맛있어요?"],["r","거의"],["r","거의 다 왔어요."],["r","모두"],["r","모두 얼마예요?"],["r","잘"],["r","노래를 잘 해요."],["r","빨리"],["r","빨리 오세요!"],["r","천천히"],["r","천천히 드세요."],["r","열심히"],["r","열심히 공부해요."],["r","그리고"],["r","커피 주세요. 그리고 케이크도 주세요."],["r","하지만"],["r","비싸요. 하지만 맛있어요."],["r","그래서"],["r","늦었어요. 그래서 택시를 탔어요."],["r","그런데"],["r","그런데 이름이 뭐예요?"],["r","그러면"],["r","추워요? 그러면 문을 닫을게요."],["r","왜냐하면"],["r","못 가요. 왜냐하면 일이 많아요."],["r","그래도"],["r","힘들어요. 그래도 재미있어요."],["r","또는"],["r","버스 또는 지하철을 타세요."],["r","특히"],["r","과일을 좋아해요. 특히 딸기를 좋아해요."],["r","아마"],["r","아마 내일 올 거예요."],["r","같이"],["r","우리 같이 가요."],["r","혼자"],["r","혼자 여행하고 있어요."],["r","누구"],["r","저 사람은 누구예요?"],["r","무엇"],["r","취미가 무엇입니까?"],["r","언제"],["r","언제 한국에 왔어요?"],["r","어디"],["r","어디에 가요?"],["r","왜"],["r","어떻게"],["r","역에 어떻게 가요?"],["r","얼마나"],["r","시간이 얼마나 걸려요?"],["r","몇"],["r","어느"],["r","무슨"],["r","어떤"],["r","어떤 색이 좋아요?"],["r","얼마"],["r","이 모자 얼마예요?"],["r","명"],["r","친구가 세 명 왔어요."],["r","분"],["r","손님 네 분 오셨어요."],["r","개"],["r","귤 다섯 개 주세요."],["r","잔"],["r","커피 두 잔 주세요."],["r","병"],["r","맥주 한 병 주세요."],["r","권"],["r","책을 두 권 읽었어요."],["r","마리"],["r","고양이가 두 마리 있어요."],["r","장"],["r","표 세 장 주세요."],["r","대"],["r","택시가 한 대 왔어요."],["r","살"],["r","저는 스무 살이에요."],["r","번"],["r","제주도에 두 번 갔어요."],["r","송이"],["r","꽃 한 송이 샀어요."],["r","눈"],["r","눈이 예뻐요."],["r","코"],["r","코가 막혔어요."],["r","입"],["r","입을 크게 여세요."],["r","귀"],["r","귀가 안 들려요."],["r","목"],["r","목이 많이 아파요."],["r","팔"],["r","팔을 다쳤어요."],["r","많이 걸어서 다리가 아파요."],["r","배"],["r","배가 불러요."],["r","손"],["r","손이 차가워요."],["r","발"],["r","발이 커요."],["r","등"],["r","등이 아파서 못 자요."],["r","다쳤어요"],["r","운동하다가 다쳤어요."],["r","나았어요"],["r","감기가 다 나았어요."],["r","부러졌어요"],["r","다리가 부러졌어요."],["r","부었어요"],["r","손가락이 부었어요."],["r","어지러워요"],["r","머리가 어지러워요."],["r","치과"],["r","이가 아파서 치과에 가요."],["r","안과"],["r","눈이 아파서 안과에 갔어요."],["r","입원"],["r","친구가 병원에 입원했어요."],["r","수술"],["r","수술이 잘 끝났어요."],["r","환자"],["r","병원에 환자가 많아요."],["r","체온"],["r","체온이 높아요."],["r","비타민"],["r","아침마다 비타민을 먹어요."],["r","독서"],["r","제 취미는 독서예요."],["r","요가"],["r","아침마다 요가를 해요."],["r","야구 보러 갈래요?"],["r","농구"],["r","친구들하고 농구를 해요."],["r","테니스"],["r","테니스를 배우고 싶어요."],["r","스키"],["r","겨울에 스키를 타요."],["r","캠핑"],["r","주말에 캠핑 갔어요."],["r","골프"],["r","아빠는 골프를 치세요."],["r","달리기"],["r","달리기를 시작했어요."],["r","경기"],["r","오늘 축구 경기가 있어요."],["r","이겼어요"],["r","우리 팀이 이겼어요!"],["r","졌어요"],["r","어제 경기에서 졌어요."],["r","맑아요"],["r","오늘은 하늘이 맑아요."],["r","흐려요"],["r","아침부터 흐려요."],["r","소나기"],["r","오후에 소나기가 왔어요."],["r","안개"],["r","안개 때문에 안 보여요."],["r","기온"],["r","내일은 기온이 낮아요."],["r","영하"],["r","오늘은 영하 십 도예요."],["r","계절"],["r","어떤 계절을 좋아해요?"],["r","장마"],["r","칠월은 장마예요."],["r","햇빛"],["r","햇빛이 너무 강해요."],["r","건조해요"],["r","겨울에는 피부가 건조해요."],["r","습해요"],["r","여름은 덥고 습해요."],["r","번개"],["r","밤에 번개가 쳤어요."]],KEY={slow:'s',normal:'n',cafe:'f'};
 let ac,src,utter,choice='';const cache={};
 const unlock=()=>{try{ac??=new AudioContext();if(ac.state!=='running')ac.resume()}catch{}};
 for(const t of['pointerdown','keydown'])addEventListener(t,unlock,true);
@@ -2641,12 +3228,16 @@ let sure=false;
 // ---------- first steps, word packs and short scenes ---------- (inserted into page.html's script)
 let T=null; // the short scene being played: {turn,said,tries}
 const chatOf=(d,n)=>`<div class="chat">${d.slice(0,n).map(x=>`<p class="${x[0]==='o'?'me':''}"><span class="ko" lang="ko">${x[1]}</span><small>${x[2]}</small></p>`).join('')}</div>`;
+// The next pack not finished yet, in the order of the word packs page: after the given pack if there is one, else from the top.
+const nextPack=from=>{const l=COURSE.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)),at=l.indexOf(from)+1;return [...l.slice(at),...l.slice(0,at)].find(i=>!(P.best['pack'+i]>=80))};
 const LESSONS={
 steps:()=>{if(Q)return quizView();const l=COURSE.steps[lesson];
 if(!l)return `<h2>First steps</h2><p>Ten short lessons for complete beginners. No reading needed: the sounds are written in English letters.</p><div class="list">${COURSE.steps.map((x,i)=>`<button data-a="lesson" data-v="${i}">${bean(P.best['step'+i]>=80)}<span><span class="ko">${i+1}. ${x.name}</span><small>${x.d.slice(0,2).map(y=>y[1].replace(/ \(.*/,'')).join(', ')}</small></span></button>`).join('')}</div>`;
 return `<h2>${lesson+1}. ${l.name}</h2><div class="goal"><p>${l.tip}</p></div><p>Tap each one, listen, then say it out loud twice.</p><div class="book">${l.d.map(x=>`<button data-a="speak" data-v="${x[0]}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}${x[2]?`. ${x[2]}`:''}</small></span></button>`).join('')}</div><button class="go" data-a="quizgo" data-v="step">Try it out</button>`},
 words:()=>{if(Q)return quizView();const l=COURSE.packs[lesson];
-if(!l)return `<h2>Word packs</h2><p>Twelve words at a time. Once you've played a pack, its words join your Review.</p><div class="tools">${COURSE.packs.map((x,i)=>{const n=x[1].filter((_,j)=>P.rev[`pack${i}-w${j}`]?.b>=2).length;return `<button data-a="lesson" data-v="${i}"><b>${x[0]}</b><small>${P.best['pack'+i]===undefined?'New':`${n} of ${x[1].length} sticking`}</small></button>`}).join('')}</div>`;
+if(!l){const got=i=>P.best['pack'+i]>=80,nx=nextPack(),known=COURSE.packs.reduce((s,p,i)=>s+p[1].filter((_,j)=>P.rev[`pack${i}-w${j}`]).length,0),all=COURSE.packs.length*12;
+return `<h2>Word packs</h2><p>Twelve words at a time. Once you've played a pack, its words join your Review.</p><p>${known} of ${all} words met.</p>${meter(known,all)}${nx===undefined?'':`<div class="next"><small>Up next</small><span class="ko">${COURSE.packs[nx][0]}</span><p>${COURSE.packs[nx][1].slice(0,4).map(x=>`<span lang="ko">${x[0]}</span>`).join(', ')} and more</p><button class="go" data-a="lesson" data-v="${nx}">Open</button></div>`}${COURSE.SHELVES.map(([name,f,n])=>`<details class="acts" ${nx>=f&&nx<f+n?'open':''}><summary>${name}<small>${[...Array(n)].filter((_,j)=>got(f+j)).length} of ${n} packs done</small></summary><div class="list">${COURSE.packs.slice(f,f+n).map((x,j)=>`<button data-a="lesson" data-v="${f+j}">${bean(got(f+j))}<span><span class="ko">${x[0]}</span><small>${P.best['pack'+(f+j)]===undefined?x[1].slice(0,3).map(y=>y[1].replace(/ \(.*/,'')).join(', '):`${x[1].filter((_,k)=>P.rev[`pack${f+j}-w${k}`]?.b>=2).length} of 12 sticking`}</small></span></button>`).join('')}</div></details>`).join('')}`}
+if(l[1][0][3])return `<h2>${l[0]}</h2><p>Tap a word to hear it, then its example. Say the example out loud.</p><div class="vocab">${l[1].map(x=>`<div><button data-a="speak" data-v="${x[0]}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}${x[4]?`. Dictionary form: <span lang="ko">${x[4]}</span>`:''}</small></span></button><button data-a="speak" data-v="${esc(PATH.plain(x[2]))}" class="ex">${play}<span><span class="ko" lang="ko">${x[2].replace(/\[(.+?)\]/,'<u>$1</u>')}</span><small>${x[3]}</small></span></button></div>`).join('')}</div><button class="go" data-a="quizgo" data-v="pack">Play this pack</button>`;
 return `<h2>${l[0]}</h2><div class="letters">${l[1].map(x=>`<button data-a="speak" data-v="${x[0]}"><span class="ko mid" lang="ko">${x[0]}</span><small>${x[1]}</small></button>`).join('')}</div><button class="go" data-a="quizgo" data-v="pack">Play this pack</button>`},
 talks:()=>{if(Q)return quizView();const l=COURSE.scenes[lesson];
 if(!l)return `<h2>Short scenes</h2><p>Everyday moments beyond the six places. Listen first, then play Otter's part yourself.</p>${COURSE.GROUPS.map(g=>`<h3>${g}</h3><div class="list">${COURSE.scenes.map((x,i)=>x.in!==g?'':`<button data-a="lesson" data-v="${i}">${bean(P.best['talk'+i]>=100)}<span><span class="ko">${x.name}</span><small>${x.easy?'Easier. ':''}${x.about}</small></span></button>`).join('')}</div>`).join('')}`;
@@ -2668,7 +3259,11 @@ const whyCard=(q,no,mine)=>{const tell=PARTICLES.explain(q,q.wrong?.[0]).tell;re
 const wrongs=(a,x,k,n=3)=>mix(a.filter(y=>y!==x&&y[k]!==x[k])).slice(0,n).map(y=>y[k]);
 const LESSONKINDS={
   step:()=>{const l=COURSE.steps[lesson];return[...mix(l.d.map((x,i)=>({id:`step${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l.d,x,1),after:x[0]}))),...l.try.map(t=>({say:t[1],who:'r',title:'What do you say?',ask:t[0],ans:t[1],opts:[t[2],t[3]],ko:1,after:t[1],why:t[4]}))]},
-  pack:()=>{const l=COURSE.packs[lesson][1];return mix(l.map((x,i)=>i%2?{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:`${x[0]}`}:{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}))},
+  pack:()=>{const l=COURSE.packs[lesson][1];
+    // Themed packs: hear it, choose it, and use it in a sentence. Which word gets which question changes each time.
+    if(l[0][3]){const t=Math.random()*3|0;return mix(l.map((x,i)=>{const id=`pack${lesson}-w${i}`,ex=PATH.plain(x[2]),o={id,who:'r',again:1,why:`means "${x[1]}". <span lang="ko">${ex}</span> ${x[3]}`};
+      return (i+t)%3===0?{...o,say:x[0],title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:x[0]}:(i+t)%3===1?{...o,say:x[0],title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}:{...o,say:ex,title:'What goes in the gap?',ask:`<span class="ko" lang="ko" style="font-size:24px">${PATH.swap(x[2],'<u>\u2003\u2003</u>')}</span><small>${x[3]}</small>`,ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}}))}
+    return mix(l.map((x,i)=>i%2?{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:`${x[0]}`}:{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}))},
   part:()=>PARTICLES.pick(P,lesson).map(q=>{const line=w=>q.s.replace(/\[.+?\]/,w);return{id:q.id,say:q.ko,who:'r',ko:1,why:q.why,after:q.ko,again:1,no:o=>PARTICLES.explain(q,o),...(q.fix?{title:'Which one is right?',ask:q.en,ans:q.ko,opts:q.wrong.map(line)}:{title:'What goes in the gap?',ask:`${q.when?`<small>${q.when}</small>`:''}<span class="ko" lang="ko" style="font-size:24px">${line('<u>\u2003\u2003</u>')}</span><small>${q.en}</small>`,ans:q.ans,opts:q.wrong})}}),
   talk:()=>COURSE.scenes[lesson].ask.map(a=>({title:'Did you catch it?',ask:a[0],ans:a[1],opts:a.slice(2),after:''})),
 };
@@ -2877,7 +3472,7 @@ ${tripLine()}<section class="part"><h3>1. The basics</h3><p>New to Korean? Do th
 <section class="part"><h3>2. Talk to the locals</h3><p>Six places, in order. Each one ends with a real conversation.</p><div class="path">${Object.entries(SCENES).map(([k,c])=>{const at=P.at[k];return item('stop',k,head(k,true),TASK[k],at.gold?`${c.host}: done with no help`:`With ${c.host}, ${at.done.length} of 6 steps`,{n:at.done.length,of:6,gold:at.gold,now:!first&&!beg&&n?.[0]===k})}).join('')}</div></section>
 ${PATH.LEVELS.map((l,i)=>levelPart(l,3+i,!first&&!beg&&!n)).join('')}
 <section class="part"><div class="path">${tool('unit','표','Syllabus map','What you know and what is left')}</div></section>
-<section class="part"><h3>5. More words and places</h3><p>Dip in any time.</p><div class="path">${tool('words','말','Word packs',`${pk} of ${COURSE.packs.length} packs`,{n:pk,of:COURSE.packs.length})}${tool('talks','방','Short scenes',`${tk} of ${COURSE.scenes.length}: hotel, doctor, shopping and more`,{n:tk,of:COURSE.scenes.length})}</div></section>
+<section class="part"><h3>5. More words and places</h3><p>Dip in any time.</p><div class="path">${tool('words','말','Word packs',`${COURSE.packs.length*12} words. ${pk} of ${COURSE.packs.length} packs done`,{n:pk,of:COURSE.packs.length})}${tool('talks','방','Short scenes',`${tk} of ${COURSE.scenes.length}: hotel, doctor, shopping and more`,{n:tk,of:COURSE.scenes.length})}</div></section>
 <section class="part"><h3>Today</h3>${P.days.length?`<div class="week" role="img" aria-label="Active on ${[...Array(7)].filter((_,i)=>P.days.includes(day()-6+i)).length} of the last 7 days">${[...Array(7)].map((_,i)=>`<span class="${P.days.includes(day()-6+i)?'got':''}">${names[(wd+1+i)%7]}</span>`).join('')}</div>`:''}<ul class="goals">${GOALS.map(([k,t,l])=>{const v=Math.min(d[k]||0,t);return `<li class="${v>=t?'done':''}">${bean(v>=t)}<span>${l}</span><b>${v}/${t}</b></li>`}).join('')}</ul></section>`},
 practice:()=>{const due=REVIEW.due(P,SCENES,day()).length,b=[0,1,2,3,4,5].filter(i=>P.best['part'+i]>=80).length,lg=LONGER.rounds.filter((_,i)=>P.best['longer'+i]>=80).length;
 return `<h2>Practice</h2><div class="next"><span class="ko">Review</span><p>${due?`${due} sentence${due>1?'s are':' is'} ready to come back before you forget ${due>1?'them':'it'}.`:'Nothing is due right now. Sentences you learn come back here over the next days.'}</p><button class="${due?'go':''}" data-a="review">${due?`Review ${Math.min(due,10)} now`:'Open review'}</button></div>
@@ -2914,7 +3509,7 @@ const KINDS={...LESSONKINDS,...UNITKINDS,
   ears:()=>{const a=earPool();return mix(a).slice(0,10).map(x=>({say:x[0],who:x[2],scene:x[3],speed:'cafe',ans:x[1],opts:mix(a.filter(y=>y!==x)).slice(0,3).map(y=>y[1]),after:x[0]}))},
 };
 function quizView(){
-  if(Q.i>=Q.q.length){const p=Math.round(Q.right/Q.n*100),bad=Q.q.filter(x=>x.mine&&!x.redo);return `<h2>${Q.right} of ${Q.n}</h2><p>${p===100?Q.k==='exam'?'Perfect score.':'Perfect. Try it at real speed next.':p>=80?Q.k==='exam'?'You are ready for questions like these.':'That would work on the street.':'The ones you missed are worth another round.'}</p>${bad.length&&bad[0].again?`<h3>What to remember</h3><div class="book">${bad.map(x=>`<button data-a="speak" data-v="${esc(x.after)}" class="ex">${play}<span><span class="ko" lang="ko">${x.after}</span><small>${x.why}</small></span></button>`).join('')}</div>`:''}<div class="row">${Q.k==='step'&&COURSE.steps[lesson+1]&&p>=80?'<button class="go" data-a="stepgo" data-v="'+(lesson+1)+'">Next lesson</button><button data-a="quizgo" data-v="step">Play again</button>':`<button class="go" data-a="quizgo" data-v="${Q.k}">Play again</button>`}${Q.k==='talk'?'<button data-a="role">Now play Otter\'s part</button>':Q.k==='part'?'<button data-a="partsay">Now say them</button>':''}${Q.k==='unit'||Q.k==='exam'||unitAt>=0?`<button data-a="unit" data-v="${unitAt>=0?unitAt:lesson}">Back to the unit</button>`:'<button data-a="quizoff">Done</button>'}</div>`}
+  if(Q.i>=Q.q.length){const p=Math.round(Q.right/Q.n*100),bad=Q.q.filter(x=>x.mine&&!x.redo);return `<h2>${Q.right} of ${Q.n}</h2><p>${p===100?Q.k==='exam'?'Perfect score.':'Perfect. Try it at real speed next.':p>=80?Q.k==='exam'?'You are ready for questions like these.':'That would work on the street.':'The ones you missed are worth another round.'}</p>${bad.length&&bad[0].again?`<h3>What to remember</h3><div class="book">${bad.map(x=>`<button data-a="speak" data-v="${esc(x.after)}" class="ex">${play}<span><span class="ko" lang="ko">${x.after}</span><small>${x.why}</small></span></button>`).join('')}</div>`:''}<div class="row">${Q.k==='step'&&COURSE.steps[lesson+1]&&p>=80?'<button class="go" data-a="stepgo" data-v="'+(lesson+1)+'">Next lesson</button><button data-a="quizgo" data-v="step">Play again</button>':`<button class="go" data-a="quizgo" data-v="${Q.k}">Play again</button>`}${Q.k==='talk'?'<button data-a="role">Now play Otter\'s part</button>':Q.k==='part'?'<button data-a="partsay">Now say them</button>':Q.k==='pack'&&unitAt<0&&p>=80&&nextPack(lesson)!==undefined?`<button data-a="lesson" data-v="${nextPack(lesson)}">Next pack: ${COURSE.packs[nextPack(lesson)][0]}</button>`:''}${Q.k==='unit'||Q.k==='exam'||unitAt>=0?`<button data-a="unit" data-v="${unitAt>=0?unitAt:lesson}">Back to the unit</button>`:'<button data-a="quizoff">Done</button>'}</div>`}
   const x=Q.q[Q.i];return `<h2>${x.title||{read:x.see?'What does this sign say?':'Which word is it?',price:'How much?',time:'What time?',ears:'What did they say?'}[Q.k]}</h2><p>${x.redo?'You missed this one. Try it again.':`${Q.i+1} of ${Q.n}`}</p>${x.see?`<div class="sign" lang="ko">${x.see}</div>`:x.ask?`<div class="goal"><p style="font-size:19px">${x.ask}</p></div>`:'<button class="go" data-a="quizhear">Play it again</button>'}<div class="opts list">${x.all.map((t,i)=>`<button data-a="quizpick" data-v="${i}" ${Q.got!==null?'disabled':''} class="${Q.got!==null?(t===x.ans?'good':i===Q.got?'bad':''):''} ${x.ko||Q.k==='read'&&!x.see?'ko':''}" ${x.ko?'lang="ko"':''}>${t}</button>`).join('')}</div>${Q.got!==null?`<p><b>${x.all[Q.got]===x.ans?'Yes.':'Not this one.'}</b> <span class="ko" lang="ko" style="font-size:20px">${x.after}</span>${x.why&&!(x.no&&x.all[Q.got]!==x.ans)?` ${x.why}`:''}</p>${x.no&&x.all[Q.got]!==x.ans?whyBad(x):''}<button class="go" data-a="quiznext">Next</button>`:''}`}
 const whyBad=x=>{const e=x.no(x.all[Q.got]);return `<div class="fb why">${e.no?`<b>Why not <span lang="ko">${x.all[Q.got]}</span>?</b><p>${e.no}</p>`:''}<b>Why <span lang="ko">${x.ans}</span>?</b><p>${x.why}</p>${e.tell?`<b>How to tell next time</b><p>${e.tell}</p>`:''}</div>`};
 function quizHear(){const x=Q?.q[Q.i];if(!x||!x.say||(x.see||x.ask)&&Q.got===null)return;hush();say(x.say,x.who,x.speed)}
@@ -2925,7 +3520,7 @@ const BOOK=(()=>{const m=new Map();const add=(ko,en,w)=>{ko=ko.replace(/\.$/,'')
 function hits(){
   const q=find.trim().toLowerCase(),a=BOOK.map((x,i)=>[...x,i]).filter(x=>(where==='all'||(where==='star'?P.stars.includes(x[0]):x[2]===where))&&(!q||x[1].toLowerCase().includes(q)||x[0].replace(/\s/g,'').includes(q.replace(/\s/g,''))));
   if(!a.length)return `<p>${where==='star'&&!q?'Nothing saved yet. Tap Save on a phrase and it will wait for you here.':'No match. Try a shorter word.'}</p>`;
-  return `<p>${a.length} phrase${a.length>1?'s':''}</p><div class="book">${a.map(x=>`<div><button data-a="speak" data-v="${esc(x[0])}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}</small></span></button><button data-a="show" data-v="${x[3]}">Show</button><button data-a="star" data-v="${x[3]}" class="${P.stars.includes(x[0])?'on':''}" aria-pressed="${P.stars.includes(x[0])}">${P.stars.includes(x[0])?'Saved':'Save'}</button></div>`).join('')}</div>`}
+  return `<p>${a.length} phrase${a.length>1?'s':''}${a.length>200?'. Showing the first 200, so search to find the rest':''}</p><div class="book">${a.slice(0,200).map(x=>`<div><button data-a="speak" data-v="${esc(x[0])}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}</small></span></button><button data-a="show" data-v="${x[3]}">Show</button><button data-a="star" data-v="${x[3]}" class="${P.stars.includes(x[0])?'on':''}" aria-pressed="${P.stars.includes(x[0])}">${P.stars.includes(x[0])?'Saved':'Save'}</button></div>`).join('')}</div>`}
 function poster(i){const x=BOOK[i],d=$('poster');shown=x;$('postertext').innerHTML=`<p class="ko" lang="ko">${x[0]}</p><p>${x[1]}</p>`;sounds();d.showModal()}
 
 // ---------- echo ----------

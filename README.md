@@ -28,7 +28,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 
 ## Also in the app
 - **TOPIK Levels 1 and 2:** fifteen units (six, then nine) that teach the grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
-- **Word packs:** 324 everyday words in 27 packs, which then come back in Review
+- **Word packs:** 840 words in 70 packs, by theme. The 43 newer packs give every word an example sentence. Words you have played come back in Review
 - **Short scenes:** 35 more situations, such as a market, hotel, doctor, hair salon and skincare shop. Listen, then play a part.
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs
@@ -48,6 +48,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
+- `src/words.js`: the themed word packs
 - `src/path.js`, `src/path2.js`, `src/path-view.js`: the TOPIK units and the syllabus map
 - `src/particles.js`: the particle game
 - `src/longer.js`: the Longer answers game

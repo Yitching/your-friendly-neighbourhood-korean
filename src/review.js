@@ -17,7 +17,7 @@ const REVIEW = (() => {
     if (typeof COURSE !== 'undefined') for (const [key, sets] of [['step', COURSE.steps.map(s => s.d)], ['pack', COURSE.packs.map(p => p[1])]]) sets.forEach((d, i) => d.forEach((x, j) => {
       const id = `${key}${i}-w${j}`, s = P.rev[id]; if (!s) return;
       const o = [1, 2, 3, 4, 5].map(n => d[(j + n) % d.length]).filter(y => y[1] !== x[1]), recall = P.run?.q?.[0] === id && P.run.recall !== undefined ? P.run.recall : s.b >= 2;
-      out.push({ id, scene: 'cafe', word: true, kind: recall ? 'build' : 'hear', ko: x[0], en: x[1], wrong: [o[0][1], o[1][1]], ans: [x[0]], odd: o[0][0], why: key === 'step' ? x[2] : '' });
+      out.push({ id, scene: 'cafe', word: true, kind: recall ? 'build' : 'hear', ko: x[0], en: x[1], wrong: [o[0][1], o[1][1]], ans: [x[0]], odd: o[0][0], why: key === 'step' ? x[2] : x[3] ? `${x[2].replace(/[[\]]/g, '')} ${x[3]}` : '' });
     }));
     // Sentences from the TOPIK path, once met in a drill.
     if (typeof PATH !== 'undefined') PATH.UNITS.forEach((u, i) => { for (let n = 0; n < 16; n++) if (P.rev[`unit${i}-d${n}`]) out.push({ id: `unit${i}-d${n}`, scene: u.scene.art, kind: 'build', ...PATH.card(i, n) }); });
