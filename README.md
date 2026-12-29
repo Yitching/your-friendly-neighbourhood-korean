@@ -53,7 +53,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
 - `src/words.js`: the themed word packs
-- `src/mock.js`, `src/mock-view.js`: the mock test (questions and scoring, screens)
+- `src/mock.js`, `src/mock-view.js`: the two mock tests (questions and scoring, screens)
 - `src/dict.js`, `src/dict-words.js`, `src/dict-view.js`: the pop-up dictionary (word finding, extra words, screens)
 - `src/path.js`, `src/path2.js`, `src/path-view.js`: the TOPIK units and the syllabus map
 - `src/particles.js`: the particle game

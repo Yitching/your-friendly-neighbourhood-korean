@@ -1,11 +1,16 @@
 // ---------- mini TOPIK I mock test ----------
 // P.mock keeps the answers, so a test can be stopped and carried on. MT is only what is on screen now.
+let mset=null;
 let MT={part:'',i:0,look:null,playing:false,sure:false},mtick=0;
 const MPARTS=Object.entries(MOCK.PARTS);
-const mnew=(go,timed)=>({go,timed,...Object.fromEntries(MPARTS.map(([k,p])=>[k,{p:p.items.map(()=>null),h:p.items.map(()=>0),i:0,left:p.min*60,done:false}]))});
+const mnew=(go,timed,set=0)=>({go,timed,set,...Object.fromEntries(MPARTS.map(([k,p])=>[k,{p:p.items.map(()=>null),h:p.items.map(()=>0),i:0,left:p.min*60,done:false}]))});
 const mclock=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 const mscore=k=>MOCK.score(k,P.mock[k].p,P.mock.go);
 const mok=(k,i)=>MOCK.isRight(k,i,P.mock[k].p[i],P.mock.go);
+// The best total for one test. Test 1 kept its score under mock1 only after Test 2 arrived.
+const mbest=n=>n?P.best.mock2:P.best.mock1??(P.best.mock2===undefined?P.best.mock:undefined);
+// The test to offer: the one picked, or the first one not taken yet.
+const mpick=()=>mset??(mbest(0)!==undefined&&mbest(1)===undefined?1:0);
 const testing=()=>P.mode==='mock'&&!!MT.part;
 function mockOff(){clearInterval(mtick);mtick=0;if(MT.part){hush();MT.part='';MT.playing=false}}
 // What to practise for each kind of question.
@@ -13,21 +18,21 @@ const MHELP=[[['reply','next'],'ears','귀','Fast ears','Short questions at real
 const mrow=(k,i,cls,label)=>`<button data-a="${cls==='pick'?'mockgo':'mocklook'}" data-v="${cls==='pick'?i:k+i}" class="${cls==='pick'?(P.mock[k].p[i]===null?'':'on'):mok(k,i)?'on':''}" aria-label="Question ${i+1}, ${label}">${i+1}${cls==='pick'?'':`<small aria-hidden="true">${mok(k,i)?'\u2713':'\u2717'}</small>`}</button>`;
 const mgrid=(k,cls)=>`<div class="mgrid">${MOCK.PARTS[k].items.map((_,i)=>mrow(k,i,cls,cls==='pick'?(P.mock[k].p[i]===null?'not answered':'answered'):mok(k,i)?'right':'wrong')).join('')}</div>`;
 function mockView(){
-  if(MT.part)return mockTest();if(MT.look)return mockLook();
+  MOCK.use(P.mock?.set||0);if(MT.part)return mockTest();if(MT.look)return mockLook();
   const m=P.mock,did=m?MPARTS.filter(([k])=>m[k].done).map(([k])=>k):[],begun=m&&MPARTS.some(([k])=>m[k].done||m[k].i||m[k].p.some(x=>x!==null));
-  const intro=`<h2>Mini TOPIK I test</h2>`;
-  if(!m)return `${intro}<p>Find out where you stand. This is half the length of the paper test: 15 listening questions in 20 minutes, then 20 reading questions in 30 minutes. You can do the two parts on different days.</p><ul class="mrules"><li>You hear each listening question twice at most.</li><li>The dictionary and the English letters are off until you finish.</li><li>You can stop and carry on later. The clock waits for you.</li><li>Afterwards, every question is explained.</li></ul><div class="row"><button class="go" data-a="mockstart" data-v="1">Start with the clock</button><button data-a="mockstart" data-v="">Start with no time limit</button></div>${P.best.mock!==undefined?`<p>Your best: ${P.best.mock} of 200</p>`:''}`;
+  const intro=m?`<h2>Mini TOPIK I, Test ${m.set+1}</h2>`:'<h2>Mini TOPIK I tests</h2>';
+  if(!m){const pick=mpick();return `${intro}<p>Find out where you stand. Each test is half the length of the paper one: 15 listening questions in 20 minutes, then 20 reading questions in 30 minutes. You can do the two parts on different days.</p><div class="opts list" role="group" aria-label="Which test">${MOCK.SETS.map((_,n)=>`<button data-a="mockset" data-v="${n}" class="${pick===n?'on':''}" aria-pressed="${pick===n}">Test ${n+1}<small>${mbest(n)===undefined?'Not taken yet':`Best ${mbest(n)} of 200`}</small></button>`).join('')}</div><ul class="mrules"><li>You hear each listening question twice at most.</li><li>The dictionary and the English letters are off until you finish.</li><li>You can stop and carry on later. The clock waits for you.</li><li>Afterwards, every question is explained.</li></ul><div class="row"><button class="go" data-a="mockstart" data-v="1">Start Test ${pick+1} with the clock</button><button data-a="mockstart" data-v="">Start with no time limit</button></div>`}
   const parts=`<div class="path">${MPARTS.filter(([k])=>!m[k].done).map(([k,p],n)=>{const a=m[k].p.filter(x=>x!==null).length;return item('mockpart',k,k==='listen'?'듣':'읽',p.name,`${a||m[k].i?`Carry on. ${a} of ${p.items.length} answered`:`${p.items.length} questions`}${m.timed?`, ${a||m[k].i?mclock(m[k].left)+' left':p.min+' minutes'}`:''}`,{now:!n})}).join('')}</div>`;
   if(!did.length)return `${intro}<p>${m.timed?'The clock runs only while a part is open.':'No time limit this time.'} Start with either part.</p>${parts}${begun?mockAgain():''}`;
   const total=did.length===2?mscore('listen')+mscore('read'):null,lv=MOCK.level(total||0),wrong=did.flatMap(k=>MOCK.PARTS[k].items.map((_,i)=>[k,i]).filter(([,i])=>!mok(k,i)));
   const lost=MHELP.map(h=>[wrong.filter(([k,i])=>h[0].includes(MOCK.PARTS[k].items[i].k)).length,h]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2);
   return `${total===null?`<h2>${MOCK.PARTS[did[0]].name}: ${mscore(did[0])} of 100</h2><p>Do the other part to see your total and your level.</p>${parts}`
-  :`<h2>${total} of 200</h2><div class="goal"><b>${['Not at Level 1 yet','About Level 1','About Level 2'][lv]}</b><p>${lv===2?'The paper test needs 140 for Level 2, the top level of TOPIK I.':`You need ${lv?140-total:80-total} more points for Level ${lv+1}.`} On the paper test, Level 1 starts at 80 and Level 2 at 140.</p></div><p>Take this as a rough guide. It is shorter than the real test, and the questions were written for this app.</p>`}
+  :`<h2>Test ${m.set+1}: ${total} of 200</h2>${mbest(1-m.set)===undefined?'':`<p>Your best on Test ${2-m.set}: ${mbest(1-m.set)} of 200</p>`}<div class="goal"><b>${['Not at Level 1 yet','About Level 1','About Level 2'][lv]}</b><p>${lv===2?'The paper test needs 140 for Level 2, the top level of TOPIK I.':`You need ${lv?140-total:80-total} more points for Level ${lv+1}.`} On the paper test, Level 1 starts at 80 and Level 2 at 140.</p></div><p>Take this as a rough guide. It is shorter than the real test, and the questions were written for this app.</p>`}
   ${did.map(k=>`<section class="part"><h3>${MOCK.PARTS[k].name}: ${mscore(k)} of 100</h3>${meter(mscore(k),100)}<p>${MOCK.PARTS[k].items.filter((_,i)=>mok(k,i)).length} of ${MOCK.PARTS[k].items.length} right. Tap a number to see the question and why.</p>${mgrid(k,'look')}</section>`).join('')}
   ${wrong.length?`<button class="go" data-a="mocklook" data-v="${wrong[0].join('')}">Go over my mistakes</button>`:'<p><b>Every answer was right.</b></p>'}
   ${lost.length?`<section class="part"><h3>What to work on next</h3><div class="path">${lost.map(([n,h])=>tool(h[1],h[2],h[3],`${h[4]}. ${n} missed`)).join('')}</div></section>`:''}${mockAgain()}`;
 }
-const mockAgain=()=>`<button data-a="mockreset" style="justify-self:start">Start a new try</button>`;
+const mockAgain=()=>`<button data-a="mockreset" style="justify-self:start">Start a new test</button>`;
 const mask=x=>`<p class="mq" lang="ko">${x.q||MOCK.KIND[x.k][1]}</p>`;
 const mtext=x=>x.text?`<div class="goal"><p class="ko mtext" lang="ko">${x.text.replace(/\( \)/g,'<u>\u2003\u2003</u>').replace(/\( (.) \)/g,'(\u00a0$1\u00a0)')}</p></div>`:'';
 function mockTest(){
@@ -58,10 +63,11 @@ function mockTime(){
   if(s.left<=0){mockFinish();note('Time is up, so this part is finished.')}}
 function mockFinish(){
   const k=MT.part,s=P.mock[k];s.done=true;s.left=Math.max(0,s.left);mockOff();for(let i=0;i<s.p.length;i++)if(mok(k,i))tick('review');
-  P.best['mock'+k]=Math.max(P.best['mock'+k]||0,mscore(k));if(MPARTS.every(([q])=>P.mock[q].done))P.best.mock=Math.max(P.best.mock||0,mscore('listen')+mscore('read'));
+  P.best['mock'+k]=Math.max(P.best['mock'+k]||0,mscore(k));if(MPARTS.every(([q])=>P.mock[q].done)){const t=mscore('listen')+mscore('read'),n=P.mock.set,one=mbest(0);if(one!==undefined)P.best.mock1=one;P.best['mock'+(n+1)]=Math.max(mbest(n)||0,t);P.best.mock=Math.max(P.best.mock||0,t)}
   MT.sure=false;face('happy');render();scrollTo(0,0)}
 const MOCKACT={
-  mockstart:v=>{P.mock=mnew(P.best.mockgo||0,!!v);render();scrollTo(0,0)},
+  mockset:v=>{mset=+v;render();$('body').querySelectorAll('[data-a=mockset]')[v]?.focus()},
+  mockstart:v=>{const n=mpick();mset=null;MOCK.use(n);P.mock=mnew(P.best.mockgo||0,!!v,n);render();scrollTo(0,0)},
   mockpart:k=>{if(P.mock[k].done)return;note();MT={part:k,i:0,look:null,playing:false,sure:false};clearInterval(mtick);mtick=setInterval(mockTime,1000);face('idle');render();scrollTo(0,0);const s=P.mock[k];if(k==='listen'&&s.h[s.i]===0)mockPlay()},
   mockplay:()=>mockPlay(),
   mockpick:v=>{const s=P.mock[MT.part];s.p[s.i]=+v;render();$('body').querySelectorAll('[data-a=mockpick]')[v]?.focus()},
@@ -78,7 +84,7 @@ const MOCKACT={
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&testing())MOCKACT.mockpause()});
 // Only sensible values from a backup code or an older version.
 function cleanMock(m){
-  if(!m||typeof m!=='object')return null;const out=mnew([0,1,2,3].includes(m.go)?m.go:0,!!m.timed);
+  if(!m||typeof m!=='object')return null;const set=m.set===1?1:0;MOCK.use(set);const out=mnew([0,1,2,3].includes(m.go)?m.go:0,!!m.timed,set);
   for(const [k,p] of MPARTS){const s=m[k],o=out[k];if(!s||!Array.isArray(s.p)||s.p.length!==p.items.length)return null;
     o.p=s.p.map(v=>[0,1,2,3].includes(v)?v:null);o.h=p.items.map((_,i)=>[0,1,2].includes(s.h?.[i])?s.h[i]:0);o.i=Number.isInteger(s.i)&&s.i>=0&&s.i<=p.items.length?s.i:0;o.left=Number.isInteger(s.left)&&s.left>=0&&s.left<=p.min*60?s.left:p.min*60;o.done=!!s.done}
   return out}

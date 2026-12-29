@@ -213,12 +213,13 @@ for(const l of L)for(const w of l[1].split(/[^가-힣]+/))if(w)for(const h of D.
 console.log('dictionary ok')}
 // ---- the mock test ----
 {const M=require('./mock.js'),D=require('./dict.js'),L=require('./lines.js');
+for(const set of[0,1]){M.use(set);a.deepEqual([M.PARTS.listen.items.length,M.PARTS.read.items.length],[15,20]);
 for(const k in M.PARTS){const it=M.PARTS[k].items;a.equal(it.reduce((n,x)=>n+x.pts,0),100);
 it.forEach((x,i)=>{a.equal(new Set(x.a||x.fix).size,4);a(M.KIND[x.k]&&x.why&&(x.say?!x.text:x.text&&x.en),k+i);if(x.k==='gap')a(/\( ㉠? ?\)/.test(x.text));
 for(const go of[0,1,2,3]){const o=M.options(k,i,go);a.deepEqual([...o].sort(),[...(x.a||x.fix)].sort());a.equal(o.filter((_,j)=>M.isRight(k,i,j,go)).length,1)}a(!M.isRight(k,i,null,0));
 for(const w of JSON.stringify([x,M.KIND[x.k]]).replace(/<[^>]*>|\( ?㉠? ?\)[을]?/g,' ').split(/[^가-힣]+/))if(w&&!/^[가나다라]$/.test(w))a(D.find(w).length,'dictionary: '+w)});
-for(const go of[0,1,2,3]){const all=it.map((_,i)=>M.options(k,i,go).indexOf(M.right(k,i)));a.equal(M.score(k,all,go),100);a.equal(M.score(k,all.map(()=>null),go),0);for(let j=0;j<4;j++)a(all.filter(x=>x===j).length<=it.length*.34)}}
-for(const l of M.lines)a(L.some(x=>x[0]===l[0]&&x[1]===l[1]),l[1]);
+for(const go of[0,1,2,3]){const all=it.map((_,i)=>M.options(k,i,go).indexOf(M.right(k,i)));a.equal(M.score(k,all,go),100);a.equal(M.score(k,all.map(()=>null),go),0);for(let j=0;j<4;j++)a(all.filter(x=>x===j).length<=it.length*.34)}}}M.use(0);
+for(const l of[...M.lines,...M.lines2])a(L.some(x=>x[0]===l[0]&&x[1]===l[1]),l[1]);
 a.deepEqual([79,80,139,140].map(M.level),[0,1,1,2]);console.log('mock ok')}
 // ---- why a particle was wrong ----
 {const G=require('./particles.js');for(const q of G.rounds.slice(0,4).flatMap(r=>r.q))for(const w of q.wrong){const e=G.explain(q,w);a(e.no.length>20&&e.tell&&!/undefined/.test(e.no),q.ko)}
