@@ -26,6 +26,29 @@ function chat(b) {
   return NABI.messages(b.topic, b.level === 'new' ? 'new' : 'some', t.map(x => x.me ? { me: true, text: x.text } : { ko: x.ko, en: x.en }));
 }
 
+const S = { type: 'STRING' }, pair = { type: 'OBJECT', properties: { ko: S, en: S }, required: ['ko', 'en'], propertyOrdering: ['ko', 'en'] };
+const KEYS = ['ko', 'en', 'understood', 'fix', 'why', 'try'];
+const SHAPE = { type: 'OBJECT', properties: { ko: S, en: S, understood: { type: 'BOOLEAN' }, fix: S, why: S, try: { type: 'ARRAY', items: pair } }, required: KEYS, propertyOrdering: KEYS };
+
+// One request to Gemini: [status, answer for the page, worth another try].
+async function once(body, key, said) {
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || MODEL)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(15000), body });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      // Written to the site's own log: Google's reason, never what anyone said.
+      console.error('Gemini', r.status, d.error?.status, String(d.error?.message || '').slice(0, 200));
+      return r.status === 429 ? [429, { code: 'daily_limit' }] : [502, { code: 'upstream_error' }, r.status >= 500];
+    }
+    const c = d.candidates?.[0];
+    if (!c || /SAFETY|BLOCKLIST|PROHIBITED|SPII/.test(c.finishReason || '')) return [422, { code: 'refused' }];
+    const text = (c.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+    const reply = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    if (!NABI.read(reply, said)) throw Error('no Korean in the reply');
+    return [200, { reply }];
+  } catch (e) { console.error('Nabi', e.name); return [502, { code: 'upstream_error' }, true]; }
+}
+
 async function handler(req, res) {
   const end = (status, body) => { res.statusCode = status; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(body)); };
   const { GEMINI_API_KEY: key, NABI_CODE: code } = process.env, h = req.headers, away = PAID_ONLY.has(h['x-vercel-ip-country']);
@@ -43,23 +66,9 @@ async function handler(req, res) {
   if (b.check) return end(200, { ok: true });
   const m = chat(b); if (!m) return end(400, { code: 'bad_request' });
   if (tooMany('chat' + who, 15, 6e4)) return end(429, { code: 'slow_down' });
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || MODEL)}:generateContent`, {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, signal: AbortSignal.timeout(25000),
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: [{ role: 'user', parts: [{ text: '(The learner joins the chat.)' }] }, ...m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] }))], generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 2048 } }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      // Written to the site's own log: Google's reason, never what anyone said.
-      console.error('Gemini', r.status, d.error?.status, String(d.error?.message || '').slice(0, 200));
-      return r.status === 429 ? end(429, { code: 'daily_limit' }) : end(502, { code: 'upstream_error' });
-    }
-    const c = d.candidates?.[0];
-    if (!c || /SAFETY|BLOCKLIST|PROHIBITED|SPII/.test(c.finishReason || '')) return end(422, { code: 'refused' });
-    const text = (c.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
-    const reply = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-    if (!NABI.read(reply, m.at(-1).content)) throw Error('no Korean in the reply');
-    return end(200, { reply });
-  } catch (e) { console.error('Nabi', e.name); return end(502, { code: 'upstream_error' }); }
+  const body = JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: [{ role: 'user', parts: [{ text: '(The learner joins the chat.)' }] }, ...m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] }))], generationConfig: { responseMimeType: 'application/json', responseSchema: SHAPE, maxOutputTokens: 2048 } });
+  // The free service is sometimes busy or sends half a reply, so it gets a second try. A used-up limit doesn't.
+  let out; for (let n = 0; n < 2; n++) { out = await once(body, key, m.at(-1).content); if (!out[2]) break; if (!n) await new Promise(r => setTimeout(r, 700)); }
+  return end(out[0], out[1]);
 }
 module.exports = handler;
