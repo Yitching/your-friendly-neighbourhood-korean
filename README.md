@@ -28,7 +28,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 
 ## Also in the app
 - **Word packs:** 144 everyday words in 12 themes, which then come back in Review
-- **Short scenes:** ten more situations, such as a market, hotel, pharmacy and subway. Listen, then play a part.
+- **Short scenes:** twenty more situations, such as a market, hotel, doctor, hair salon and skincare shop. Listen, then play a part.
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs
 - **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)

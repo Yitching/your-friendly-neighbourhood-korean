@@ -35,11 +35,13 @@ const all=[...stop(SCENES.cafe,cafe),...stop(SCENES.taxi,taxi),...stop(SCENES.st
 const have=new Set(all.map(l=>l[1].replace(/[.!]$/,'')));
 for(const c of Object.values(SCENES))for(const[t]of Object.values(c.talk.HINTS).flat())if(!have.has(t.replace(/[.!]$/,''))){have.add(t.replace(/[.!]$/,''));all.push(['r',t])}
 // The beginner course, word packs and short scenes. Dialogue lines need their own voice; single words reuse any recording.
-const by=new Set(all.map(l=>l.join('|').replace(/[.!]$/,''))),single=K.lines.length-K.scenes.flatMap(s=>s.d).length;
+const by=new Set(all.map(l=>l.join('|').replace(/[.!]$/,''))),single=K.lines.length-K.scenes.slice(0,10).flatMap(s=>s.d).length;
 K.lines.forEach(([w,t],i)=>{const k=t.replace(/[.!]$/,'');if(i<single?have.has(k):by.has(w+'|'+k))return;have.add(k);by.add(w+'|'+k);all.push([w,t])});
 // The particle game reuses any recording of the same sentence.
 for(const l of require('./particles.js').lines){const k=l[1].replace(/[.!]$/,'');if(!have.has(k)){have.add(k);all.push(l)}}
 // The Longer answers game: Nabi asks in Nabi's own voice, and the answers reuse any recording.
 const LA=require('./longer.js');for(const l of [...LA.asked.map(t=>[SCENES.river.who,t]),...LA.lines.map(t=>['r',t])]){const k=l[1].replace(/[.!]$/,''),q=l[0]==='r'?have.has(k):by.has(l[0]+'|'+k)||all.some(x=>x[0]===l[0]&&x[1]===l[1]);if(!q){have.add(k);by.add(l[0]+'|'+k);all.push(l)}}
+// Short scenes added later. They go last so that earlier clips keep their numbers.
+for(const x of K.scenes.slice(10).flatMap(s=>s.d))if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

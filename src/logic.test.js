@@ -93,7 +93,7 @@ for(const l of X.read){a(l.d.length>=5);a.equal(new Set(l.d.map(x=>x[l.signs?3:2
 const K=require('./course.js'),rm=require('./roman.js');
 for(const s of K.steps){a.equal(s.d.length,6);a.equal(new Set(s.d.map(x=>x[1])).size,6,s.name);for(const t of s.try){a.equal(new Set(t.slice(1,4)).size,3);for(const x of t.slice(1,4))a(s.d.some(y=>y[0]===x),x)}}
 for(const[n,d]of K.packs){a.equal(d.length,12,n);a.equal(new Set(d.map(x=>x[0])).size,12,n);a.equal(new Set(d.map(x=>x[1])).size,12,n)}
-for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
+for(const s of K.scenes){a(K.GROUPS.includes(s.in),s.name);a(s.d.some(x=>x[0]==='o'));s.d.forEach((x,i)=>{a.equal(x.length,3);if(i)a.notEqual(x[0],s.d[i-1][0],s.name)})}a.equal(K.scenes.length,20);for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
 for(const l of K.lines){need(l[1]);a(/^[a-z ,.!?'\-]+$/i.test(rm(l[1])),l[1]+rm(l[1]))}
 for(const[k,v]of Object.entries({감사합니다:'gam-sa-ham-ni-da',못해요:'mo-tae-yo',읽어요:'il-geo-yo',괜찮아요:'gwaen-cha-na-yo',박물관:'bang-mul-gwan',같이:'ga-chi',없어요:'eop-sseo-yo',연락:'yeol-lak','할 수 있어요':'hal ssu i-sseo-yo'}))a.equal(rm(k),v);
 {globalThis.COURSE=K;const P=blank();for(let i=0;i<12;i++)V.learn(P,`pack2-w${i}`,i===3,100);a.equal(V.due(P,SC,101).length,12);const c=V.learned(P,SC)[3];a.equal(c.kind,'hear');a.equal(new Set([c.en,...c.wrong]).size,3);P.rev['pack2-w3'].b=2;a.equal(V.learned(P,SC)[3].kind,'build');delete globalThis.COURSE}
