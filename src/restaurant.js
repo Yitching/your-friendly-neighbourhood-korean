@@ -1,5 +1,5 @@
 // Restaurant conversation logic. Shares parse() and won() with the café in logic.js.
-if (typeof require !== 'undefined') var { parse, won } = require('./logic.js');
+if (typeof require !== 'undefined') var { parse, won, TEN, BROWSE, HOWLONG, NOTIME, MOMENT } = require('./logic.js');
 const FOOD = (() => {
   // name: [price, spicy, needs two portions, English]
   const DISHES = { 불고기: [15000, 0, 1, 'bulgogi'], 삼겹살: [15000, 0, 1, 'grilled pork belly'], 비빔밥: [9000, 0, 0, 'bibimbap'], 냉면: [9000, 0, 0, 'naengmyeon'], 된장찌개: [9000, 0, 0, 'soybean paste stew'], 김치찌개: [9000, 1, 0, 'kimchi stew'], 떡볶이: [6000, 1, 0, 'tteokbokki'] };
@@ -77,19 +77,24 @@ const FOOD = (() => {
     end: o.left ? ['네, 다음에 또 오세요!', 'No problem, come again!'] : ['조심히 가세요!', 'Take care on your way!'],
   }[st]);
 
-  const counted = t => { const m = t.match(/(한|두|세|네|다섯|여섯|일곱|여덟|[일이삼사오육]|\d)(명|분|사람)/), w = m ? m[1] : /혼자|하나/.test(t) ? '한' : (t.match(/둘|셋|넷/) || [''])[0]; return { 한: 1, 일: 1, 두: 2, 둘: 2, 이: 2, 세: 3, 셋: 3, 삼: 3, 네: 4, 넷: 4, 사: 4, 다섯: 5, 오: 5, 여섯: 6, 육: 6, 일곱: 7, 여덟: 8 }[w] || +w || 0; };
+  const counted = t => { const m = t.match(/(한|두|세|네|다섯|여섯|일곱|여덟|[일이삼사오육]|\d)(명|분|사람)/), w = m ? m[1] : /혼자|하나/.test(t) ? '한' : /친구(하고|랑|와)/.test(t) ? '둘' : (t.match(/둘|셋|넷/) || [''])[0]; return { 한: 1, 일: 1, 두: 2, 둘: 2, 이: 2, 세: 3, 셋: 3, 삼: 3, 네: 4, 넷: 4, 사: 4, 다섯: 5, 오: 5, 여섯: 6, 육: 6, 일곱: 7, 여덟: 8 }[w] || +w || 0; };
+  const SORRY = ['아이고, 미안해요. 다음에는 더 맛있게 해 드릴게요.', "Oh dear, I'm sorry. I'll make it better next time."];
+  const BEST = /메뉴|추천|뭐가(제일|가장|여기서)?(맛있|좋|유명|인기|잘나)|맛있는(거|게|것|건|음식)|뭐(를|가)?먹으면|유명한|인기|잘나가는/;
   function answer(order, st, text) {
     const p = parse(text), o = { ...order, dishes: order.dishes.map(d => [...d]) }, r = { casual: p.casual }, t = text.replace(/[\s.,!?~]/g, ''), has = x => x.test(t);
     if (st === 'order' || st === 'more') delete o.offer;
     if (p.rescue) return { ...r, ok: true, rescue: true, meaning: p.meaning, o: order };
     if (st === 'bye') { if (has(/안녕히|감사|고마|잘먹|또올|네|수고/)) o.bye = true; return { ...r, ok: !!o.bye, o }; }
     if (p.leave) { o.left = true; return { ...r, ok: true, o }; }
+    if (st === 'wait' && HOWLONG.test(t)) return { ...r, ok: true, sure: true, o: order, reply: TEN };
+    if (st === 'wait' && NOTIME.test(t)) return { ...r, ok: true, sure: true, o: { ...o, left: true } };
+    if ((st === 'order' || st === 'more') && MOMENT.test(t)) return { ...r, ok: true, sure: true, o: order, reply: BROWSE };
     let ok = false, reply;
     const yes = (p.yes || has(/좋아요|부탁|주세요|할게요/)) && !p.no, no = p.no || has(/됐어요|필요없/);
     const named = Object.keys(DISHES).filter(k => t.includes(k)).sort((a, b) => t.indexOf(a) - t.indexOf(b));
     switch (st) {
       case 'people':
-        if (has(/(한|두|세|네|다섯|여섯|일곱|여덟|[일이삼사오육]|\d)(명|분|사람)|혼자|둘|셋|넷|하나/)) { o.people = ok = true; o.n = counted(t); if (o.twist !== 'wait') reply = ['네, 편한 데 앉으세요.', 'Okay, sit wherever you like.']; }
+        if (has(/(한|두|세|네|다섯|여섯|일곱|여덟|[일이삼사오육]|\d)(명|분|사람)|혼자|둘|셋|넷|하나|친구(하고|랑|와)/)) { o.people = ok = true; o.n = counted(t); if (o.twist !== 'wait') reply = ['네, 편한 데 앉으세요.', 'Okay, sit wherever you like.']; }
         break;
       case 'wait':
         if ((yes || p.fine || has(/기다릴|있어요/)) && !p.no) { o.twistDone = ok = true; reply = ['고마워요. 이쪽으로 앉으세요.', 'Thank you. Please sit over here.']; }
@@ -117,7 +122,7 @@ const FOOD = (() => {
           // With food already ordered, "not spicy, please" is about that. Otherwise it is a hint about what to suggest.
           if (o.dishes.length && !but && !has(/(거|것|걸)(도|로|을|를)?(주세요|있|먹)|음식/)) { reply = noted(d); if (d.mild || d.hot) o.spice = true; }
           else { o.offer = suggest(o, { ...d, mild: d.mild || o.mild, not: but }); if (!o.offer) reply = SAY.none; }
-        } else if (!want.length && o.seed && has(/메뉴|추천|뭐가맛있|맛있는거|아무거나/)) { ok = true; o.offer = suggest(o, { mild: o.mild }); }
+        } else if (!want.length && o.seed && (has(BEST) || has(/아무거나/))) { ok = true; o.offer = suggest(o, { mild: o.mild }); }
         else if (has(/매워요|매운거|안매운|맵나요|매운가요/)) {
           ok = true;
           reply = !named.length ? ['김치찌개는 맵고, 비빔밥은 안 매워요.', "The kimchi stew is spicy, and the bibimbap isn't."] : DISHES[named[0]][1] ? ['네, 좀 매워요.', "Yes, it's a bit spicy."] : ['아니요, 안 매워요.', "No, it isn't spicy."];
@@ -131,18 +136,20 @@ const FOOD = (() => {
             if (have) have[1] = Math.min(q, 2); else if (o.dishes.length < 2) o.dishes.push([k, Math.min(q, 2)]);
             else reply = ['죄송해요, 한 번에 두 가지만 돼요.', 'Sorry, only two dishes at a time.'];
           }
-        } else if (has(/메뉴|추천|뭐가맛있|맛있는거/)) { ok = true; reply = ['우리 집은 불고기가 제일 맛있어요.', 'Our bulgogi is the best thing here.']; }
+        } else if (has(BEST)) { ok = true; reply = ['우리 집은 불고기가 제일 맛있어요.', 'Our bulgogi is the best thing here.']; }
         else if (has(/반찬|김치/)) { ok = o.banchan = true; reply = ['네, 반찬 더 드릴게요!', "Sure, I'll bring more side dishes!"]; }
         else if (has(/물/)) { ok = true; reply = ['물은 셀프예요. 저기 있어요.', "Water is self-service. It's over there."]; }
-        else if (st === 'more' && (no || p.fine || has(/^없어요|다예요|이것만|이거만/))) o.enough = ok = true;
+        else if (st === 'more' && (no || p.fine || has(/^없어|다예요|이것만|이거만|이거면|이것(으로|이면)|전부|충분/))) o.enough = ok = true;
         else if (has(/있어요|주세요|먹고싶어요|시킬게요/)) { ok = true; reply = ['죄송해요, 그건 없어요.', "Sorry, we don't have that."]; }
         break; }
       case 'min':
-        if (no) { o.tried = [...(o.tried || []), ...o.dishes.filter(([k, q]) => DISHES[k][2] && q < 2).map(d => d[0])]; o.dishes = o.dishes.filter(([k, q]) => !DISHES[k][2] || q > 1); o.twistDone = ok = true; }
+        // One portion isn't on offer, so the same question comes again.
+        if (has(/(일|한|1)인분|하나만|한개만/)) ok = true;
+        else if (no) { o.tried = [...(o.tried || []), ...o.dishes.filter(([k, q]) => DISHES[k][2] && q < 2).map(d => d[0])]; o.dishes = o.dishes.filter(([k, q]) => !DISHES[k][2] || q > 1); o.twistDone = ok = true; }
         else if (yes || p.fine || has(/이인분|2인분|두개/)) { o.dishes = o.dishes.map(([k, q]) => [k, DISHES[k][2] ? 2 : q]); o.twistDone = ok = true; }
         break;
       case 'spicy':
-        if (has(/안맵|덜맵|맵지않|안매운|덜매운/)) { o.spice = ok = true; reply = ['네, 안 맵게 해 드릴게요.', "Okay, I'll make it not spicy."]; }
+        if (has(/안맵|안매우|덜맵|맵지않|안매운|덜매운/)) { o.spice = ok = true; reply = ['네, 안 맵게 해 드릴게요.', "Okay, I'll make it not spicy."]; }
         else if (no || has(/못먹|안먹/)) { ok = true; o.dishes = o.dishes.filter(([k]) => !DISHES[k][1]); }
         else if (yes || p.fine || has(/매운거/)) o.spice = ok = true;
         break;
@@ -152,7 +159,8 @@ const FOOD = (() => {
         else if (yes || has(/감사|고마/)) o.nudge = ok = true;
         break;
       case 'banchan': if (yes || no || p.fine || has(/반찬|김치|배불/)) o.banchan = ok = true; break;
-      case 'enjoy': if (yes || no || has(/맛있|배불|최고|잘먹/)) { o.enjoyed = ok = true; if (!no) reply = ['아이고, 고마워요!', 'Oh, thank you, dear!']; } break;
+      case 'enjoy': if (has(/맛(이)?없|별로|안맛있|짰|짜요|싱거/)) return { ...r, ok: true, sure: true, o: { ...o, enjoyed: true }, reply: SORRY };
+        if (yes || no || has(/맛있|배불|최고|잘먹/)) { o.enjoyed = ok = true; if (!no) reply = ['아이고, 고마워요!', 'Oh, thank you, dear!']; } break;
       case 'pay':
         if (has(/얼마/)) ok = true;
         else if (has(/[천만백0]원/) && !p.pay) { ok = true; reply = ['네, 맞아요.', "Yes, that's right."]; }
@@ -189,6 +197,6 @@ const FOOD = (() => {
     pay: ['계산할게요', '"I\'d like to pay." Usually said at the counter by the door.'],
     bye: ['안녕히 계세요', '계세요 is "stay", for when you leave. 안녕히 가세요 is what the person staying says.'],
   };
-  return { newOrder, nextState, line, answer, HINTS, TIPS, DISHES, LINES, hints, SAY, describe, suggest };
+  return { newOrder, nextState, line, answer, HINTS, TIPS, DISHES, LINES, hints, SAY, SORRY, describe, suggest };
 })();
 if (typeof module !== 'undefined') module.exports = FOOD;

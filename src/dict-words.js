@@ -475,7 +475,6 @@ const DICTWORDS = (() => {
 사다|사요|buy
 팔리다|팔려요|be sold
 먹다|먹어요|eat
-마시다|마셔요|drink
 드시다|드세요|eat, drink (respectful)
 자다|자요|sleep
 주무시다|주무세요|sleep (respectful)
@@ -557,6 +556,7 @@ const DICTWORDS = (() => {
 미안하다||be sorry
 감사하다||be thankful
 고맙다|고마워요|be thankful
+아쉽다|아쉬워요|be a shame, be disappointing
 반갑다|반가워요|nice to meet you, glad
 안녕하다||be well: hello
 실례하다||excuse me

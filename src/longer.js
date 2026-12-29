@@ -3,6 +3,7 @@
 // mid: the detail goes just before the verb. e: English for [short, long, more, ask]. more and ask are whole sentences.
 const LONGER = (() => {
   const FX = typeof FIX === 'undefined' ? require('./fix.js') : FIX;
+  const EV = typeof everyday === 'undefined' ? require('./logic.js').everyday : everyday;
   const C = 'It ends in a consonant, so it needs the other shape.', V = 'It ends in a vowel, so it needs the other shape.';
   const doing = p => [p + '에서', [p + '에', '에 is for going or being there. You did something there, so use 에서.'], [p + '을', '을 marks what you act on, not where.']];
   const doingV = p => [p + '에서', [p + '에', '에 is for going or being there. You do something there, so use 에서.'], [p + '를', '를 marks what you act on, not where.']];
@@ -59,10 +60,10 @@ const LONGER = (() => {
   }
   // Saying it aloud: is every piece there? Dropping a particle is fine. missing holds the first piece left out.
   function said(text, x) {
-    const long = at(x, 3), read = [text, ...FX.readings(text, [long, at(x, 5)])];
+    const long = at(x, 3), plainer = EV(text), read = [text, plainer, ...FX.readings(text, [long, at(x, 5)])];
     if (read.some(t => FX.like(t, long) >= .88 || FX.like(t, at(x, 5)) >= .85)) return { ok: true };
     let miss = null;
-    for (const t of read) { const s = plain(t), gone = [x.w[0], x.v[0], x.d[0]].filter(k => !s.includes(plain(k))); if (!gone.length) return { ok: true }; if (!miss || gone.length < miss.length) miss = gone; }
+    for (const t of read) { const s = plain(t), gone = [x.w[0], x.v[0], x.d[0]].filter(k => !s.includes(plain(k)) && !(k.endsWith('로') && s.includes(plain(k).replace(/으?로$/, '') + '타고'))); if (!gone.length) return { ok: true }; if (!miss || gone.length < miss.length) miss = gone; }
     return { ok: false, missing: miss.length < 3 ? miss[0] : '' };
   }
   const all = rounds.flatMap(r => r.q);

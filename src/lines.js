@@ -68,5 +68,12 @@ for(const [k,t] of require('./guess.js').lines){const w=k==='r'?'r':SCENES[k].wh
 for(const [w,t] of require('./mock.js').lines2)if(!all.some(l=>l[0]===w&&l[1]===t))all.push([w,t]);
 // The word packs added later.
 themed(K.WORD0+43);
+// Replies added when more ways of answering were understood, then two late clues for the Describe it game.
+const B=require('./logic.js'),MORE=require('./river.js').MORE;
+for(const [k,l] of [['cafe',B.TEN],['cafe',B.BROWSE],['food',B.TEN],['food',require('./restaurant.js').SORRY],['food',B.BROWSE],['taxi',require('./taxi.js').HERE],...['cafe','taxi','store','food','street'].map(k=>[k,B.HOLD]),...Object.values(MORE).flatMap(x=>[['river',[x[0]]],['river',[x[1]]]]),['river',['네, 천천히 해요.']],['river',['응, 천천히 해.']]])
+  if(!all.some(x=>x[0]===SCENES[k].who&&x[1]===l[0]))all.push([SCENES[k].who,l[0]]);
+for(const [w,t] of require('./guess.js').lines2)if(!all.some(l=>l[1]===t))all.push([w,t]);
+// Reworded sentences. The old recording keeps its place, so saved clips stay right, and the new one goes at the end.
+for(const [was,now] of [['못 가요. 왜냐하면 일이 많아요.','못 가요. 왜냐하면 일이 많거든요.'],['입을 크게 여세요.','입을 크게 벌리세요.']]){const i=all.findIndex(l=>l[1]===now);all[i]=['r',was];all.push(['r',now])}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

@@ -56,17 +56,17 @@ const STREET = (() => {
         if (w.right.test(t) && !w.wrong.test(t)) { o.checked = ok = true; reply = ['네, 맞아요!', "Yes, that's right!"]; }
         else if (w.wrong.test(t)) { ok = true; o.told = false; note = 'Clear Korean, but not the way they said. Listen for the direction word.'; reply = ['아니요, 다시 한번 들어 보세요.', 'No, listen one more time.']; }
         break;
-      case 'closed': if (yes || no || has(/내일|그럼|알겠|아쉽/)) { o.twistDone = ok = true; reply = ['내일은 아홉 시에 열어요.', 'It opens at nine tomorrow.']; } break;
+      case 'closed': if (yes || no || has(/내일|그럼|알겠|아쉽|몇시|언제/)) { o.twistDone = ok = true; reply = ['내일은 아홉 시에 열어요.', 'It opens at nine tomorrow.']; } break;
       case 'far':
-        if (no || has(/없어/)) { o.twistDone = ok = true; reply = ['그럼 편의점에서 살 수 있어요.', 'Then you can buy one at a convenience store.']; }
+        if (no || has(/없어|어디/)) { o.twistDone = ok = true; reply = ['그럼 편의점에서 살 수 있어요.', 'Then you can buy one at a convenience store.']; }
         else if (yes || has(/있어/)) o.twistDone = ok = true;
         break;
       case 'together': if (yes || no || has(/혼자/)) { o.twistDone = ok = true; if (!no && !has(/혼자|^괜찮/)) reply = ['네, 같이 가요!', "Great, let's go together!"]; } break;
-      case 'praise': if (yes || no || has(/배웠|배워|앱|혼자|학교|드라마|유튜브|친구|감사|고마|집에서|책|노래/)) { o.praised = ok = true; reply = ['와, 대단해요!', "Wow, that's impressive!"]; } break;
+      case 'praise': if (yes || no || has(/배웠|배워|앱|혼자|학교|드라마|유튜브|친구|감사|고마|집에서|책|노래|한국|대학|선생|수업|공부|아직|유투브|인터넷|넷플릭스|케이팝|영화/)) { o.praised = ok = true; reply = ['와, 대단해요!', "Wow, that's impressive!"]; } break;
       case 'more':
         if (has(/몇시|언제/)) { ok = true; reply = ['여섯 시에 닫아요.', 'It closes at six.']; }
         else if (NEAR.test(t) || FAR.test(t)) { ok = true; reply = ['그것도 그쪽에 있어요.', "That's over that way too."]; }
-        else if (no || p.fine || has(/없어요|감사|고마|다예요/)) o.more = ok = true;
+        else if (no || p.fine || has(/없어요|감사|고마|다예요|됐어|됐습/)) o.more = ok = true;
         break;
     }
     return { ...r, ok, o, reply, note };

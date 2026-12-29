@@ -31,12 +31,12 @@ let shownTalk=0;
 const whyCard=(q,no,mine)=>{const tell=PARTICLES.explain(q,q.wrong?.[0]).tell;return `<div class="fb why">${no?`<b>Why not <span lang="ko">${mine}</span>?</b><p>${no}</p>`:''}<b>Why <span lang="ko">${q.ans}</span>?</b><p>${q.why}</p>${tell?`<b>How to tell next time</b><p>${tell}</p>`:''}</div>`};
 const wrongs=(a,x,k,n=3)=>mix(a.filter(y=>y!==x&&y[k]!==x[k])).slice(0,n).map(y=>y[k]);
 const LESSONKINDS={
-  step:()=>{const l=COURSE.steps[lesson];return[...mix(l.d.map((x,i)=>({id:`step${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l.d,x,1),after:x[0]}))),...l.try.map(t=>({say:t[1],who:'r',title:'What do you say?',ask:t[0],ans:t[1],opts:[t[2],t[3]],ko:1,after:t[1],why:t[4]}))]},
+  step:()=>{const l=COURSE.steps[lesson];return[...mix(l.d.map((x,i)=>({id:`step${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l.d,x,1),after:x[0],from:l.d}))),...l.try.map(t=>({say:t[1],who:'r',title:'What do you say?',ask:t[0],ans:t[1],opts:[t[2],t[3]],ko:1,after:t[1],why:t[4],from:l.d}))]},
   pack:()=>{const l=COURSE.packs[lesson][1];
     // Themed packs: hear it, choose it, and use it in a sentence. Which word gets which question changes each time.
-    if(l[0][3]){const t=Math.random()*3|0;return mix(l.map((x,i)=>{const id=`pack${lesson}-w${i}`,ex=PATH.plain(x[2]),o={id,who:'r',again:1,why:`means "${x[1]}". <span lang="ko">${ex}</span> ${x[3]}`};
+    if(l[0][3]){const t=Math.random()*3|0;return mix(l.map((x,i)=>{const id=`pack${lesson}-w${i}`,ex=PATH.plain(x[2]),o={id,who:'r',again:1,from:l,en:x[1],why:`means "${x[1]}". <span lang="ko">${ex}</span> ${x[3]}`};
       return (i+t)%3===0?{...o,say:x[0],title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:x[0]}:(i+t)%3===1?{...o,say:x[0],title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}:{...o,say:ex,title:'What goes in the gap?',ask:`<span class="ko" lang="ko" style="font-size:24px">${PATH.swap(x[2],'<u>\u2003\u2003</u>')}</span><small>${x[3]}</small>`,ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}}))}
-    return mix(l.map((x,i)=>i%2?{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:`${x[0]}`}:{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]}))},
+    return mix(l.map((x,i)=>({from:l,en:x[1],...(i%2?{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l,x,1),after:`${x[0]}`}:{id:`pack${lesson}-w${i}`,say:x[0],who:'r',title:'Which one is it?',ask:x[1],ans:x[0],opts:wrongs(l,x,0),ko:1,after:x[0]})})))},
   part:()=>PARTICLES.pick(P,lesson).map(q=>{const line=w=>q.s.replace(/\[.+?\]/,w);return{id:q.id,say:q.ko,who:'r',ko:1,why:q.why,after:q.ko,again:1,no:o=>PARTICLES.explain(q,o),...(q.fix?{title:'Which one is right?',ask:q.en,ans:q.ko,opts:q.wrong.map(line)}:{title:'What goes in the gap?',ask:`${q.when?`<small>${q.when}</small>`:''}<span class="ko" lang="ko" style="font-size:24px">${line('<u>\u2003\u2003</u>')}</span><small>${q.en}</small>`,ans:q.ans,opts:q.wrong})}}),
   talk:()=>COURSE.scenes[lesson].ask.map(a=>({title:'Did you catch it?',ask:a[0],ans:a[1],opts:a.slice(2),after:''})),
 };
@@ -92,4 +92,7 @@ const LESSONACT={
 // Pronunciation in English letters under any Korean on the page, when switched on.
 function sounds(){if(!P.roman||P.mode==='read'||testing())return;for(const e of document.querySelectorAll('#body [lang=ko],#bub [lang=ko],#postertext [lang=ko]')){
   const t=e.textContent;if(!/[가-힣]/.test(t)||/[ㄱ-ㅎㅏ-ㅣ()\/+→]/.test(t)||e.querySelector('.rm')||e.matches('input,textarea,.dot')||e.closest('#live,.why,[data-a=phrase],.map,.parts,summary'))continue;
-  const s=document.createElement('small');s.className='rm';s.lang='en';s.textContent=roman(t.replace(/~/g,'').trim());e.append(s)}}
+  const s=document.createElement('small');s.className='rm';s.lang='en';const r=roman(t.replace(/~/g,'').trim());
+  // In the middle of a sentence the sounds go in brackets. On its own line they go underneath.
+  const mid=e.localName==='span'&&getComputedStyle(e).display==='inline'&&[...e.parentNode.childNodes].some(n=>n!==e&&n.nodeType===3&&/[A-Za-z]/.test(n.data));
+  if(mid)s.className='rm in';s.textContent=mid?` (${r})`:r;e.append(s)}}

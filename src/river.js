@@ -1,5 +1,5 @@
 // Making friends: open questions, reactions, and questions back. Shares parse() with the café in logic.js.
-if (typeof require !== 'undefined') var { parse } = require('./logic.js');
+if (typeof require !== 'undefined') var { parse, LANDS } = require('./logic.js');
 const RIVER = (() => {
   // Everything Nabi says: [polite, casual, English]. The casual version is used once you agree to drop 요.
   const ASK = {
@@ -54,8 +54,13 @@ const RIVER = (() => {
     qhard: ['저는 영어 공부가 어려워요.', '나는 영어 공부가 어려워.', 'Studying English is hard for me.'],
     qhmm: ['음, 저도 잘 모르겠어요.', '음, 나도 잘 모르겠어.', "Hmm, I'm not sure either."],
   };
+  // Replies added later. They are recorded after everything else, so they stay out of LINES.
+  const MORE = {
+    bad: ['아이고, 힘들었겠어요!', '아이고, 힘들었겠다!', 'Oh no, that must have been tough!'],
+    shame: ['아, 아쉬웠겠어요!', '아, 아쉬웠겠다!', "Oh, that's a shame!"],
+    isee: ['아, 그렇군요!', '아, 그렇구나!', 'Ah, I see!'],
+  };
   const BACK = { name: 'qname', from: 'qhome', did: 'qdid', food: 'qfood', hard: 'qhard', why: 'qeng', ask: 'qlike', age: 'qage' };
-  const LANDS = /싱가포르|싱가폴|미국|영국|호주|캐나다|일본|중국|대만|홍콩|태국|베트남|필리핀|말레이시아|인도|프랑스|독일|스페인|이탈리아|브라질|멕시코|러시아|네덜란드|스웨덴|뉴질랜드|아일랜드|몽골|튀르키예|터키|이집트|폴란드|스위스|한국/;
   const PAST = /[가-힣](았|었)(어|습|는데|지만|다|고)|[했갔왔봤샀탔났렸웠셨잤쳤꼈썼](어|습|는데|지만|다|고)/;
   const newOrder = twist => ({ twist, asked: 0 });
   const pick = (o, x) => [o.banmal && x[1] || x[0], x[2]];
@@ -83,40 +88,48 @@ const RIVER = (() => {
     const p = parse(text), o = { ...order }, r = { casual: p.casual && !o.banmal && st !== 'speak' }, t = text.replace(/[\s.,!?~]/g, ''), has = x => x.test(t);
     const back = has(/나비씨는|나비는|너는|넌요?$|그쪽은|는요$|[은는]어때/);
     if (p.meaning || (p.rescue && !has(/싶|갔|왔|가고|오고|모르겠지만/))) return { ...r, ok: true, rescue: true, meaning: p.meaning, o: order };
-    if (st === 'bye') { if (has(/안녕|또|봐|봬|만나|재미|재밌|감사|고마|반가|^네|^응|잘가|연락/)) o.bye = true; return { ...r, ok: !!o.bye, o }; }
+    if (st === 'bye') { if (has(/안녕|또|봐|봬|만나|재미|재밌|감사|고마|반가|그럼|좋|^네|^응|잘가|연락/)) o.bye = true; return { ...r, ok: !!o.bye, o }; }
     if (st !== 'invite' && has(/안녕히|다음에(봐|만나|또)|갈게요?$|가야돼|가야해/) && !has(/왔|갔/)) { o.left = true; return { ...r, ok: true, o }; }
     let key = '', note, ok = false;
-    const no = p.no || has(/^없어|아직|못/), yes = p.yes || p.fine;
+    const no = p.no || has(/^없어|아직|못/), yes = p.yes || p.fine, not = has(/안좋|별로|(^|[^안])싫|지(는|도)?(않|못)/);
     switch (st) {
       case 'name':
         if (has(/^(안녕하세요|안녕|반가워요|만나서반가워요)$/)) ok = true;
-        else if (t.length > 1 && !has(/^(네|예|응|아니요?)$|뭐|무슨|어디/)) { o.name = true; key = 'name'; if (!has(/저는|이름|예요|이에요|에요|라고|입니다|야$/)) note = 'Understood. In a sentence, say 저는 + your name + 예요 (or 이에요 after a consonant).'; }
+        else if (t.length > 1 && !has(/^(네|예|응|아니요?)$|뭐|무슨|어디|잠깐|잠시/)) { o.name = true; key = 'name'; if (!has(/저는|이름|예요|이에요|에요|라고|입니다|야$/)) note = 'Understood. In a sentence, say 저는 + your name + 예요 (or 이에요 after a consonant).'; }
         break;
       case 'from':
         if (LANDS.test(t) || has(/에서왔|사람이|출신|에서살/)) { o.from = true; key = 'from'; if (!has(/왔|사람|출신|살/)) note = 'Understood. The full sentence is your country + 에서 왔어요.'; }
         break;
       case 'speak':
-        if (no || has(/존댓말|불편/)) { o.twistDone = true; key = 'polite'; }
+        if (no || not || has(/존댓말|불편|안돼|안되/)) { o.twistDone = true; key = 'polite'; }
         else if (yes || has(/좋아|놓|편하게|반말|그래|콜/)) { o.twistDone = o.banmal = true; key = 'casual'; }
         break;
       case 'did':
-        if (has(/아직|안했|못했|아무것도/)) { o.did = true; key = 'notyet'; }
+        if (has(/(잃|아팠|아파|다쳤|싸웠|놓쳤|감기|배탈|토했|울었|슬펐|무서웠|미안|힘들었|추웠|더웠|혼났|넘어졌|도둑)/) && !has(/찾았|안(아팠|힘들|추|더|다)/)) { o.did = true; key = 'bad'; }
+        else if (has(/맛없|맛이없|재미없|재미가없|별로|안좋|나빴|지루|비쌌/) || PAST.test(t) && has(/지(는)?(않|못)(았|했)/)) { o.did = true; key = 'shame'; }
+        else if (has(/아직|아무것도|(^|[^미편불동])(안|못)(했|갔|먹|봤|왔|샀|놀|마셨|가봤)/)) { o.did = true; key = 'notyet'; }
         else if (PAST.test(t)) { o.did = true; key = has(/먹|마셨/) ? 'ate' : 'went'; }
         else if (has(/(가|먹어|봐|마셔|사|해|쇼핑|구경|여행)(요|이요)?$/)) { o.did = true; key = has(/먹|마셔/) ? 'ate' : 'went'; note = 'Understood. It already happened, so use the past: 가요 → 갔어요, 먹어요 → 먹었어요, 해요 → 했어요.'; }
         break;
       case 'food':
-        if (no || has(/없|안먹|싫/)) { o.food = true; key = 'mild'; }
+        // "No problem", "nothing I can't eat" and "I can't get enough of it" all have a 없 or a 못 in them.
+        if (has(/문제없|없어서못|안싫|안매우면|(못먹는|안먹는|싫어하는|가리는)(거|게|것|건|음식)?(은|이|도)?(하나도)?(없|아니)/)) { o.food = true; key = 'hot'; }
+        else if (no || not || has(/없|안먹|무서/)) { o.food = true; key = 'mild'; }
         else if (yes || has(/있|좋아|잘먹|조금|먹어/)) { o.food = true; key = 'hot'; }
         break;
       case 'hard':
         if (has(/지만|는데/)) { o.hard = true; key = 'feel'; }
-        else if (has(/어려|어렵|힘들|복잡/)) { o.hard = true; key = 'good'; }
+        else if (has(/안(어려|힘들|복잡|지루)|(어렵|힘들|복잡하|지루하)지(는|도)?않/)) { o.hard = true; key = 'glad'; }
+        else if (has(/재미없|재미가없|지루|별로|안(좋|재미|재밌)|(좋|재미있|재밌)지(는|도)?않|싫/)) { o.hard = true; key = 'feel'; }
+        else if (has(/어려|어렵|힘들|복잡|안쉬|쉽지/)) { o.hard = true; key = 'good'; }
         else if (has(/쉬|쉽|재미|재밌|좋|괜찮/)) { o.hard = true; key = 'glad'; }
         break;
       case 'why':
         if (has(/드라마|케이팝|노래|음악|가수|영화|음식|아이돌|kpop/i)) { o.why = true; key = 'same'; }
         else if (has(/좋아|싶|친구|가족|여행|회사|일때문|재미|재밌|때문|니까|려고|[가-힣]서/)) { o.why = true; key = 'cool'; }
-        if (key && !has(/서|니까|때문|려고/)) note = 'Understood. To give it as a reason, join it with -아/어서: 좋아해요 → 좋아해서 배워요.';
+        else if (has(/남편|아내|와이프|남자친구|여자친구|부모|엄마|아빠|어머니|아버지|할머니|할아버지|결혼|일하|일해|학교|대학|공부|직장|시험|한국(사람|인)|한국에(서)?(살|사)/)) { o.why = true; key = 'cool'; }
+        else if (has(/그냥|이유(는|가)?없/)) { o.why = true; key = 'isee'; }
+        if (key && key !== 'isee' && !has(/서|니까|때문|려고/)) note = 'Understood. To give it as a reason, join it with -아/어서: 좋아해요 → 좋아해서 배워요.';
         break;
       case 'ask': {
         const q = question(t);
@@ -126,17 +139,18 @@ const RIVER = (() => {
         break;
       }
       case 'age':
-        if (has(/살|스물|서른|마흔|쉰|예순|열|\d|비밀|십/)) { o.twistDone = true; key = has(/스물다섯|25/) ? 'twin' : 'thanks'; if (has(/[이삼사오육칠팔구]?십[일이삼사오육칠팔구]?살/)) note = 'Understood. Ages with 살 use the other numbers: 스물, 서른, 마흔 instead of 이십, 삼십, 사십.'; }
+        if (has(/몇년생|몇살/)) key = 'qage';
+        else if (has(/살|스물|서른|마흔|쉰|예순|열|\d|비밀|십/)) { o.twistDone = true; key = has(/스물다섯|25/) ? 'twin' : 'thanks'; if (has(/[이삼사오육칠팔구]?십[일이삼사오육칠팔구]?살/)) note = 'Understood. Ages with 살 use the other numbers: 스물, 서른, 마흔 instead of 이십, 삼십, 사십.'; }
         break;
       case 'invite':
         if (has(/[일월화수목금]요일|내일|모레/)) { o.twistDone = true; key = 'other'; }
-        else if (no || has(/안돼|바빠|바쁘|없|다음에|미안/)) { o.twistDone = true; key = 'nextt'; }
-        else if (yes || has(/좋아|있어|먹을래|갈래|먹고싶|가요|먹어요/)) { o.twistDone = true; key = 'date'; }
+        else if (no || has(/안돼|안되|(^|[^안])바(빠|쁘)|없|다음에|미안/)) { o.twistDone = true; key = 'nextt'; }
+        else if (yes || has(/좋아|있어|먹을래|갈래|먹고싶|가요|먹어요|안바/)) { o.twistDone = true; key = 'date'; }
         break;
     }
     // "How about you?" works on its own or after an answer.
     if (back && BACK[st] && st !== 'ask') key = BACK[st];
-    return { ...r, ok: ok || !!key, o, reply: key ? pick(key === 'casual' ? o : order, SAY[key]) : undefined, note, soft: !!note };
+    return { ...r, ok: ok || !!key, o, reply: key ? pick(key === 'casual' ? o : order, SAY[key] || MORE[key]) : undefined, note, soft: !!note, sure: ['bad', 'shame', 'isee', 'hot', 'glad', 'feel'].includes(key) };
   }
 
   const HINTS = {
@@ -168,8 +182,8 @@ const RIVER = (() => {
     invite: ['좋아요! 몇 시에 만날까요?', '"Great! What time shall we meet?"'],
     bye: ['오늘 즐거웠어요. 연락할게요!', '"I had a good time today. I\'ll be in touch!"'],
   };
-  const PAIRS = [...Object.values(ASK), ...Object.values(SAY)].flatMap(x => [[x[0], x[2]], [x[1], x[2]]]).filter(x => x[0]);
+  const PAIRS = [...Object.values(ASK), ...Object.values(SAY), ...Object.values(MORE)].flatMap(x => [[x[0], x[2]], [x[1], x[2]]]).filter(x => x[0]);
   const LINES = [...Object.values(ASK), ...Object.values(SAY)].flatMap(x => [x[0], x[1]]).filter(Boolean);
-  return { newOrder, nextState, line, answer, HINTS, TIPS, hints, huh: o => pick(o, ASK.huh), LINES, PAIRS };
+  return { newOrder, nextState, line, answer, HINTS, TIPS, hints, huh: o => pick(o, ASK.huh), MORE, LINES, PAIRS };
 })();
 if (typeof module !== 'undefined') module.exports = RIVER;

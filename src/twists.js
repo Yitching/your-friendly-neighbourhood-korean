@@ -3,6 +3,7 @@
 // x: [id, before which question, what they say, its meaning, [[test, reply, its meaning, what changes]...], [two answers to suggest], [also natural, why], only if]
 // The first test that fits wins. Nabi's lines come twice, polite and casual, split by " / ".
 const TWISTS = (() => {
+  const G = typeof HOLD === 'undefined' ? require('./logic.js') : { HOLD, everyday };
   const F = typeof FOOD === 'undefined' ? require('./restaurant.js') : FOOD;
   const NO = /^(아니|아뇨|괜찮|노$)|없어|됐어요|필요없|싫|안(먹|마|갖|가져|할|해)|못/, YES = /^(네|예|응|넵|그래|좋|물론|오케이)|좋아|주세요|있어|부탁|할게|먹을|갈게|같이|그럼요/, ANY = /[가-힣]{2}|네|\d/;
   const josa = (k, a, b) => k + ((k.charCodeAt(k.length - 1) - 0xAC00) % 28 ? a : b);
@@ -129,7 +130,14 @@ const TWISTS = (() => {
     };
     const text = (v, o) => two(typeof v === 'function' ? v(o) : v, o.banmal);
     const line = (o, st) => { const x = st.startsWith('x_') && list.find(y => 'x_' + y[0] === st); return x ? [text(x[2], o), text(x[3], o)] : talk.line(o, st); };
+    // Understood as said, or else as the plainer everyday sentence. "Just a moment" works anywhere.
     function answer(o, st, said) {
+      const r = hear(o, st, said); if (r.ok) return r;
+      if (/^(네|예|응|아|어|음|저)?(잠깐|잠시)(만|만요|요|만기다려(주세요|줘|주실래요)?)?$/.test(said.replace(/[\s.,!?~]/g, ''))) return { ok: true, sure: true, o, reply: k === 'river' ? o.banmal ? ['응, 천천히 해.', 'Sure, take your time.'] : ['네, 천천히 해요.', 'Sure, take your time.'] : G.HOLD };
+      const plain = G.everyday(said), x = plain !== said && plain && hear(o, st, plain);
+      return x && x.ok ? { ...x, casual: false } : r;
+    }
+    function hear(o, st, said) {
       const t = said.replace(/[\s.,!?~]/g, ''), x = st.startsWith('x_') && list.find(y => 'x_' + y[0] === st);
       if (!x) {
         const r = talk.answer(o, st, said), a = !r.rescue && !r.o.left && (ALSO[k] || []).find(y => y[0].test(t));

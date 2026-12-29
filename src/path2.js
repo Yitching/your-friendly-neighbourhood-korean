@@ -188,7 +188,7 @@ const PATH2 = [
       ['r', '어제 뭐 했어요?', 'What did you do yesterday?'], ['o', '집에서 청소하다가 잤어요.', 'I fell asleep in the middle of cleaning at home.'],
       ['r', '피곤했군요! 저는 음악을 들으면서 빵을 만들었어요.', 'You were tired! I made bread while listening to music.'], ['o', '와, 저는 주말에 보통 친구를 만나거나 게임을 해요.', 'Wow. At weekends I usually meet friends or play games.'],
       ['r', '그럼 다음 주말에 카페에 오세요. 커피 마시면서 이야기해요.', "Then come to the café next weekend. Let's talk over coffee."], ['o', '좋아요! 빵이나 케이크도 먹고 싶어요.', "Great! I'd like some bread or cake too."],
-      ['r', '제가 빵을 만드는 동안 케이크를 드세요.', 'Have some cake while I make the bread.'], ['o', '하하, 제가 도와 드릴게요!', "Haha, I'll help you!"]],
+      ['r', '제가 빵을 만드는 동안 케이크를 드세요.', 'Have some cake while I make the bread.'], ['o', '하하, 제가 도와드릴게요!', "Haha, I'll help you!"]],
       ask: [['What happened while Otter was cleaning?', 'They fell asleep', 'A friend came', 'The phone rang'], ['What did Rabbit do yesterday?', 'Made bread', 'Played games', 'Met friends']],
       tip: 'Say your own mix: <b>밥을 먹으면서 뉴스를</b> 봐요.' },
     say: [['I drink coffee while I work.', '[일하면서] 커피를 마셔요.'], ['At the weekend I rest or play games.', '주말에는 [쉬거나] 게임을 해요.'], ['I fell asleep while watching a drama.', '드라마를 [보다가] 잤어요.'], ['Please rest while I clean.', '제가 [청소하는 동안] 쉬세요.'], ['Tea or juice, please.', '차[나] 주스 주세요.']],

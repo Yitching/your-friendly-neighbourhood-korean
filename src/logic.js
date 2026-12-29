@@ -6,22 +6,22 @@ function parse(text) {
   if (has(/아메리카노|아메리까노|americano|아아|뜨아|따아/)) p.drink = 'am';
   else if (has(/라떼|라테|latte/)) p.drink = 'la';
   else if (has(/커피|주스|모카|에스프레소|녹차|홍차|초코|스무디|coffee/)) p.other = true;
-  if (has(/따뜻|따듯|뜨거|핫|hot|뜨아|따아/)) p.temp = 'hot';
-  else if (has(/아이스|차가운|시원한|ice|아아/)) p.temp = 'ice';
+  if (has(/따뜻|따듯|뜨거|뜨겁(?!지)|핫|hot|뜨아|따아/)) p.temp = 'hot';
+  else if (has(/아이스|차가운|차갑(?!지)|시원[한하](?!지)|(^|[^반])찬(거|걸|것|음료)|얼음(을|은|도)?(좀|많이|조금|가득)?(넣어|주세요|있)|ice|아아/)) p.temp = 'ice';
   if (has(/작은|작게|스몰|small|톨|레귤러/)) p.size = 'S';
   else if (has(/큰|라지|large|크게/)) p.size = 'L';
-  if (has(/가져|가지고[가갈]|나가서|포장|테이크|들고|takeout|togo/)) p.place = 'go';
-  else if (has(/먹고|마시고|드시고|여기서|매장|forhere/)) p.place = 'here';
+  if (has(/가져|(가지|갖)고[가갈나]|나가서|포장|테이크|들고|(^|[^비])싸(주|서|가|갈)|takeout|togo/)) p.place = 'go';
+  else if (has(/먹고|마시고|드시고|여기서|매장|안에서|앉아서|있다갈|forhere/)) p.place = 'here';
   const q = t.match(/(한|두|세|네|[1-4])(잔|개)/);
   if (q) p.qty = { 한: 1, 두: 2, 세: 3, 네: 4 }[q[1]] || +q[1];
-  p.yes = !/^네(잔|개)/.test(t) && /^(네|예|응|넵|좋아|그래|알겠|오케이|오케|문제없|상관없|yes|ok)/.test(t);
-  p.no = /^(아니|노$|no$|nothanks|필요없|됐어요|됐습니다|안(주셔|해)도)/.test(t);
+  p.yes = !/^네(잔|개|명(?!동)|시(?!간|장|작|원|청|킬|켰))/.test(t) && /^(네|예(?!뻐|쁘|쁜)|응|넵|좋아|그래|그럼요|그럼$|물론|당연|맞아|알겠|오케이|오케|문제없|상관없|yes|ok)/.test(t);
+  p.no = /^(아니|아뇨|아녀|노$|no$|nothanks|필요없|됐어요|됐습니다|안(주셔|해)도)/.test(t);
   p.fine = has(/괜찮/);
-  p.wait = has(/기다릴|기다려/);
+  p.wait = has(/기다릴|기다려/) && !has(/얼마나|못기다|안기다/);
   p.pay = has(/카드|현금|페이|여기요|여기있|계산|card|cash/);
   p.leave = has(/취소|다음에|안녕히|안마실|안할/);
   p.meaning = has(/무슨뜻|뜻이|영어로/);
-  p.rescue = p.meaning || has(/천천히|다시|한번더|못알아|못들|뭐라고|모르겠|이해/);
+  p.rescue = p.meaning || has(/천천히|다시(?!왔|오|가고|갈|만나|봐)|한번더|못알아|못들|뭐라고|모르겠|이해/);
   p.casual = !/(요|니다|니까|세요|네|예)$/.test(t) && /(줘|줄래|할게|갈게|갈래|먹을래|응|아니|좋아)$/.test(t);
   return p;
 }
@@ -36,6 +36,21 @@ function won(n) {
   return out + ' 원';
 }
 const price = o => ((o.drink === 'la' || o.drink === 'ch' ? 5000 : 4500) + (o.size === 'L' ? 500 : 0)) * (o.qty || 1);
+
+// The formal ending and a hesitant start, turned into the everyday sentence: 없습니다 → 없어요, "음, 네" → 네.
+// Used only when an answer wasn't understood as it was said.
+function everyday(text) {
+  const V = i => ({ 20: 6, 13: 14, 8: 9, 18: 4 }[i] ?? i), at = c => c.charCodeAt(0) - 0xAC00, put = (n, v, f) => String.fromCharCode(0xAC00 + (n / 588 | 0) * 588 + v * 28 + f);
+  return text.replace(/^\s*((음+|어+|아+|저기요?|저|그|죄송하지만|죄송한데요?|죄송해요|미안해요|미안하지만)[\s,.!~…]+)+(?=\S)/, '')
+    .replace(/([가-힣])겠습니다/g, (x, c) => /[알르먹]/.test(c) ? c + '겠어요' : at(c) % 28 ? c + '을게요' : String.fromCharCode(c.charCodeAt(0) + 8) + '게요')
+    .replace(/주십시오/g, '주세요').replace(/십시오/g, '세요').replace(/좋습니/g, '좋아요').replace(/많습니/g, '많아요').replace(/같습니/g, '같아요').replace(/찮습니/g, '찮아요')
+    .replace(/([가-힣])습니/g, (x, c) => at(c) % 28 === 17 ? put(at(c), at(c) % 588 / 28 | 0, 0) + '워요' : c + '어요').replace(/입니(?=[다까])/g, '이에요').replace(/합니(?=[다까])/g, '해요')
+    .replace(/([가-힣])니(?=[다까])/g, (x, c) => at(c) % 28 === 17 ? put(at(c), V(at(c) % 588 / 28 | 0), 0) + '요' : x).replace(/요[다까]/g, '요').trim();
+}
+const LANDS = /싱가포르|싱가폴|말레이시아|인도|태국|베트남|필리핀|중국|대만|타이완|홍콩|마카오|일본|몽골|호주|뉴질랜드|미국|캐나다|멕시코|브라질|아르헨티나|칠레|페루|콜롬비아|영국|스코틀랜드|아일랜드|프랑스|독일|스페인|포르투갈|이탈리아|그리스|네덜란드|벨기에|스위스|오스트리아|체코|헝가리|루마니아|크로아티아|스웨덴|노르웨이|덴마크|핀란드|폴란드|러시아|우크라이나|카자흐스탄|우즈베키스탄|터키|튀르키예|이집트|모로코|남아공|남아프리카|케냐|나이지리아|가나|에티오피아|사우디|두바이|이란|이스라엘|미얀마|캄보디아|라오스|브루나이|네팔|스리랑카|파키스탄|방글라데시/;
+// Short answers for "how long?" and "just a moment", which people ask everywhere.
+const TEN = ['십 분 정도 걸려요.', 'About ten minutes.'], BROWSE = ['네, 천천히 보세요.', 'Okay, take your time looking.'], HOLD = ['네, 천천히 하세요.', 'Okay, take your time.'];
+const NOTIME = /못기다|안기다|시간(이|은)?없|바빠|바쁘|급해/, HOWLONG = /얼마나|몇분|오래(걸|기다)/, MOMENT = /(잠깐|잠시)(만|요|$)|아직(안|못)?(정|골|고르|생각)|고르고있|생각(좀)?(해|하)/;
 
 const newOrder = twist => ({ twist, qty: 1 });
 
@@ -81,6 +96,11 @@ function answer(order, st, text) {
     if (p.place) { o.place = p.place; ok = true; }
     if (p.qty) { o.qty = p.qty; if (o.drink) ok = true; }
   }
+  const t = text.replace(/[\s.,!?~]/g, '');
+  if (st === 'wait' && HOWLONG.test(t)) return { ...r, ok: true, sure: true, o: order, reply: TEN };
+  if (st === 'wait' && NOTIME.test(t)) return { ...r, ok: true, sure: true, o: { ...o, left: true } };
+  if (st === 'drink' && !p.drink && MOMENT.test(t)) return { ...r, ok: true, sure: true, o: order, reply: BROWSE };
+  if ((st === 'ice' || st === 'temp') && /얼음(은|을)?(없이|빼|안넣|없어도)/.test(t)) return { ...r, ok: true, sure: true, o: { ...o, temp: 'ice', twistDone: st === 'ice' || o.twistDone }, reply: ['네, 그렇게 해 드릴게요.', "Sure, I'll do it that way."] };
   if (st === 'drink' && !p.drink && p.other) { o.other = true; ok = true; }
   if (st === 'place' && !p.place) { if (p.yes) { o.place = 'here'; ok = true; } else if (p.no) { o.place = 'go'; ok = true; } }
   if (st === 'ice') {
@@ -97,7 +117,7 @@ function answer(order, st, text) {
     else if (p.no) { o.left = true; ok = true; }
   }
   if (st === 'pay' && (p.pay || p.yes)) { o.paid = true; ok = true; }
-  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려|필요/.test(text))) { o.receipt = true; ok = true; }
+  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려|필요|없어/.test(text))) { o.receipt = true; ok = true; }
   return { ...r, ok, o };
 }
 
@@ -124,4 +144,4 @@ const TIPS = {
   receipt: ['버려 주세요', '"Please throw it away." A very common answer.'],
 };
 const CAFE = { newOrder, nextState, line, answer, HINTS, TIPS };
-if (typeof module !== 'undefined') module.exports = { parse, won, price, newOrder, nextState, line, answer, HINTS, CAFE };
+if (typeof module !== 'undefined') module.exports = { parse, everyday, LANDS, TEN, BROWSE, HOLD, HOWLONG, NOTIME, MOMENT, won, price, newOrder, nextState, line, answer, HINTS, CAFE };

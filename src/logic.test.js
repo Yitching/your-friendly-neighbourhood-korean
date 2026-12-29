@@ -197,7 +197,7 @@ const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])
 console.log('path ok')}
 // ---- themed word packs ----
 {const K=require('./course.js'),W=require('./words.js'),L=require('./lines.js'),RV=require('./review.js'),spoken=new Set(L.map(l=>l[1])),bare=new Set(L.map(l=>l[1].replace(/[.!]$/,''))),seen=new Set();
-a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'cb1a21fa2dd07c26f18e72110fb70ddad5c2ac02');a.equal(K.WORD0,27);a.equal(W.PACKS.length,66);
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'101b5cc2333227b18a0d7a48fb3bfbde1b09158f');a.equal(K.WORD0,27);a.equal(W.PACKS.length,66);
 for(const p of K.packs)for(const x of p[1]){a(!seen.has(x[0]),'twice: '+x[0]);seen.add(x[0])}
 a.deepEqual(K.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)).sort((x,y)=>x-y),K.packs.map((_,i)=>i));
 for(const[n,d]of W.PACKS)for(const x of d){a.equal(x.length,5,x[0]);a(x[2].includes(`[${x[0]}]`)&&/[.!?]$/.test(x[2])&&x[3],x[0]);a.equal(/요$/.test(x[0]),/다$/.test(x[4]),x[0]);a(bare.has(x[0]),x[0]);a(spoken.has(x[2].replace(/[[\]]/g,'')),x[2])}
@@ -230,3 +230,55 @@ a(/any|doing/.test(G.explain(G.rounds[2].q[0],'가').no));a(/not for times/.test
 a.equal(G.compare('카페에 일해요','카페에서 일해요'),'에 is where something is, where it is going, or when. 에서 is where an action happens, or where it starts, and that is what fits here.');
 a(/shape is 이/.test(G.compare('물가 없어요','물이 없어요')));a.equal(G.compare('저는 가요','저는 갔어요'),'');a(/있어요 and 없어요/.test(G.compare('토요일에 시간을 있어요','토요일에 시간이 있어요',true)));a(/좋아하다/.test(G.compare('드라마가 좋아해요','드라마를 좋아해요.',true)));a(/go to takes 에/.test(G.compare('홍대를 갔어요','홍대에 갔어요',true)));a.equal(G.compare('홍대를 가요','홍대에 갔어요',true),'');console.log('why ok')}
 {const B=require('./nabi.js'),d=(i,t,x)=>B.did('s'+(20+i),[{ko:'한테 보다 까요'},{me:true,text:t}],x);a.deepEqual(d(4,'할머니 선물이에요',[1]),[]);a.deepEqual(d(4,'할머니께 드릴 거예요',[1,2]),[1]);a.deepEqual(d(4,'장갑보다 예뻐요',[2]),[2]);a.deepEqual(d(1,'영화 보고 싶어요',[2]),[]);a.deepEqual(d(1,'운동하고 자요',[2]),[2]);a.deepEqual(d(0,'저도 커피를 좋아해요',[3]),[3]);a.deepEqual(d(2,'저녁 먹으러 가요',[1,3]),[3]);a.deepEqual(d(3,'부산에 갈 거예요',[1,2]),[1]);a.deepEqual(d(5,'피곤하지 않아요',[2,3]),[2]);a.deepEqual(B.did('s14',[{me:true,text:'네'}],[1]),[1]);console.log('tasks ok')}
+
+// ---- normal replies, judged the way the app does it: [place question, reply → what they say back or the next question] ----
+{const L0=require('./logic.js'),{SCENES,whyNot}=require('./scenes.js'),FIX=require('./fix.js'),TW=require('./twists.js');
+const models=k=>{const T=SCENES[k].talk;return[...Object.values(T.HINTS).flat().map(h=>h[0]),...(T.xhints||[]).map(h=>h[0]),...TW.GOALS[k].flatMap(g=>Object.values(g[2]).map(h=>h[0])),...SCENES[k].phrases.map(p=>p[0])]};
+const base={cafe:{drink:{},temp:{drink:'am'},size:{drink:'am',temp:'hot'},place:{drink:'am',temp:'hot',size:'S'},ice:{twist:'ice',drink:'am',temp:'ice',size:'S',place:'go'},small:{twist:'small',drink:'am',temp:'hot',size:'S',place:'go'},wait:{twist:'wait',drink:'am',temp:'hot',size:'S',place:'go'},pay:{twist:'wait',twistDone:true,drink:'am',temp:'hot',size:'S',place:'go'},receipt:{twist:'wait',twistDone:true,paid:true,drink:'am',temp:'hot',size:'S',place:'go'}}};
+const FO={people:1,n:2,twist:'mixup',dishes:[]},bul=[['불고기',1]],TA={twist:'detour',talk:'first'},ST={twist:'offer',items:[]},SR={twist:'closed',way:0},RI={name:true,from:true,twist:'age',asked:0};
+base.food={people:{twist:'mixup',dishes:[]},wait:{people:true,n:2,twist:'wait',dishes:[]},order:FO,more:{...FO,dishes:bul},min:{...FO,twist:'two',dishes:bul},spicy:{...FO,dishes:[['김치찌개',1]]},mixup:{...FO,dishes:bul,enough:true},banchan:{...FO,dishes:bul,enough:true,twistDone:true},enjoy:{...FO,dishes:bul,enough:true,twistDone:true,banchan:true},pay:{...FO,dishes:bul,enough:true,twistDone:true,banchan:true,enjoyed:true}};
+base.taxi={dest:TA,exit:{...TA,dest:'홍대'},from:{...TA,talk:'from',dest:'홍대',exit:'any'},first:{...TA,dest:'홍대',exit:'any'},detour:{...TA,dest:'홍대',exit:'any',talked:true},uturn:{...TA,twist:'uturn',dest:'홍대',exit:'any',talked:true},stop:{...TA,dest:'홍대',exit:'any',talked:true,twistDone:true},cash:{...TA,twist:'cash',dest:'홍대',exit:'any',talked:true,stop:true,card:true},receipt:{...TA,twistDone:true,dest:'홍대',exit:'any',talked:true,stop:true,paid:true}};base.taxi.pay={...base.taxi.stop,stop:true};base.taxi.atm={...base.taxi.cash,nocash:true};
+base.store={ask:ST,more:{...ST,items:['물']},soldout:{...ST,twist:'soldout',items:['삼각김밥']},heat:{...ST,items:['김밥','물']},offer:{...ST,items:['물','우유']},bag:{...ST,items:['물','우유'],twistDone:true},pay:{...ST,items:['물','우유'],twistDone:true,bag:true},nocard:{...ST,twist:'card',items:['물','우유'],bag:true,card:true},receipt:{...ST,items:['물','우유'],twistDone:true,bag:true,paid:true}};
+const P={...SR,place:true,closes:true};base.street={place:SR,way:P,check:{...P,told:true},closed:{...P,told:true,checked:true},far:{...P,twist:'far',far:true,told:true,checked:true},together:{...P,twist:'together',told:true,checked:true},praise:{...P,told:true,checked:true,twistDone:true},more:{...P,told:true,checked:true,twistDone:true,praised:true},bye:{...P,told:true,checked:true,twistDone:true,praised:true,more:true}};
+base.river={name:{twist:'age',asked:0},from:{name:true,twist:'age',asked:0},speak:{...RI,twist:'casual'},did:RI,food:{...RI,did:true},hard:{...RI,did:true,food:true},why:{...RI,did:true,food:true,hard:true},ask:{...RI,did:true,food:true,hard:true,why:true},age:{...RI,did:true,food:true,hard:true,why:true,asked:2},invite:{...RI,twist:'invite',did:true,food:true,hard:true,why:true,asked:2},bye:{...RI,did:true,food:true,hard:true,why:true,asked:2,twistDone:true}};
+const go=(k,st,t)=>{const T=SCENES[k].talk,o={hi:true,...base[k][st]};a.equal(T.nextState(o),st);const r=FIX.judge(T,o,st,t,models(k));if(r.reply)a(said.has(r.reply[0]),'not recorded: '+r.reply[0]);return[r,T.nextState(r.o)]};
+const L=`cafe drink|잠시만요=천천히 보세요;음, 아메리카노 주세요=temp
+cafe temp|차갑게 해 주세요=size;뜨겁게 해 주세요=size;시원하게 주세요=size;얼음 넣어 주세요=size;찬 거요=size;너무 뜨겁지 않게 해 주세요=size
+cafe size|아이스 아메리카노 주세요=size;aiseu americano juseyo=size;네=no
+cafe place|싸 주세요=wait;갖고 갈게요=wait;안에서 마실게요=wait;아뇨=wait;아닙니다=wait;비싸요=no
+cafe ice|얼음 없이 주세요=그렇게 해;아뇨=ice;뜨겁게 해 주세요=pay
+cafe wait|그럼요=pay;얼마나 걸려요?=십 분;얼마나 기다려야 돼요?=십 분;아, 네=pay;아뇨=left;못 기다려요=left;시간이 없어요=left;기다리겠습니다=pay
+cafe pay|얼마예요?=pay;잠깐만요=천천히 하세요;카드로 하겠습니다=receipt
+food people|두 명입니다=order;친구하고 저요=order
+food wait|얼마나 기다려야 돼요?=십 분;아뇨=left;못 기다려요=left
+food order|뭐가 제일 맛있어요?=불고기가 제일;제일 맛있는 게 뭐예요?=불고기가 제일;잠깐만요=천천히 보세요;아직 안 정했어요=천천히 보세요;불고기로 하겠습니다=more
+food more|없습니다=mixup;아뇨=mixup;이거면 돼요=mixup;됐습니다=mixup
+food min|일 인분만 주세요=min;아뇨=order
+food enjoy|맛없었어요=미안해요;맛있었습니다=고마워요
+taxi dest|여기 가 주세요=dest;광화문이요=dest;홍대로 갑시다=exit;바나나=no
+taxi from|체코요=여행;벨기에에서 왔습니다=여행;그리스 사람이에요=여행;한국에 살아요=반가워요
+taxi first|작년에 왔어요=또 오셨;두 번 왔어요=또 오셨;처음 아니에요=또 오셨;아뇨=또 오셨;네, 처음 왔어요=여행;한 번도 안 와 봤어요=여행
+taxi detour|아뇨=그냥 갈게요;안 돼요=그냥 갈게요;그럼요=stop
+taxi cash|없습니다=atm;있습니다=receipt
+store ask|그냥 구경할게요=천천히 보세요;그냥 보고 있어요=천천히 보세요;잠깐만요=천천히 보세요;물 있습니까?=저기 있어요
+store more|이거면 돼요=offer;이게 전부예요=offer;없습니다=offer;아뇨=offer
+store nocard|잠깐만요=천천히 하세요;없습니다=현금으로
+street closed|몇 시에 열어요?=아홉 시
+street far|교통카드는 어디에서 사요?=편의점에서;없습니다=편의점에서
+street more|없습니다=bye;아뇨=bye
+river name|잠깐만요=천천히 해요;수지입니다=이름이 예뻐요
+river speak|안 좋아요=존댓말;그럼요=친구야
+river did|길을 잃었어요=힘들었겠;지갑을 잃어버렸어요=힘들었겠;지갑을 잃어버렸는데 찾았어요=좋았겠;아무 데도 못 갔어요=아직;음식이 맛없었어요=아쉬웠겠;사흘 동안 먹었어요=맛있었겠;비빔밥을 먹었습니다=맛있었겠
+river food|문제없어요=대단해요;못 먹는 거 없어요=대단해요;없어서 못 먹어요=대단해요;그럼요=대단해요;안 좋아해요=잘 못 먹;좋아하지 않아요=잘 못 먹;아뇨=잘 못 먹;먹을 수 없어요=잘 못 먹
+river hard|쉽지 않아요=정말 잘해;안 쉬워요=정말 잘해;재미없어요=그 마음;안 어려워요=다행;어렵지 않아요=다행;재미있습니다=다행
+river why|남편이 한국 사람이에요=멋있;그냥요=그렇군요;한국에 살아요=멋있
+river invite|안 바빠요=좋아요;바빠요=다음에;토요일은 안 돼요=다음에`;
+for(const l of L.split('\n')){const[h,b]=l.split('|'),[k,st]=h.split(' ');for(const c of b.split(';')){const[t,want]=c.split('='),[r,n]=go(k,st,t),got=!r.ok?'no':r.o.left?'left':/^[a-z]+$/.test(want)?n:r.reply?.[0]||n;a(got===want||/[가-힣]/.test(want)&&got.includes(want),`${h}: ${t} gave ${got}, not ${want}`)}}
+// Whatever the app itself suggests must be understood at that question.
+for(const k in base)for(const st in base[k]){const T=SCENES[k].talk;for(const t of[T.TIPS[st][0],...T.hints(base[k][st],st).map(h=>h[0])]){const[r]=go(k,st,t);a(r.ok&&!r.rescue,k+' '+st+': '+t)}}
+for(const[x,y]of[['없습니다','없어요'],['음, 네','네'],['가겠습니다','갈게요'],['갑니다','가요'],['매웠습니다','매웠어요'],['맵습니다','매워요'],['잘 먹겠습니다','잘 먹겠어요'],['저는 학생입니다','저는 학생이에요'],['물 있어요?','물 있어요?']])a.equal(L0.everyday(x),y);
+a(/wrong order/.test(whyNot(['컵','작은'],['작은','컵'],'작다','x'))&&!/x$/.test(whyNot(['컵','작은'],['작은','컵'],'작다','x')));a(/작다.*belong/.test(whyNot(['작다','컵'],['작은','컵'],'작다','x')));
+const LO=require('./longer.js'),bus=LO.all.find(x=>x.d[0]==='지하철로');for(const x of LO.all)a(LO.said(LO.at(x,2),x)!==undefined);if(bus)a(LO.said(LO.at(bus,3).replace('지하철로','지하철 타고'),bus).ok);
+const GU=require('./guess.js'),hear=(r,ko,t)=>GU.hear(r,GU.rounds[r].items.findIndex(x=>x.ko===ko),t).kind;
+for(const[r,ko,t]of[[0,'떡볶이','쌀로 만들어요'],[0,'냉면','여름에 먹어요'],[0,'냉면','얼음이 있어요'],[0,'비빔밥','비벼 먹어요'],[0,'비빔밥','고추장을 넣어요'],[1,'딸기 주스','빨간색이에요'],[2,'휴지','코를 닦아요'],[2,'휴지','얼굴을 닦을 때 써요'],[2,'휴지','코 풀 때 써요'],[2,'칫솔','이를 닦아요'],[3,'은행','돈이 없어요'],[3,'약국','감기에 걸렸어요']])a(['got','more','same'].includes(hear(r,ko,t)),ko+': '+t+' '+hear(r,ko,t));
+console.log('normal replies ok')}

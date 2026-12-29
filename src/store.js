@@ -1,5 +1,5 @@
 // Convenience store conversation logic. Shares parse() and won() with the café in logic.js.
-if (typeof require !== 'undefined') var { parse, won } = require('./logic.js');
+if (typeof require !== 'undefined') var { parse, won, BROWSE, MOMENT } = require('./logic.js');
 const STORE = (() => {
   // name: [price, topic form, English, how to spot it once spaces are removed]
   const ITEMS = {
@@ -56,8 +56,9 @@ const STORE = (() => {
           else if (here.length === 2) reply = ['네, 둘 다 저기 있어요.', "Yes, they're both over there."];
           else if (here.length) reply = found(here[0]);
           else if (!took.length) reply = found(want[0]);
-        } else if (st === 'more' && (no || has(/^없어요|다예요|이것만|이거만/))) o.enough = ok = true;
+        } else if (st === 'more' && (no || has(/^없어|다예요|이것만|이거만|이거면|이것(으로|이면)|전부|충분/))) o.enough = ok = true;
         else if (st === 'ask' && no) { o.what = ok = true; reply = ['네, 천천히 보세요.', 'Okay, take your time.']; }
+        else if (MOMENT.test(t) || has(/구경|둘러|그냥(좀)?(보|봐|볼)|보고있/)) { ok = true; if (st === 'ask') o.what = true; return { ...r, ok, sure: true, o, reply: BROWSE }; }
         else if (/^(네|예)?(있어요)?$/.test(t) && t) o.what = ok = true;
         else if (has(/있어요|있나요|주세요|찾/)) { ok = true; reply = ['죄송해요, 그건 없어요.', "Sorry, we don't have that."]; }
         break;
@@ -68,7 +69,7 @@ const STORE = (() => {
         break;
       case 'heat': if (yes || no || has(/데워/)) o.heat = ok = true; break;
       case 'offer': if (yes || no || has(/감사|고마|가져올|하나더|정말/)) o.twistDone = ok = true; break;
-      case 'bag': if (yes || no || has(/봉투|필요/)) o.bag = ok = true; break;
+      case 'bag': if (yes || no || has(/봉투|필요|가방|없어/)) o.bag = ok = true; break;
       case 'pay':
         if (has(/얼마/)) ok = true;
         else if (has(/[천만백0]원/) && !p.pay) { ok = true; reply = ['네, 맞아요.', "Yes, that's right."]; }

@@ -484,7 +484,7 @@ const WORDS = (() => {
 그래서|so|늦었어요. [그래서] 택시를 탔어요.|I was late. So I took a taxi.
 그런데|by the way|[그런데] 이름이 뭐예요?|By the way, what's your name?
 그러면|then, in that case|추워요? [그러면] 문을 닫을게요.|Are you cold? Then I'll close the door.
-왜냐하면|that's because|못 가요. [왜냐하면] 일이 많아요.|I can't go. That's because I have a lot of work.
+왜냐하면|that's because|못 가요. [왜냐하면] 일이 많거든요.|I can't go. That's because I have a lot of work.
 그래도|even so|힘들어요. [그래도] 재미있어요.|It's hard. Even so, it's fun.
 또는|or|버스 [또는] 지하철을 타세요.|Take the bus or the subway.
 특히|especially|과일을 좋아해요. [특히] 딸기를 좋아해요.|I like fruit. I especially like strawberries.
@@ -522,7 +522,7 @@ const WORDS = (() => {
 머리|head, hair|[머리]가 아파요.|My head hurts.
 눈|eye|[눈]이 예뻐요.|Your eyes are pretty.
 코|nose|[코]가 막혔어요.|My nose is blocked.
-입|mouth|[입]을 크게 여세요.|Open your mouth wide.
+입|mouth|[입]을 크게 벌리세요.|Open your mouth wide.
 귀|ear|[귀]가 안 들려요.|I can't hear.
 목|neck, throat|[목]이 많이 아파요.|My throat hurts a lot.
 팔|arm|[팔]을 다쳤어요.|I hurt my arm.

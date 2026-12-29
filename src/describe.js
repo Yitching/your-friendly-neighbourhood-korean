@@ -33,7 +33,7 @@ const DESCRIBE = (() => {
       [/써요\?|써요$|쓴가요/, { am: ['네, 좀 써요.', 'Yes, a little bitter.'], la: ['아니요, 부드러워요.', "No, it's smooth."], ch: ['아니요, 달아요.', "No, it's sweet."] }],
       [/우유(가|도)?(들어|있)/, { am: ['아니요, 우유는 안 들어가요.', "No, there's no milk in it."], la: ['네, 우유가 들어가요.', "Yes, there's milk in it."], ch: ['네, 우유가 들어가요.', "Yes, there's milk in it."] }],
       [/(커피|카페인)(가|이|도)?(들어|있)/, { am: ['네, 커피예요.', "Yes, it's coffee."], la: ['네, 커피예요.', "Yes, it's coffee."], ch: ['아니요, 커피는 안 들어가요.', "No, there's no coffee in it."] }],
-      [/얼마/, { am: ['작은 건 사천오백 원이에요.', 'The small one is 4,500 won.'], la: ['작은 건 오천 원이에요.', 'The small one is 5,000 won.'], ch: ['작은 건 오천 원이에요.', 'The small one is 5,000 won.'] }],
+      [/얼마(?!나(걸|기다|오래|더))/, { am: ['작은 건 사천오백 원이에요.', 'The small one is 4,500 won.'], la: ['작은 건 오천 원이에요.', 'The small one is 5,000 won.'], ch: ['작은 건 오천 원이에요.', 'The small one is 5,000 won.'] }],
     ],
     // extra wishes, at any point before the end. The last item is what to order instead of a bare wish.
     also: [
@@ -58,7 +58,7 @@ const DESCRIBE = (() => {
   const R = {
     want: [
       [/공항|비행기/, ['air']], [/남산|타워|야경/, ['tower']], [/기차|케이티엑스|ktx|부산|대전|경주/i, ['서울역']], [/쇼핑|화장품|백화점|옷|선물|기념품/, ['명동']], [/클럽|음악|노래|놀|젊은|공연|술|버스킹/, ['홍대', '강남']],
-      [/맛집|맛있|먹|배고|식당|회사|비싼/, ['강남', '명동']], [/주소|지도|(^|[^가-힣])여기로|^여기(로|까지|요)|이쪽으로/, ['note']], [/추천|유명|재미있|재밌|아무데|구경|예쁜|좋은데|좋은곳|다른데|관광/, ['홍대', '명동', '강남']],
+      [/맛집|맛있|먹|배고|식당|회사|비싼/, ['강남', '명동']], [/주소|지도|(^|[^가-힣])여기로|^여기(로|까지|요|에|좀|가)|이쪽으로/, ['note']], [/추천|유명|재미있|재밌|아무데|구경|예쁜|좋은데|좋은곳|다른데|관광/, ['홍대', '명동', '강남']],
     ],
     // [test, reply, which questions it can answer, what it settles]
     also: [
@@ -86,7 +86,7 @@ const DESCRIBE = (() => {
       [/안매운|안맵|덜매운|맵지않|매운(거|것|음식)?(은|는|을)?(못|싫|말고|빼)/, ['김밥', '과자']], [/매운|매콤/, ['라면']],
       [/고기(가|를|는|은)?(못|안|없|빼|싫)|채식|비건/, ['과자']],
       [/비가|비와|비오|젖/, ['우산']], [/배터리|충전|휴대폰|핸드폰|폰이/, ['충전기']],
-      [/졸려|피곤|잠|카페인/, ['커피']], [/제일싼|가장싼|싼거|싼것|안비싼/, ['물'], 'cheap'],
+      [/졸려|피곤|잠(?!깐|시)|카페인/, ['커피']], [/제일싼|가장싼|싼거|싼것|안비싼/, ['물'], 'cheap'],
       [/목말라|목이말라|(시원한|차가운|찬)(거|것|음료)|마실|음료|더워/, ['물', '우유', '커피']], [/추워|(따뜻한|뜨거운)(거|것|음식)|국물|(^|[^가-힣])면|^면/, ['라면']],
       [/간식|단거|단것|달콤|달달|초콜릿|초코|심심|영화|과일/, ['과자']], [/아침/, ['우유', '김밥']],
       [/배고|먹을|식사|점심|저녁|밥|간단/, ['김밥', '라면', '과자']], [/추천|맛있|인기|유명|아무거나|뭐가좋|다른거|다른것/, ['라면', '과자', '김밥', '커피']],
@@ -154,6 +154,7 @@ const DESCRIBE = (() => {
 
       if (k === 'cafe') {
         const about = want || (st === 'drink' ? '' : o.drink), fact = !has(REQUEST) && !o.paid && about && D.ask.find(([x]) => x.test(t));
+        if (fact && ['pay', 'receipt'].includes(st) && has(/얼마/)) return bare();
         if (fact) return yes(fact[1][about], st === 'drink' ? { ...o, about: about } : o);
         const also = st !== 'end' && D.also.find(([x]) => x.test(t));
         if (also) { const x = base(o, st, also[2] || text.replace(/두유|오트\s*우유/, '')); return x.ok && !x.o.other ? { ...x, sure: true, reply: also[1] } : bare(also[1]); }

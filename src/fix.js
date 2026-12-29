@@ -29,12 +29,15 @@ const FIX = (() => {
     if (near) out.push(near);
     return out.filter(x => plain(x) !== plain(text));
   }
+  // A repair must never turn a no into a yes: 맛없었어요 is not a slip for 맛있었어요.
+  const NOT = /없|않|못|아니|아뇨|(^|\s)안(?=\s|매|맵|먹|가|돼|좋|해|달)/;
   // Judge an answer. `fixed` is set when it only worked after reading past a slip.
   function judge(talk, o, st, text, phrases) {
     const r = talk.answer(o, st, text), after = x => talk.nextState(x.o);
     if (r.rescue || r.sure) return r;
     const names = ['PLACES', 'ITEMS', 'DISHES'].flatMap(k => Object.keys(talk[k] || {}));
     for (const fixed of readings(text, phrases, names)) {
+      if (NOT.test(text) && !NOT.test(fixed)) continue;
       const x = talk.answer(o, st, fixed);
       if (x.ok && (!r.ok || (after(r) !== 'end' && !x.o.left && !x.rescue && better(r, x)))) return { ...x, fixed };
     }

@@ -232,6 +232,11 @@ const isRight = (put, ans) => {
   if (i > 0) [alt[i - 1], alt[i + 1]] = [alt[i + 1], alt[i - 1]];
   return [ans, alt].some(a => joinTiles(a) === joinTiles(put));
 };
+// What went wrong with a set of tiles: a piece that doesn't belong, or the right pieces in the wrong order.
+const whyNot = (put, ans, odd, why) => {
+  const ko = x => `<span lang="ko">${x.replace('+', '~')}</span>`, i = put.findIndex((x, j) => x !== ans[j]);
+  return put.includes(odd) ? `<b>Not quite.</b> ${ko(odd)} doesn't belong here. ${why || ''}` : `<b>Right pieces, wrong order.</b> ${ko(ans[i])} ${i ? `goes after ${ko(ans[i - 1])}` : 'goes first'}.`;
+};
 const joinTiles = a => a.reduce((s, x) => x[0] === '+' ? s + x.slice(1) : s ? s + ' ' + x : x, '');
 // Patterns the app can spot in something the learner said or typed.
 const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세|네)\s*잔/], ['-(으)ㄴ + noun', /(작은|큰|따뜻한|차가운)\s*[가-힣]/], ['(으)로', /[가-힣]로\s*(주세요|할게요|부탁|가)/], ['-(으)ㄹ게요', /[가-힣]게요/],
@@ -242,4 +247,4 @@ const PATTERNS = [['주세요', /주세요/], ['한 잔, 두 잔', /(한|두|세
   ['은/는', /(^|\s)(저|나)는|(씨|한국어|영어)는|(이름|음식|요일|김밥)은/], ['-았/었어요', /[가-힣](았|었)어|[했갔왔봤샀탔났렸웠셨잤쳤썼]어/], ['-(으)ㄹ 수 있어요', /[가-힣]\s*수\s*(있|없)/], ['-아/어서', /[해워어아와려]서(\s|요|$)/], ['-지만', /[가-힣]{2,}지만|[^하\s]지만/]];
 // The extra descriptions, surprises and goals.
 for (const k in SCENES) SCENES[k].talk = TWISTS.wrap(k, DESCRIBE.wrap(k, SCENES[k].talk));
-if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, PATTERNS };
+if (typeof module !== 'undefined') module.exports = { SCENES, joinTiles, isRight, whyNot, PATTERNS };

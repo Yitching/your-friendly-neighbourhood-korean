@@ -1,8 +1,8 @@
 // Taxi conversation logic. Shares parse() and won() with the café in logic.js.
-if (typeof require !== 'undefined') var { parse, won } = require('./logic.js');
+if (typeof require !== 'undefined') var { parse, won, LANDS } = require('./logic.js');
 const TAXI = (() => {
   const PLACES = { 서울역: 12000, 명동: 13500, 홍대: 16500, 강남: 18000 };
-  const COUNTRY = /싱가포르|싱가폴|말레이시아|인도|태국|베트남|필리핀|중국|대만|타이완|홍콩|일본|몽골|호주|뉴질랜드|미국|캐나다|멕시코|브라질|아르헨티나|칠레|페루|영국|아일랜드|프랑스|독일|스페인|포르투갈|이탈리아|네덜란드|벨기에|스위스|스웨덴|노르웨이|덴마크|핀란드|폴란드|러시아|우크라이나|터키|튀르키예|이집트|남아공|케냐|나이지리아|사우디|두바이|이스라엘|미얀마|캄보디아|라오스|네팔|스리랑카|파키스탄|방글라데시/;
+  const HERE = ['아, 그러세요? 반가워요!', 'Oh, do you? Nice to meet you!'];
   const newOrder = (twist, plays = 0) => ({ twist, talk: plays % 2 ? 'first' : 'from' });
 
   function nextState(o) {
@@ -51,16 +51,18 @@ const TAXI = (() => {
       o.exit ||= 'any'; o.talked = o.stop = true; if (o.twist !== 'cash') o.twistDone = true; ok = true;
     }
     if (!ok) switch (st) {
-      case 'dest': if (has(/역|공항|호텔|궁|이태원|인사동|동대문|부산|잠실|시청|타워|시장/)) { o.other = true; ok = true; } break;
-      case 'exit': if (has(/아무|상관없|어디나/) || /^(\d{1,2}|[일이삼사오육칠팔구십]|하나|둘|셋|넷)$/.test(t)) { o.exit = 'any'; ok = true; } break;
-      case 'from': if (COUNTRY.test(t) || has(/에서왔|사람이/)) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; } break;
+      case 'dest': if (has(/역|공항|호텔|궁|이태원|인사동|동대문|부산|잠실|시청|타워|시장|광화문|여의도|한강|신촌|성수|북촌|압구정|청담|종로|경기장|공원|대학|병원|박물관/) || /^(저는)?[가-힣]{2,9}(로|까지|에)(좀)?(가주세요|가요|갈게요|가고싶어요|부탁|요$)/.test(t) || /^[가-힣]{2,8}이요$/.test(t)) { o.other = true; ok = true; } break;
+      case 'exit': if (has(/아무|상관없|어디나|몰라/) || /^(\d{1,2}|[일이삼사오육칠팔구십]|하나|둘|셋|넷)$/.test(t)) { o.exit = 'any'; ok = true; } break;
+      case 'from': if (has(/(한국|서울|부산|여기)(에서?)?(살아|살고|삽)/)) { o.talked = ok = true; reply = HERE; } else if (LANDS.test(t) || has(/에서왔|사람이/)) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; } break;
       case 'first':
-        if (p.no || has(/번째|전에|자주/)) { o.talked = ok = true; reply = ['또 오셨네요. 반가워요!', "You came back. Good to have you!"]; }
+        if (has(/(한국|서울|부산|여기)(에서?)?(살아|살고|삽)/)) { o.talked = ok = true; reply = HERE; }
+        else if (has(/한번도|못와|(처음|첫번째)(이에요|예요|왔|이|으로)?/) && !has(/처음(이|은)?아니/) && !p.no) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; }
+        else if (p.no || has(/번째|전에|자주|작년|재작년|여러번|많이왔|처음(이|은)?아니|([두세네]|다섯|몇|\d)번|[년달때]에?왔|또왔|다시왔|온적/)) { o.talked = ok = true; reply = ['또 오셨네요. 반가워요!', "You came back. Good to have you!"]; }
         else if (p.yes || has(/처음/)) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; }
         break;
       case 'detour':
         if (agree || has(/돌아서|돌아가/)) o.twistDone = ok = true;
-        else if (p.no || has(/그냥/)) { o.twistDone = ok = true; reply = ['네, 그냥 갈게요.', "Okay, I'll stay on this road."]; }
+        else if (p.no || has(/그냥|안돼|안되/)) { o.twistDone = ok = true; reply = ['네, 그냥 갈게요.', "Okay, I'll stay on this road."]; }
         break;
       case 'uturn':
         if (agree || has(/유턴/) && !p.no) o.twistDone = ok = true;
@@ -68,7 +70,8 @@ const TAXI = (() => {
         break;
       case 'stop': if (has(/여기|이쪽|저쪽|저기|거기|앞|옆|세워|내려|내릴|입구|출구/)) o.stop = ok = true; break;
       case 'pay':
-        if (has(/현금|cash/i)) o.paid = ok = true;
+        if (has(/얼마|비싸/) && !p.pay) ok = true;
+        else if (has(/현금|cash/i)) o.paid = ok = true;
         else if (p.pay || p.yes) { ok = true; if (o.twist === 'cash') o.card = true; else o.paid = true; }
         break;
       case 'cash':
@@ -110,6 +113,6 @@ const TAXI = (() => {
     atm: ['네, 부탁드려요', '"Yes, please." A polite way to accept help.'],
     receipt: ['아니요, 괜찮아요', 'The same answer as in the café. 괜찮아요 here means "no thanks".'],
   };
-  return { newOrder, nextState, line, answer, HINTS, TIPS, PLACES };
+  return { newOrder, nextState, line, answer, HINTS, TIPS, PLACES, HERE };
 })();
 if (typeof module !== 'undefined') module.exports = TAXI;
