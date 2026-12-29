@@ -100,6 +100,13 @@ for(const[k,v]of Object.entries({감사합니다:'gam-sa-ham-ni-da',못해요:'m
 {const G=require('./particles.js');a.equal(G.rounds.length,6);const sim=(x,y)=>{const p=s=>s.replace(/[^가-힣0-9]/g,'');x=p(x);y=p(y);let n=0;for(const c of new Set(y))if(x.includes(c))n++;return n/new Set(y).size>=.6};
 for(const r of G.rounds.slice(0,5)){a(r.q.length>=12);a.equal(new Set(r.q.map(q=>q.ko)).size,r.q.length);for(const q of r.q){need(q.ko);a(q.why&&!q.wrong.includes(q.ans),q.ko);a.equal(G.said(q.ko,q,sim),'yes',q.ko);if(!q.fix)a.notEqual(G.said(q.s.replace(/\[.+?\]/,q.wrong[0]),q,sim),'yes',q.ko+' accepts '+q.wrong[0]);else a.notEqual(G.said(q.s.replace(/\[.+?\]/,q.wrong[0]),q,sim),'yes',q.ko)}}
 a.equal(G.said('바나나',G.rounds[1].q[0],sim),'no');const P={rev:{}};for(const q of G.rounds[1].q)P.rev[q.id]={b:3,d:0};P.rev['part1-q4'].b=0;for(let i=0;i<20;i++)a(G.pick(P,1,5).some(q=>q.id==='part1-q4'))}
+{const F=require('./fix.js'),j=(k,o,st,t)=>{const c=SC[k];return F.judge(c.talk,o,st,t,[...Object.values(c.talk.HINTS).flat().map(h=>h[0]),...c.phrases.map(p=>p[0])])},o={twist:'ice',qty:1};
+for(const t of['아이스 아메라카노 한잔 주세요','aiseu amerikano han jan juseyo'])a.equal(j('cafe',o,'drink',t).o.drink,'am',t);
+a.equal(j('cafe',{...o,drink:'am'},'temp','차가은 걸로 주세요').o.temp,'ice');a.equal(j('cafe',{...o,drink:'am'},'temp','따듯한 걸로 주세요').o.temp,'hot');
+a.equal(j('taxi',SC.taxi.talk.newOrder('cash'),'dest','서올역으로 가 주세요').o.dest,'서울역');
+for(const t of['바나나','I want coffee please now','ㅋㅋ'])a(!j('cafe',{...o,drink:'am'},'temp',t).ok,t);
+a(!j('cafe',{...o,drink:'am'},'temp','작은 걸로 주세요').o.temp);const m=F.model(SC.cafe.talk,{...o,drink:'am'},'temp',j('cafe',{...o,drink:'am'},'temp','차가운 거 주세요'),'차가운 거 주세요',SC.cafe.talk.HINTS.temp);a.equal(m[0],'차가운 걸로 주세요');
+}
 console.log('extras ok');
 
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----

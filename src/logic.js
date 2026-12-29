@@ -8,14 +8,14 @@ function parse(text) {
   else if (has(/커피|주스|모카|에스프레소|녹차|홍차|초코|스무디|coffee/)) p.other = true;
   if (has(/따뜻|따듯|뜨거|핫|hot|뜨아|따아/)) p.temp = 'hot';
   else if (has(/아이스|차가운|시원한|ice|아아/)) p.temp = 'ice';
-  if (has(/작은|스몰|small|톨|레귤러/)) p.size = 'S';
+  if (has(/작은|작게|스몰|small|톨|레귤러/)) p.size = 'S';
   else if (has(/큰|라지|large|크게/)) p.size = 'L';
-  if (has(/가져|가지고가|포장|테이크|들고|takeout|togo/)) p.place = 'go';
+  if (has(/가져|가지고[가갈]|나가서|포장|테이크|들고|takeout|togo/)) p.place = 'go';
   else if (has(/먹고|마시고|드시고|여기서|매장|forhere/)) p.place = 'here';
   const q = t.match(/(한|두|세|네|[1-4])(잔|개)/);
   if (q) p.qty = { 한: 1, 두: 2, 세: 3, 네: 4 }[q[1]] || +q[1];
-  p.yes = !/^네(잔|개)/.test(t) && /^(네|예|응|넵|좋아|그래|yes)/.test(t);
-  p.no = /^(아니|노$|no$|nothanks)/.test(t);
+  p.yes = !/^네(잔|개)/.test(t) && /^(네|예|응|넵|좋아|그래|알겠|오케이|오케|문제없|상관없|yes|ok)/.test(t);
+  p.no = /^(아니|노$|no$|nothanks|필요없|됐어요|됐습니다|안(주셔|해)도)/.test(t);
   p.fine = has(/괜찮/);
   p.wait = has(/기다릴|기다려/);
   p.pay = has(/카드|현금|페이|여기요|여기있|계산|card|cash/);
@@ -97,7 +97,7 @@ function answer(order, st, text) {
     else if (p.no) { o.left = true; ok = true; }
   }
   if (st === 'pay' && (p.pay || p.yes)) { o.paid = true; ok = true; }
-  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려/.test(text))) { o.receipt = true; ok = true; }
+  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려|필요/.test(text))) { o.receipt = true; ok = true; }
   return { ...r, ok, o };
 }
 

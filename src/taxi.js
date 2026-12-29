@@ -52,7 +52,7 @@ const TAXI = (() => {
     }
     if (!ok) switch (st) {
       case 'dest': if (has(/역|공항|호텔|궁|이태원|인사동|동대문|부산|잠실|시청|타워|시장/)) { o.other = true; ok = true; } break;
-      case 'exit': if (has(/아무|상관없|어디나/) || /^(\d{1,2}|[일이삼사오육칠팔구십])$/.test(t)) { o.exit = 'any'; ok = true; } break;
+      case 'exit': if (has(/아무|상관없|어디나/) || /^(\d{1,2}|[일이삼사오육칠팔구십]|하나|둘|셋|넷)$/.test(t)) { o.exit = 'any'; ok = true; } break;
       case 'from': if (COUNTRY.test(t) || has(/에서왔|사람이/)) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; } break;
       case 'first':
         if (p.no || has(/번째|전에|자주/)) { o.talked = ok = true; reply = ['또 오셨네요. 반가워요!', "You came back. Good to have you!"]; }
@@ -66,7 +66,7 @@ const TAXI = (() => {
         if (agree || has(/유턴/) && !p.no) o.twistDone = ok = true;
         else if (p.no) o.twistDone = o.stop = ok = true;
         break;
-      case 'stop': if (has(/여기|저기|거기|앞|옆|세워|내려|내릴|입구|출구/)) o.stop = ok = true; break;
+      case 'stop': if (has(/여기|이쪽|저쪽|저기|거기|앞|옆|세워|내려|내릴|입구|출구/)) o.stop = ok = true; break;
       case 'pay':
         if (has(/현금|cash/i)) o.paid = ok = true;
         else if (p.pay || p.yes) { ok = true; if (o.twist === 'cash') o.card = true; else o.paid = true; }

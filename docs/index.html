@@ -56,7 +56,7 @@ button.on{background:var(--butter)}
 .talk{display:flex;gap:18px;align-items:center}
 form{display:flex;gap:8px}input{flex:1;font:16px "Nanum Gothic",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;min-height:46px}
 .goal small{display:block}.goal{background:var(--soft);border-radius:18px;padding:12px 16px}
-.wig{animation:wig .5s 3}@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.fb{border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;display:grid;gap:6px;justify-items:start;background:#fff}.fb.no{background:var(--soft)}.fb>b{font:400 19px/1.25 Jua,sans-serif}.fb .ko{font-size:21px;display:block}.fb small{display:block}.fb u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}.wig{animation:wig .5s 3}@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 .rev{display:grid;gap:14px}.rev>div{border-bottom:2px dashed #e9aab3;padding-bottom:14px}.rev .ko{font-size:19px}
 .parts{display:grid;gap:4px;background:var(--soft);border-radius:18px;padding:12px 16px}.parts p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline}.parts b,.goal .ko{font-size:19px;font-weight:400}
 .tray{font:28px/1.3 Jua,sans-serif;border:2.5px dashed var(--ink);border-radius:18px;padding:14px 16px;text-align:center}.tray.yes{background:var(--butter);border-style:solid}.tray.nope{background:var(--soft)}
@@ -209,14 +209,14 @@ function parse(text) {
   else if (has(/커피|주스|모카|에스프레소|녹차|홍차|초코|스무디|coffee/)) p.other = true;
   if (has(/따뜻|따듯|뜨거|핫|hot|뜨아|따아/)) p.temp = 'hot';
   else if (has(/아이스|차가운|시원한|ice|아아/)) p.temp = 'ice';
-  if (has(/작은|스몰|small|톨|레귤러/)) p.size = 'S';
+  if (has(/작은|작게|스몰|small|톨|레귤러/)) p.size = 'S';
   else if (has(/큰|라지|large|크게/)) p.size = 'L';
-  if (has(/가져|가지고가|포장|테이크|들고|takeout|togo/)) p.place = 'go';
+  if (has(/가져|가지고[가갈]|나가서|포장|테이크|들고|takeout|togo/)) p.place = 'go';
   else if (has(/먹고|마시고|드시고|여기서|매장|forhere/)) p.place = 'here';
   const q = t.match(/(한|두|세|네|[1-4])(잔|개)/);
   if (q) p.qty = { 한: 1, 두: 2, 세: 3, 네: 4 }[q[1]] || +q[1];
-  p.yes = !/^네(잔|개)/.test(t) && /^(네|예|응|넵|좋아|그래|yes)/.test(t);
-  p.no = /^(아니|노$|no$|nothanks)/.test(t);
+  p.yes = !/^네(잔|개)/.test(t) && /^(네|예|응|넵|좋아|그래|알겠|오케이|오케|문제없|상관없|yes|ok)/.test(t);
+  p.no = /^(아니|노$|no$|nothanks|필요없|됐어요|됐습니다|안(주셔|해)도)/.test(t);
   p.fine = has(/괜찮/);
   p.wait = has(/기다릴|기다려/);
   p.pay = has(/카드|현금|페이|여기요|여기있|계산|card|cash/);
@@ -298,7 +298,7 @@ function answer(order, st, text) {
     else if (p.no) { o.left = true; ok = true; }
   }
   if (st === 'pay' && (p.pay || p.yes)) { o.paid = true; ok = true; }
-  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려/.test(text))) { o.receipt = true; ok = true; }
+  if (st === 'receipt' && (p.yes || p.no || p.fine || /주세요|버려|필요/.test(text))) { o.receipt = true; ok = true; }
   return { ...r, ok, o };
 }
 
@@ -379,7 +379,7 @@ const TAXI = (() => {
     }
     if (!ok) switch (st) {
       case 'dest': if (has(/역|공항|호텔|궁|이태원|인사동|동대문|부산|잠실|시청|타워|시장/)) { o.other = true; ok = true; } break;
-      case 'exit': if (has(/아무|상관없|어디나/) || /^(\d{1,2}|[일이삼사오육칠팔구십])$/.test(t)) { o.exit = 'any'; ok = true; } break;
+      case 'exit': if (has(/아무|상관없|어디나/) || /^(\d{1,2}|[일이삼사오육칠팔구십]|하나|둘|셋|넷)$/.test(t)) { o.exit = 'any'; ok = true; } break;
       case 'from': if (COUNTRY.test(t) || has(/에서왔|사람이/)) { o.talked = ok = true; reply = ['아, 그래요? 여행 재미있게 하세요!', 'Oh, really? Enjoy your trip!']; } break;
       case 'first':
         if (p.no || has(/번째|전에|자주/)) { o.talked = ok = true; reply = ['또 오셨네요. 반가워요!', "You came back. Good to have you!"]; }
@@ -393,7 +393,7 @@ const TAXI = (() => {
         if (agree || has(/유턴/) && !p.no) o.twistDone = ok = true;
         else if (p.no) o.twistDone = o.stop = ok = true;
         break;
-      case 'stop': if (has(/여기|저기|거기|앞|옆|세워|내려|내릴|입구|출구/)) o.stop = ok = true; break;
+      case 'stop': if (has(/여기|이쪽|저쪽|저기|거기|앞|옆|세워|내려|내릴|입구|출구/)) o.stop = ok = true; break;
       case 'pay':
         if (has(/현금|cash/i)) o.paid = ok = true;
         else if (p.pay || p.yes) { ok = true; if (o.twist === 'cash') o.card = true; else o.paid = true; }
@@ -1227,6 +1227,59 @@ const roman = (() => {
   return t => { for (const [a, b] of ODD) t = t.replace(a, b); return t.split(' ').map(word).join(' ').replace(/[.!]+(?=\s|$)/g, m => m[0] === '.' ? '.' : '!'); };
 })();
 
+// Understanding near misses: small spelling slips and sounds typed in English letters. No page code here.
+const FIX = (() => {
+  const RO = typeof roman === 'undefined' ? require('./roman.js') : roman, spell = typeof RO === 'function' ? RO : RO.roman;
+  const L = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', V = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', T = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+  const plain = s => s.toLowerCase().replace(/[^가-힣a-z0-9]/g, '');
+  const jamo = s => [...plain(s)].map(c => { const n = c.charCodeAt(0) - 0xAC00; return n < 0 || n > 11171 ? c : L[n / 588 | 0] + V[(n % 588) / 28 | 0] + T[n % 28].trim(); }).join('');
+  // People spell the sounds many ways, so eo/o, eu/u, g/k, r/l and so on count as the same.
+  const sound = s => s.toLowerCase().replace(/[^a-z]/g, '').replace(/eo/g, 'o').replace(/eu|oo/g, 'u').replace(/ae/g, 'e').replace(/ee/g, 'i').replace(/sh/g, 's').replace(/ch/g, 'j').replace(/[gq]/g, 'k').replace(/d/g, 't').replace(/b/g, 'p').replace(/l/g, 'r').replace(/(.)\1+/g, '$1');
+  function dist(a, b) {
+    let row = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; }
+    return row[b.length];
+  }
+  const like = (a, b) => { const x = jamo(a), y = jamo(b); return 1 - dist(x, y) / Math.max(x.length, y.length, 1); };
+  const hangul = s => /[가-힣]/.test(s);
+  const slack = n => n < 5 ? 0 : n < 9 ? 1 : n < 12 ? 2 : 3;
+  function closest(word, list, key) {
+    const k = key(word); let best = null, d = slack(k.length) + 1;
+    for (const w of list) { const n = dist(k, key(w)); if (n < d) { d = n; best = w; } }
+    return best;
+  }
+  const words = a => [...new Set(a.flatMap(s => s.replace(/[.,!?]/g, '').split(' ')).filter(hangul))];
+  // Every reading of what was typed: word by word, then as one whole sentence.
+  function readings(text, phrases, extra = []) {
+    const vocab = words([...phrases, ...extra]), out = [];
+    const each = text.replace(/[.,!?]/g, ' ').trim().split(/\s+/).map(w => vocab.includes(w) ? w : hangul(w) ? closest(w, vocab, jamo) || w : /[a-z]/i.test(w) ? closest(w, vocab, x => sound(hangul(x) ? spell(x) : x)) || w : w).join(' ');
+    out.push(each);
+    const whole = hangul(text) ? jamo : x => sound(hangul(x) ? spell(x) : x), near = whole(text).length > 5 && closest(text, phrases, whole);
+    if (near) out.push(near);
+    return out.filter(x => plain(x) !== plain(text));
+  }
+  // Judge an answer. `fixed` is set when it only worked after reading past a slip.
+  function judge(talk, o, st, text, phrases) {
+    const r = talk.answer(o, st, text), after = x => talk.nextState(x.o);
+    if (r.rescue) return r;
+    const names = ['PLACES', 'ITEMS', 'DISHES'].flatMap(k => Object.keys(talk[k] || {}));
+    for (const fixed of readings(text, phrases, names)) {
+      const x = talk.answer(o, st, fixed);
+      if (x.ok && (!r.ok || (after(r) !== 'end' && !x.o.left && !x.rescue && better(r, x)))) return { ...x, fixed };
+    }
+    return r;
+  }
+  // Something was understood as typed. Only prefer the repaired reading if it got more out of it.
+  const better = (r, x) => (r.note && !x.note) || (r.o.other && !x.o.other) || (!x.o.other && !x.note && JSON.stringify(x.o).length > JSON.stringify(r.o).length);
+  // A model sentence that means the same thing and is close to what was said.
+  function model(talk, o, st, r, text, hints) {
+    const same = h => { const x = talk.answer(o, st, h[0]); return x.ok && JSON.stringify(x.o) === JSON.stringify(r.o); };
+    const a = hints.filter(same).map(h => [like(r.fixed || text, h[0]), h]).sort((x, y) => y[0] - x[0])[0];
+    return a && a[0] >= .6 && plain(a[1][0]) !== plain(text) ? a[1] : null;
+  }
+  return { judge, model, like, hangul, plain, readings };
+})();
+
 // Content for beginners and for variety: first steps, word packs and short scenes. No page code here.
 const COURSE = {
   // d: [Korean, meaning, note]. try: [situation, right answer, two wrong answers, what to know].
@@ -1561,9 +1614,9 @@ ${S.pick?`<p>${S.pick===c[1]?'Caught it.':'Not this one. It will come back later
 <p>Messy grammar is fine: if ${C.host} understands, it works. If you get lost, say <span class="ko" lang="ko">${C.phrases[4][0]}</span>. That counts in your favour.</p><button class="go" data-a="start">${C.begin}</button>`;
 if(c.st==='end')return `<h2>${c.o.left?'You left politely':C.done}</h2><p>${c.o.left?C.left:c.real?'No text, no hints, real speed. This place is gold on your path now.':'And you handled the surprise.'}</p><button class="go" data-a="step" data-v="4">See how it went</button>`;
 const mic=SR&&!micOff;
-return `<div class="goal"><b>Goal:</b> ${C.goal}</div>
+return `<div class="goal"><b>Goal:</b> ${C.goal}</div>${fbCard(c.fb)}
 <div class="talk">${mic?micBtn():''}
-<p id="live">${listening?'Listening…':c.last?`${C.host} heard: <span class="ko" lang="ko">${esc(c.last)}</span>`:mic?'Tap the mic and answer in Korean':'Voice input isn\'t available here. Type or tap an answer, or open this page in Chrome to speak.'}</p></div>
+<p id="live">${listening?'Listening…':c.last&&!c.fb?`${C.host} heard: <span class="ko" lang="ko">${esc(c.last)}</span>`:mic?'Tap the mic and answer in Korean':'Voice input isn\'t available here. Type or tap an answer, or open this page in Chrome to speak.'}</p></div>
 ${c.prev&&c.via==='voice'?'<button data-a="undo" style="justify-self:start">That\'s not what I said</button>':''}
 <form id="f"><input id="say" lang="ko" autocomplete="off" aria-label="Type your answer in Korean" placeholder="Or type in Korean"><button>Send</button></form>
 ${c.real?`<div class="row"><button data-a="repeat">Hear again</button></div><p>Real life mode: no text and no hints. Asking them to repeat is always allowed.</p>${c.miss>2?'<button data-a="help" style="justify-self:start">I\'m stuck, turn help on</button>':''}`:`<div class="row ${c.miss>1?'wig':''}"><button data-a="repeat">Hear again</button><button data-a="text" class="${c.text?'on':''}">Korean text</button><button data-a="en" class="${c.en?'on':''}">English</button><button data-a="hint" class="${c.hint?'on':''}">Need a hand?</button></div>
@@ -1572,7 +1625,7 @@ ${c.hint?`<p>Say one of these, or tap to use it.</p>${list(hints(c),'use')}`:''}
 const v=c.log.filter(x=>x.via==='voice'),good=v.filter(x=>x.ok&&!x.wrong).length;
 return `<h2>How it went</h2><div class="goal"><b>You can now:</b> ${C.can}${c.log.some(x=>x.rescue)?', ask someone to slow down':''} and cope when the plan changes.</div>
 ${v.length?`<p><b>Speech check:</b> ${C.host} understood ${good} of ${v.length} spoken ${v.length===1?'try':'tries'}.</p>`:''}
-${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.note?x.note:x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to people you don\'t know.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
+${c.found?.length?`<p><b>New in conversation:</b> you used ${c.found.map(x=>`<span class="ko" lang="ko">${x}</span>`).join(', ')} yourself.</p>`:''}<div class="rev">${c.log.filter(x=>!x.wrong).map(x=>{const t=C.talk.TIPS[x.st];return `<div><p>${esc(x.enq)}</p><p class="ko" lang="ko">${esc(x.text)}</p><p>${x.rescue?'Good rescue. Asking is what real conversations need.':!x.ok?'They didn\'t follow this one.':x.fixed?`Understood, with a small slip. The clean version: <span class="ko" lang="ko">${esc(x.fixed)}</span>`:x.note?x.note:x.casual?'Understood, but that was casual speech for friends. End with 요 when you talk to people you don\'t know.':'Understood.'}${x.via==='tap'?' You used a card; try saying it next time.':''}</p>${x.rescue?'':`<p><b>Also natural:</b> <span class="ko" lang="ko">${t[0]}</span><br>${t[1]}</p>`}</div>`}).join('')}</div>
 <div class="row"><button class="go" data-a="start">${C.again}</button><button data-a="real">Real life mode: no help</button></div>${S.gold?'<p>You\'ve done this one with no help. That\'s the real thing.</p>':''}${pantry()}<button data-a="reset" style="justify-self:start">Start this place over</button>`},
 ()=>{const d=DRILLS[S.g];if(!d)return `<h2>You can build your own now</h2><p>${C.grammar.length} patterns, ${DRILLS.length} sentences. Try one of them on ${C.host}, such as <span class="ko" lang="ko">${C.tryIt}</span>.</p><div class="row"><button class="go" data-a="step" data-v="2">Next: catch the questions</button><button data-a="regram">Practise again</button></div>${pantry()}`;
 const full=S.put.length===d.ans.length,ok=full&&isRight(S.put,d.ans);
@@ -1635,16 +1688,33 @@ async function ask(speed){
   if(me===run&&noVoice)render();
 }
 function start(real){real=real===true;const o=C.talk.newOrder(C.twists[S.plays%3],S.plays);S.plays++;S.conv={o,st:C.talk.nextState(o),miss:0,log:[],text:false,en:false,hint:false,last:'',prev:null,via:'',real};S.step=3;note();face('idle');hush();scrollTo(0,0);ask()}
+const asks=(o,st)=>C.talk.hints?C.talk.hints(o,st):C.talk.HINTS[st];
+const models=()=>[...Object.values(C.talk.HINTS).flat().map(h=>h[0]),...C.phrases.map(p=>p[0])];
+const judge=(c,text)=>FIX.judge(C.talk,c.o,c.st,text,models());
+// Underline the words that differ from what the learner said.
+const marked=(ko,said)=>{const w=said.replace(/[.,!?]/g,'').split(/\s+/);return `<span class="ko" lang="ko">${ko.split(' ').map(x=>w.includes(x.replace(/[.,!?]/g,''))?esc(x):`<u>${esc(x)}</u>`).join(' ')}</span>`};
+// Feedback on the last answer: did they get it, and what would a better version be?
+function feedback(c,r,text,via){
+  if(via==='tap')return null;const st=c.st,o=c.o,h=asks(o,st)||[],enq=C.talk.line(o,st)[1];
+  if(r.rescue)return{t:'yes',say:'Good move. Asking again always works.'};
+  if(!r.ok){const near=h.map(x=>[FIX.like(text,x[0]),x]).sort((a,b)=>b[0]-a[0])[0];
+    return{t:'no',said:text,why:!FIX.hangul(text)?'Answer in Korean. You can type the sounds in English letters, such as juseyo.':`The question was: ${enq}`,...(!c.real&&near?.[0]>=.5?{label:'Did you mean this?',ko:near[1][0],en:near[1][1]}:{})}}
+  if(c.real)return null;
+  const m=FIX.model(C.talk,o,st,r,text,h),f=r.fixed&&(models().find(x=>FIX.plain(x)===FIX.plain(r.fixed))||r.fixed),eng=!f&&!FIX.hangul(text)&&h[0];
+  return{t:'yes',said:text,...(f?{label:FIX.hangul(text)?'Check the spelling:':'In Hangul:',ko:m&&!FIX.hangul(text)?m[0]:f}:eng?{label:'In Korean, you could say:',ko:(m||eng)[0],en:(m||eng)[1]}:m?{label:'Also natural:',ko:m[0],en:m[1]}:{}),
+    why:r.note||(r.casual?'That was casual speech, for friends. With people you don\'t know, end with 요.':'')};
+}
+const fbCard=f=>f?`<div class="fb ${f.t}" role="status"><b>${f.t==='no'?`${C.host} didn't understand that.`:f.say?f.say:`${C.host} understood you.`}</b>${f.said?`<p>You said: <span lang="ko">${esc(f.said)}</span></p>`:''}${f.why?`<p>${esc(f.why)}</p>`:''}${f.ko?`<p>${f.label}</p><p>${marked(f.ko,f.said)}${f.en?`<small>${esc(f.en)}</small>`:''}</p>${CLIPS.some(x=>x[1].replace(/[.!]$/,'')===f.ko.replace(/[.!]$/,''))?`<button data-a="speak" data-v="${esc(f.ko)}">Hear it</button>`:''}`:''}</div>`:'';
 async function respond(text,via){
   const c=S.conv;if(!text.trim()||!c||c.st==='end')return;hush();note();
-  const r=C.talk.answer(c.o,c.st,text),before={o:c.o,st:c.st,miss:c.miss};
-  c.log.push({st:c.st,enq:C.talk.line(c.o,c.st)[1],text,via,ok:r.ok,rescue:r.rescue,casual:r.casual,note:r.note});
+  const r=judge(c,text),before={o:c.o,st:c.st,miss:c.miss};
+  c.log.push({st:c.st,enq:C.talk.line(c.o,c.st)[1],text,via,ok:r.ok,rescue:r.rescue,casual:r.casual,note:r.note,fixed:r.fixed});c.fb=feedback(c,r,text,via);
   c.last=text;c.via=via;c.prev=before;
   if(r.rescue){c.text=true;if(r.meaning)c.en=true;face('happy');return ask('slow')}
-  if(!r.ok){c.miss++;if(c.miss>1&&!c.real)c.hint=true;const me=++run;face('confused');render();
+  if(!r.ok){c.miss++;if(!c.real)c.hint=c.en=true;const me=++run;face('confused');render();
     const huh=C.talk.huh?.(c.o)||['네? 다시 한번 말씀해 주세요.','Sorry? Could you say that again?'];bubble(...huh);await say(huh[0]);
     if(me===run)ask(c.miss>1?'slow':undefined);return}
-  if(via!=='tap')for(const[n,x]of PATTERNS)if(x.test(text)&&!P.used.includes(n)){P.used.push(n);(c.found??=[]).push(n)}
+  if(via!=='tap')for(const[n,x]of PATTERNS)if(x.test(r.fixed||text)&&!P.used.includes(n)){P.used.push(n);(c.found??=[]).push(n)}
   c.o=r.o;c.st=C.talk.nextState(r.o);c.miss=0;c.text=c.en=c.hint=false;
   if(c.st==='end'){stamp(3);if(c.real&&!c.o.left)S.gold=true}
   tick('talk');if(r.note&&!r.soft&&!c.real)c.text=true;
@@ -1658,7 +1728,7 @@ function listen(){
   rec=new SR();Object.assign(rec,{lang:'ko-KR',interimResults:true,maxAlternatives:5,continuous:false});
   rec.onresult=e=>{const x=e.results[e.results.length-1],alts=[...x].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)return;
     if($('live'))$('live').textContent=alts[0];
-    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='talks'||mode==='parts')playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts[0],'voice')}};
+    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='talks'||mode==='parts')playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts.find(a=>judge(c,a).ok)||alts[0],'voice')}};
   rec.onerror=e=>err=e.error;
   rec.onend=()=>{listening=false;if(sent)return;
     if(err==='not-allowed'||err==='service-not-allowed'){micOff=true;note('The microphone is blocked here. If you just allowed it, reload the page.')}
@@ -1888,7 +1958,7 @@ const ACT={...EXTRAACT,
   nextg:()=>{hush();tick('learn');REVIEW.learn(P,`${P.scene}-d${S.g}`,S.slip,REVIEW.today());S.slip=false;S.g++;S.put=[];face('idle');if(S.g>=DRILLS.length)stamp(5);render()},regram:()=>{S.g=0;S.put=[];render()},
   start:()=>start(),mic:listen,repeat:()=>{hush();ask()},text:()=>{S.conv.text=!S.conv.text;render()},en:()=>{S.conv.en=!S.conv.en;render()},hint:()=>{S.conv.hint=!S.conv.hint;render()},
   use:v=>respond(hints(S.conv)[v][0],'tap'),
-  undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:''});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
+  undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:'',fb:null});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();const v=$('say')?.value;if(!v)return;$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
