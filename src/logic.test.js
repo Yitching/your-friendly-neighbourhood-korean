@@ -197,7 +197,7 @@ const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])
 console.log('path ok')}
 // ---- themed word packs ----
 {const K=require('./course.js'),W=require('./words.js'),L=require('./lines.js'),RV=require('./review.js'),spoken=new Set(L.map(l=>l[1])),bare=new Set(L.map(l=>l[1].replace(/[.!]$/,''))),seen=new Set();
-a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'cb1a21fa2dd07c26f18e72110fb70ddad5c2ac02');a.equal(K.WORD0,27);a.equal(W.PACKS.length,43);
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'cb1a21fa2dd07c26f18e72110fb70ddad5c2ac02');a.equal(K.WORD0,27);a.equal(W.PACKS.length,66);
 for(const p of K.packs)for(const x of p[1]){a(!seen.has(x[0]),'twice: '+x[0]);seen.add(x[0])}
 a.deepEqual(K.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)).sort((x,y)=>x-y),K.packs.map((_,i)=>i));
 for(const[n,d]of W.PACKS)for(const x of d){a.equal(x.length,5,x[0]);a(x[2].includes(`[${x[0]}]`)&&/[.!?]$/.test(x[2])&&x[3],x[0]);a.equal(/요$/.test(x[0]),/다$/.test(x[4]),x[0]);a(bare.has(x[0]),x[0]);a(spoken.has(x[2].replace(/[[\]]/g,'')),x[2])}
@@ -210,6 +210,8 @@ a.equal(f('오천').en,'the number 5,000');a.equal(f('스물다섯').en,'the num
 a.equal(D.search('eat')[0].word,'먹다');a.equal(D.search('먹었어요')[0].word,'먹다');a.deepEqual(D.search('((('),[]);a(D.find('베개가')[0].ex);
 // Every saved word can be found again by its name.
 for(const l of L)for(const w of l[1].split(/[^가-힣]+/))if(w)for(const h of D.find(w))a(h.ending||/^the number/.test(h.en)||D.get(h.word),h.word);
+// Words a pack shows in the past still open from the present, and the other way round.
+for(const[w,d]of[['끊겨요','끊기다'],['놓쳐요','놓치다'],['깨져요','깨지다'],['깨졌어요','깨지다'],['태어났어요','태어나다'],['넘어져요','넘어지다'],['젖어서','젖다']])a.equal(D.find(w)[0]?.word,d,w);
 console.log('dictionary ok')}
 // ---- the mock test ----
 {const M=require('./mock.js'),D=require('./dict.js'),L=require('./lines.js');

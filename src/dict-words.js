@@ -115,7 +115,7 @@ const DICTWORDS = (() => {
 안|inside; not (before a verb)
 밖|outside
 중|in the middle of, among
-시|o'clock
+시|o'clock; poem
 분|minute; person (polite)
 초|second (time)
 년|year
@@ -433,6 +433,20 @@ const DICTWORDS = (() => {
 주민|resident
 불편|inconvenience, discomfort
 그분|that person (respectful)
+인도|pavement; India
+벌레|insect
+공|ball
+안내원|guide (person)
+로봇|robot
+통로|aisle, passage
+센터|centre
+프라이팬|frying pan
+통화|phone call
+영상|video
+대학로|Daehangno, a theatre district in Seoul
+오월|May
+오일|the fifth (of the month)
+복|good fortune
 쿠키|cookie
 서비스|a free extra from the shop; also service
 초코|chocolate (flavour)
@@ -721,6 +735,24 @@ const DICTWORDS = (() => {
 정리하다|정리해요|tidy up
 고치다|고쳐요|repair, fix
 옮기다|옮겨요|move something
+떨어뜨리다|떨어뜨려요|drop
+깨지다|깨져요|break, smash
+찢어지다|찢어져요|tear
+놓치다|놓쳐요|miss (a bus or train), let slip
+실수하다|실수해요|make a mistake
+젖다|젖어요|get wet
+꺼지다|꺼져요|go off, go out
+끊기다|끊겨요|get cut off
+미끄러지다|미끄러져요|slip
+헤어지다|헤어져요|part, break up
+태어나다|태어나요|be born
+생기다|생겨요|appear, come into being
+포함되다|포함돼요|be included
+신고하다|신고해요|report (to the police)
+바르다|발라요|spread, put on (cream)
+복사하다|복사해요|photocopy
+검색하다|검색해요|search (online)
+비다|비어요|be empty
 끼다|껴요|wear (gloves, rings)
 급하다|급해요|be urgent, be in a hurry
 틀다|틀어요|turn on (a tap, music, air conditioning)

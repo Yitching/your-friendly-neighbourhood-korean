@@ -570,6 +570,310 @@ const WORDS = (() => {
 건조해요|dry|겨울에는 피부가 [건조해요].|My skin is dry in winter.
 습해요|humid|여름은 덥고 [습해요].|Summer is hot and humid.
 번개|lightning|밤에 [번개]가 쳤어요.|There was lightning at night.
+# Everyday verbs
+= The most useful verbs
+가요|go|내일 부산에 [가요].|I'm going to Busan tomorrow.|가다
+와요|come|친구가 집에 [와요].|A friend is coming to my place.|오다
+먹어요|eat|아침에 빵을 [먹어요].|I eat bread in the morning.|먹다
+마셔요|drink|물을 많이 [마셔요].|I drink a lot of water.|마시다
+봐요|see, watch|저녁에 드라마를 [봐요].|I watch dramas in the evening.|보다
+해요|do|주말에 뭐 [해요]?|What do you do at the weekend?|하다
+있어요|there is, have|시간이 [있어요]?|Do you have time?|있다
+없어요|there isn't, don't have|현금이 [없어요].|I don't have any cash.|없다
+좋아해요|like|한국 음식을 [좋아해요].|I like Korean food.
+싫어해요|dislike|저는 벌레를 [싫어해요].|I dislike insects.
+불러요|sing, call|노래를 잘 [불러요].|I sing well.|부르다
+찍어요|take (a photo)|여기서 사진을 [찍어요].|I take photos here.|찍다
+= With your hands
+잡아요|hold, catch|아이 손을 [잡아요].|I hold the child's hand.|잡다
+놓아요|put down|컵을 책상 위에 [놓아요].|I put the cup down on the desk.|놓다
+던져요|throw|친구에게 공을 [던져요].|I throw the ball to my friend.|던지다
+밀어요|push|문을 앞으로 [밀어요].|I push the door forward.|밀다
+당겨요|pull|의자를 앞으로 [당겨요].|I pull the chair forward.|당기다
+흔들어요|wave, shake|친구에게 손을 [흔들어요].|I wave to my friend.|흔들다
+만져요|touch|고양이를 [만져요].|I touch the cat.|만지다
+접어요|fold|종이를 반으로 [접어요].|I fold the paper in half.|접다
+묶어요|tie|긴 머리를 [묶어요].|I tie back my long hair.|묶다
+붙여요|stick, attach|벽에 사진을 [붙여요].|I stick a photo on the wall.|붙이다
+눌러요|press|버튼을 한 번 [눌러요].|I press the button once.|누르다
+따라요|pour|컵에 물을 [따라요].|I pour water into the cup.|따르다
+= Coming and going
+들어와요|come in|바람이 방에 [들어와요].|The wind is coming into the room.|들어오다
+가져와요|bring|우산을 [가져와요].|I bring an umbrella.|가져오다
+가져가요|take (a thing)|점심을 회사에 [가져가요].|I take my lunch to work.|가져가다
+데려가요|take (a person)|아이를 병원에 [데려가요].|I take the child to the doctor.|데려가다
+떠나요|leave, set off|내일 아침에 [떠나요].|I'm leaving tomorrow morning.|떠나다
+지내요|be doing, get by|요즘 잘 [지내요].|I'm doing well these days.|지내다
+들러요|drop by|집에 가는 길에 시장에 [들러요].|I drop by the market on my way home.|들르다
+옮겨요|move (a thing)|책상을 창문 옆으로 [옮겨요].|I move the desk next to the window.|옮기다
+따라가요|follow|안내원을 [따라가요].|I follow the guide.|따라가다
+움직여요|move, be moving|로봇이 혼자 [움직여요].|The robot moves on its own.|움직이다
+찾아가요|go to find, visit|선생님을 [찾아가요].|I go to see my teacher.|찾아가다
+걸어가요|walk (somewhere)|역까지 [걸어가요].|I walk to the station.|걸어가다
+= When it goes wrong
+떨어뜨렸어요|dropped|휴대폰을 [떨어뜨렸어요].|I dropped my phone.|떨어뜨리다
+깨졌어요|broke, smashed|컵이 [깨졌어요].|The cup broke.|깨지다
+쏟았어요|spilled|커피를 옷에 [쏟았어요].|I spilled coffee on my clothes.|쏟다
+찢어졌어요|tore|가방이 [찢어졌어요].|My bag tore.|찢어지다
+놓쳤어요|missed (a bus or train)|기차를 [놓쳤어요].|I missed the train.|놓치다
+실수했어요|made a mistake|죄송해요, 제가 [실수했어요].|Sorry, I made a mistake.|실수하다
+막혔어요|is blocked|화장실이 [막혔어요].|The toilet is blocked.|막히다
+젖었어요|got wet|비가 와서 신발이 [젖었어요].|It rained, so my shoes got wet.|젖다
+꺼졌어요|went off|갑자기 불이 [꺼졌어요].|The light suddenly went off.|꺼지다
+끊겼어요|got cut off|전화가 [끊겼어요].|The call got cut off.|끊기다
+미끄러졌어요|slipped|얼음 위에서 [미끄러졌어요].|I slipped on the ice.|미끄러지다
+떨어졌어요|ran out, fell|휴지가 다 [떨어졌어요].|We've run out of tissues.|떨어지다
+= Life events
+울어요|cry|아기가 [울어요].|The baby is crying.|울다
+웃어요|laugh, smile|사진을 보고 [웃어요].|I smile when I look at the photo.|웃다
+춤춰요|dance|음악을 들으면서 [춤춰요].|I dance while listening to music.|춤추다
+그려요|draw|바다를 [그려요].|I draw the sea.|그리다
+키워요|raise, keep (a pet)|강아지를 [키워요].|I have a puppy.|키우다
+심어요|plant|봄에 나무를 [심어요].|I plant a tree in spring.|심다
+싸워요|fight, argue|동생하고 자주 [싸워요].|I often argue with my younger brother.|싸우다
+사귀어요|make (friends), date|새 친구를 [사귀어요].|I make new friends.|사귀다
+헤어졌어요|broke up, parted|남자 친구하고 [헤어졌어요].|I broke up with my boyfriend.|헤어지다
+태어났어요|was born|저는 봄에 [태어났어요].|I was born in spring.|태어나다
+자라요|grow|나무가 빨리 [자라요].|The tree grows fast.|자라다
+믿어요|believe, trust|저는 친구를 [믿어요].|I trust my friend.|믿다
+# Saying how it is
+= The first opinions
+좋아요|good|오늘 날씨가 [좋아요].|The weather is good today.|좋다
+싫어요|don't like, no thanks|매운 음식은 [싫어요].|I don't like spicy food.|싫다
+괜찮아요|all right|저는 이제 [괜찮아요].|I'm all right now.|괜찮다
+맛있어요|delicious|이 집 국수가 [맛있어요].|The noodles here are delicious.|맛있다
+재미있어요|fun, interesting|이 게임은 [재미있어요].|This game is fun.|재미있다
+예뻐요|pretty|꽃이 정말 [예뻐요].|The flowers are really pretty.|예쁘다
+비싸요|expensive|이 가방은 너무 [비싸요].|This bag is too expensive.|비싸다
+싸요|cheap|시장이 더 [싸요].|The market is cheaper.|싸다
+매워요|spicy|이 찌개는 [매워요].|This stew is spicy.|맵다
+아름다워요|beautiful|가을 산이 [아름다워요].|The mountains are beautiful in autumn.|아름답다
+대단해요|amazing|한국말을 정말 잘해요. [대단해요]!|Your Korean is really good. Amazing!
+똑같아요|exactly the same|두 가방이 [똑같아요].|The two bags are exactly the same.|똑같다
+= More ways to describe
+건강해요|healthy|할머니는 아주 [건강해요].|My grandmother is very healthy.
+솔직해요|honest|그 친구는 [솔직해요].|That friend is honest.
+활발해요|lively, outgoing|제 동생은 [활발해요].|My younger sibling is outgoing.
+급해요|urgent|좀 [급해요]. 빨리 가 주세요.|It's a bit urgent. Please go fast.
+심해요|severe, bad|감기가 [심해요].|My cold is bad.
+깊어요|deep|여기는 물이 [깊어요].|The water is deep here.|깊다
+얕아요|shallow|이쪽은 물이 [얕아요].|The water is shallow on this side.|얕다
+굵어요|thick (round things)|이 나무는 [굵어요].|This tree is thick.|굵다
+둥글어요|round|달이 [둥글어요].|The moon is round.|둥글다
+부족해요|not enough|시간이 [부족해요].|There isn't enough time.
+비슷비슷해요|much the same|가격은 다 [비슷비슷해요].|The prices are all much the same.
+비어 있어요|empty|이 자리는 [비어 있어요].|This seat is empty.|비어 있다
+= Little words that help
+꼭|without fail, be sure to|다음에 [꼭] 다시 오세요.|Be sure to come again.
+별로|not really (with a negative)|커피를 [별로] 안 좋아해요.|I don't really like coffee.
+바로|right away|집에 가서 [바로] 잤어요.|I went home and went straight to sleep.
+금방|in no time|택시가 [금방] 왔어요.|The taxi came in no time.
+이미|already|표가 [이미] 다 팔렸어요.|The tickets are already sold out.
+방금|just now|저도 [방금] 도착했어요.|I just got here too.
+드디어|at last|[드디어] 방학이에요!|It's the holidays at last!
+함께|together (more formal)|가족과 [함께] 여행해요.|I travel together with my family.
+새로|newly|이 가게는 [새로] 생겼어요.|This shop is newly opened.
+정말|really|한국은 [정말] 재미있어요.|Korea is really fun.
+그냥|just, for no reason|오늘은 [그냥] 집에 있을래요.|I'll just stay at home today.
+따로|separately|계산은 [따로] 할게요.|We'll pay separately.
+= How you do it
+일찍|early|내일은 [일찍] 일어나야 해요.|I have to get up early tomorrow.
+늦게|late|어제 집에 [늦게] 왔어요.|I came home late yesterday.
+조용히|quietly|도서관에서는 [조용히] 하세요.|Please be quiet in the library.
+크게|loudly|조금 더 [크게] 말해 주세요.|Please speak a little louder.
+똑바로|straight|이 길로 [똑바로] 가세요.|Go straight along this road.
+직접|yourself, in person|이 케이크는 제가 [직접] 만들었어요.|I made this cake myself.
+서로|each other|두 사람은 [서로] 좋아해요.|The two of them like each other.
+대부분|mostly|친구들은 [대부분] 학생이에요.|My friends are mostly students.
+약간|slightly|국이 [약간] 짜요.|The soup is slightly salty.
+가장|the most|저는 여름을 [가장] 좋아해요.|I like summer the most.
+훨씬|much (more)|지하철이 [훨씬] 빨라요.|The subway is much faster.
+다|all, everything|숙제를 [다] 했어요.|I've done all my homework.
+# Travel in more detail
+= Airport and flights
+탑승구|boarding gate|[탑승구]가 몇 번이에요?|Which gate is it?
+탑승권|boarding pass|[탑승권]을 보여 주세요.|Please show me your boarding pass.
+비자|visa|[비자]가 필요해요?|Do I need a visa?
+세관|customs|[세관]에서 가방을 열었어요.|They opened my bag at customs.
+승무원|flight attendant|[승무원]에게 물을 부탁했어요.|I asked the flight attendant for some water.
+항공사|airline|[항공사]에 전화했어요.|I phoned the airline.
+창가 자리|window seat|[창가 자리]로 주세요.|A window seat, please.
+통로 자리|aisle seat|저는 [통로 자리]가 편해요.|I find an aisle seat more comfortable.
+수하물|baggage|[수하물]은 어디에서 찾아요?|Where do I collect my baggage?
+국내선|domestic flights|[국내선]은 일 층이에요.|Domestic flights are on the first floor.
+국제선|international flights|[국제선]은 삼 층이에요.|International flights are on the third floor.
+면세점|duty-free shop|[면세점]에서 향수를 샀어요.|I bought perfume at the duty-free shop.
+= Staying somewhere
+체크인|check-in|[체크인]은 몇 시부터예요?|What time is check-in from?
+체크아웃|check-out|[체크아웃]은 열한 시까지예요.|Check-out is by eleven.
+온돌방|room with a heated floor|[온돌방]에서 자 보고 싶어요.|I'd like to try sleeping in a room with a heated floor.
+게스트하우스|guesthouse|홍대에 있는 [게스트하우스]예요.|It's a guesthouse in Hongdae.
+프런트|front desk|열쇠는 [프런트]에 맡기세요.|Please leave the key at the front desk.
+객실|guest room|[객실]에서 담배를 피우면 안 돼요.|You mustn't smoke in the guest rooms.
+조식|breakfast (at a hotel)|[조식]이 포함돼요?|Is breakfast included?
+난방|heating|방이 추워요. [난방]이 안 돼요.|The room is cold. The heating isn't working.
+드라이기|hairdryer|[드라이기] 좀 빌려주세요.|Please lend me a hairdryer.
+콘센트|power socket|[콘센트]가 어디에 있어요?|Where is the power socket?
+세면도구|toiletries|[세면도구]를 안 가져왔어요.|I didn't bring any toiletries.
+하룻밤|one night|[하룻밤]에 얼마예요?|How much is it for one night?
+= On the street
+도로|road|[도로]에 차가 많아요.|There are a lot of cars on the road.
+인도|pavement|자전거는 [인도]로 가면 안 돼요.|Bikes mustn't go on the pavement.
+육교|footbridge|[육교]를 건너세요.|Cross the footbridge.
+사거리|crossroads|[사거리]에서 왼쪽으로 가세요.|Go left at the crossroads.
+지하도|underpass|[지하도]로 내려가세요.|Go down to the underpass.
+간판|shop sign|빨간 [간판]이 보여요?|Can you see the red sign?
+건물|building|저 높은 [건물]이 뭐예요?|What's that tall building?
+화장실|toilet|[화장실]이 어디예요?|Where's the toilet?
+벤치|bench|[벤치]에 앉아서 쉬었어요.|I sat on a bench and rested.
+가로등|street light|[가로등]이 밝아요.|The street light is bright.
+공사|construction work|[공사] 때문에 길이 막혀요.|The road is jammed because of construction.
+시청|city hall|[시청] 앞에서 만나요.|Let's meet in front of city hall.
+= Countries and languages
+한국|Korea|[한국]에 처음 왔어요.|It's my first time in Korea.
+미국|the United States|언니가 [미국]에 살아요.|My older sister lives in the United States.
+중국|China|[중국]에서 온 친구예요.|This is a friend from China.
+일본|Japan|작년에 [일본]에 갔어요.|I went to Japan last year.
+영국|the United Kingdom|[영국]은 비가 자주 와요.|It rains often in the UK.
+프랑스|France|[프랑스] 빵이 유명해요.|French bread is famous.
+독일|Germany|[독일]에서 공부했어요.|I studied in Germany.
+호주|Australia|[호주]는 지금 여름이에요.|It's summer in Australia now.
+베트남|Vietnam|[베트남] 국수를 먹었어요.|I ate Vietnamese noodles.
+영어|English|[영어] 메뉴 있어요?|Do you have an English menu?
+한국어|Korean (language)|[한국어]를 배우고 있어요.|I'm learning Korean.
+세계|the world|[세계] 여행을 하고 싶어요.|I want to travel the world.
+= When something happens
+사고|accident|길에서 [사고]가 났어요.|There's been an accident on the road.
+경찰|the police|[경찰]을 불러 주세요!|Please call the police!
+구급차|ambulance|[구급차]가 오고 있어요.|An ambulance is coming.
+신고|report (to the police)|지갑을 잃어버려서 [신고]했어요.|I lost my wallet, so I reported it.
+도둑|thief|[도둑]이 가방을 가져갔어요.|A thief took my bag.
+분실물|lost property|[분실물] 센터가 어디예요?|Where's the lost property office?
+비상구|emergency exit|[비상구]는 저쪽이에요.|The emergency exit is over there.
+소방서|fire station|[소방서]에 전화하세요.|Call the fire station.
+지진|earthquake|어젯밤에 [지진]이 있었어요.|There was an earthquake last night.
+홍수|flood|비가 많이 와서 [홍수]가 났어요.|It rained a lot and there was a flood.
+연기|smoke|부엌에서 [연기]가 나요.|There's smoke coming from the kitchen.
+도움|help|[도움]이 필요해요.|I need help.
+# Food shopping and eating
+= Groceries
+쌀|rice (uncooked)|[쌀]을 씻어서 밥을 해요.|I wash the rice and cook it.
+밀가루|flour|[밀가루]로 빵을 만들어요.|You make bread with flour.
+치즈|cheese|김밥에 [치즈]를 넣어 주세요.|Please put cheese in the gimbap.
+버터|butter|빵에 [버터]를 발라요.|I spread butter on the bread.
+햄|ham|샌드위치에서 [햄]은 빼 주세요.|Please leave the ham out of the sandwich.
+식용유|cooking oil|프라이팬에 [식용유]를 넣어요.|I put cooking oil in the frying pan.
+간장|soy sauce|만두를 [간장]에 찍어 먹어요.|You dip dumplings in soy sauce.
+고춧가루|chilli powder|[고춧가루]를 많이 넣으면 매워요.|It's spicy if you put in a lot of chilli powder.
+후추|black pepper|국에 [후추]를 조금 넣어요.|I put a little pepper in the soup.
+파|spring onion|라면에 [파]를 넣으면 맛있어요.|Ramyeon is tasty if you add spring onion.
+버섯|mushroom|찌개에 [버섯]이 들어가요.|There are mushrooms in the stew.
+콩|beans|두부는 [콩]으로 만들어요.|Tofu is made from beans.
+= More to eat
+빵|bread|아침에 [빵]을 사러 가요.|I go to buy bread in the morning.
+밥|rice, a meal|[밥] 먹었어요?|Have you eaten?
+국|soup|아침마다 [국]을 먹어요.|I have soup every morning.
+찌개|stew|[찌개] 하나하고 밥 두 개 주세요.|One stew and two rice, please.
+피자|pizza|[피자]를 시킬까요?|Shall we order a pizza?
+치킨|fried chicken|[치킨]하고 맥주 주세요.|Fried chicken and beer, please.
+햄버거|hamburger|[햄버거]를 두 개 먹었어요.|I ate two hamburgers.
+샌드위치|sandwich|점심에 [샌드위치]를 먹었어요.|I had a sandwich for lunch.
+샐러드|salad|저는 [샐러드]만 먹을게요.|I'll just have a salad.
+볶음밥|fried rice|김치 [볶음밥] 하나 주세요.|One kimchi fried rice, please.
+칼국수|knife-cut noodles|비 오는 날에는 [칼국수]가 맛있어요.|Knife-cut noodles are great on a rainy day.
+파전|spring onion pancake|[파전]하고 막걸리를 시켰어요.|We ordered a spring onion pancake and rice wine.
+= More to drink
+물|water|[물] 한 잔 주세요.|A glass of water, please.
+우유|milk|[우유]를 마시면 배가 아파요.|My stomach hurts if I drink milk.
+커피|coffee|[커피] 한 잔 할래요?|Do you want to have a coffee?
+차|tea; car|따뜻한 [차]를 마셔요.|I drink warm tea.
+콜라|cola|[콜라] 큰 거 하나 주세요.|One large cola, please.
+사이다|lemon-lime soda|한국 [사이다]는 술이 아니에요.|Korean "cider" isn't alcohol.
+술|alcohol|저는 [술]을 안 마셔요.|I don't drink alcohol.
+와인|wine|생일에 [와인]을 마셨어요.|We drank wine on my birthday.
+막걸리|cloudy rice wine|[막걸리]는 흔들어서 마셔요.|You shake makgeolli before you drink it.
+유자차|citrus tea|감기에는 [유자차]가 좋아요.|Citrus tea is good for a cold.
+식혜|sweet rice drink|찜질방에서 [식혜]를 마셨어요.|I drank sikhye at the sauna.
+홍차|black tea|[홍차]에 우유를 넣어요.|I put milk in black tea.
+# Work, study and free time
+= Desk and paper
+지우개|eraser|[지우개] 좀 빌려주세요.|Please lend me an eraser.
+필통|pencil case|연필은 [필통]에 있어요.|The pencils are in the pencil case.
+종이|paper|[종이]에 이름을 써 주세요.|Please write your name on the paper.
+색연필|coloured pencil|[색연필]로 그림을 그려요.|I draw with coloured pencils.
+테이프|tape|[테이프]로 상자를 붙였어요.|I taped up the box.
+풀|glue; grass|사진을 [풀]로 붙여요.|I stick the photo on with glue.
+칼|knife|[칼]을 조심하세요.|Be careful with the knife.
+메모|note|책상에 [메모]가 있어요.|There's a note on the desk.
+책|book|한국 [책]을 읽고 싶어요.|I want to read a Korean book.
+문장|sentence|이 [문장]을 읽어 보세요.|Try reading this sentence.
+글자|letter, character|[글자]가 너무 작아요.|The letters are too small.
+복사|photocopy|이거 [복사]해 주세요.|Please photocopy this.
+= Phones and the internet
+인터넷|internet|[인터넷]이 안 돼요.|The internet isn't working.
+배터리|battery|[배터리]가 없어요.|My battery is dead.
+충전기|charger|[충전기] 좀 빌려주세요.|Please lend me a charger.
+앱|app|이 [앱]으로 택시를 불러요.|I call a taxi with this app.
+화면|screen|휴대폰 [화면]이 깨졌어요.|My phone screen is broken.
+메시지|message|친구가 [메시지]를 보냈어요.|My friend sent a message.
+영상 통화|video call|엄마하고 [영상 통화]를 해요.|I have a video call with my mum.
+이어폰|earphones|[이어폰]으로 음악을 들어요.|I listen to music with earphones.
+카메라|camera|[카메라]로 꽃을 찍었어요.|I took a picture of a flower with my camera.
+파일|file|이메일로 [파일]을 보냈어요.|I sent the file by email.
+검색|search (online)|모르는 단어를 [검색]해요.|I search for words I don't know.
+댓글|online comment|재미있는 [댓글]을 읽었어요.|I read a funny comment.
+= Arts and culture
+소설|novel|이 [소설]은 아주 길어요.|This novel is very long.
+시|poem; o'clock|이 [시]는 짧지만 좋아요.|This poem is short but good.
+만화|comic, cartoon|동생은 [만화]만 읽어요.|My younger brother only reads comics.
+역사|history|한국 [역사]에 관심이 있어요.|I'm interested in Korean history.
+문화|culture|한국 [문화]를 배우고 싶어요.|I want to learn about Korean culture.
+예술|art|친구는 [예술] 대학교에 다녀요.|My friend goes to an art university.
+전통|tradition|이건 한국 [전통] 음식이에요.|This is traditional Korean food.
+뮤지컬|musical|[뮤지컬]을 보러 갔어요.|I went to see a musical.
+연극|play (in a theatre)|대학로에서 [연극]을 봤어요.|I saw a play in Daehangno.
+작품|work of art|이 [작품]은 누가 그렸어요?|Who painted this work?
+주인공|main character|드라마 [주인공]이 멋있어요.|The main character of the drama is cool.
+무대|stage|가수가 [무대]에서 노래해요.|The singer is singing on stage.
+= Holidays and special days
+설날|Lunar New Year|[설날]에 가족을 만나요.|I see my family at Lunar New Year.
+추석|Korean harvest festival|[추석]에는 고향에 가요.|I go to my home town for Chuseok.
+크리스마스|Christmas|[크리스마스]에 눈이 왔어요.|It snowed at Christmas.
+어린이날|Children's Day|오월 오일은 [어린이날]이에요.|The fifth of May is Children's Day.
+명절|traditional holiday|[명절]에는 길이 많이 막혀요.|The roads are very jammed on traditional holidays.
+새해|new year|[새해] 복 많이 받으세요!|Happy New Year!
+세배|New Year's bow|할머니께 [세배]를 했어요.|I made a New Year's bow to my grandmother.
+떡국|rice cake soup|설날에 [떡국]을 먹어요.|We eat rice cake soup at Lunar New Year.
+송편|half-moon rice cake|추석에 [송편]을 만들어요.|We make songpyeon at Chuseok.
+기념일|anniversary|오늘은 결혼 [기념일]이에요.|Today is our wedding anniversary.
+졸업식|graduation ceremony|동생 [졸업식]에 꽃을 가져갔어요.|I took flowers to my younger sibling's graduation.
+불꽃놀이|fireworks|한강에서 [불꽃놀이]를 봤어요.|I watched fireworks at the Han River.
+= Thoughts and feelings
+기분|mood|오늘 [기분]이 어때요?|How do you feel today?
+마음|heart, mind|이 옷이 [마음]에 들어요.|I like these clothes.
+생각|thought, idea|좋은 [생각]이에요!|That's a good idea!
+걱정|worry|[걱정]하지 마세요.|Don't worry.
+사랑|love|엄마, [사랑]해요.|I love you, Mum.
+행복|happiness|가족이 제 [행복]이에요.|My family is my happiness.
+희망|hope|아직 [희망]이 있어요.|There's still hope.
+의견|opinion|다른 [의견] 있어요?|Does anyone have a different opinion?
+관심|interest|저는 음악에 [관심]이 많아요.|I'm very interested in music.
+용기|courage|[용기]를 내서 말했어요.|I plucked up the courage and spoke.
+고민|something on your mind|요즘 [고민]이 있어요.|I have something on my mind these days.
+성격|personality|그 친구는 [성격]이 좋아요.|That friend has a nice personality.
+= How long and when
+하루|one day|[하루]에 두 번 먹어요.|I take it twice a day.
+이틀|two days|부산에 [이틀] 있었어요.|I was in Busan for two days.
+사흘|three days|비가 [사흘] 동안 왔어요.|It rained for three days.
+며칠|a few days, what date|[며칠] 전에 왔어요.|I came a few days ago.
+일주일|one week|한국에 [일주일] 있을 거예요.|I'll be in Korea for a week.
+한 달|one month|[한 달]에 한 번 만나요.|We meet once a month.
+일 년|one year|한국어를 [일 년] 배웠어요.|I studied Korean for a year.
+초|second (of time)|삼십 [초]만 기다려 주세요.|Please wait just thirty seconds.
+정오|noon|회의는 [정오]에 끝나요.|The meeting ends at noon.
+자정|midnight|지하철은 [자정]쯤 끊겨요.|The subway stops at about midnight.
+평소|usual times|[평소]보다 사람이 많아요.|There are more people than usual.
+최근|recently|[최근]에 이사했어요.|I moved recently.
 `;
   const GROUPS = [], PACKS = [];
   for (const l of TEXT.trim().split('\n')) {

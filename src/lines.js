@@ -54,7 +54,8 @@ for(const [,l] of K.packs.slice(12+a,12+b))for(const [t] of l)if(!all.some(x=>x[
 // One level at a time, so that earlier clips keep their numbers.
 for(const l of PA.LEVELS)unitLines(l.first,l.first+l.n);
 // The themed word packs: each word, then its example.
-for(const [,l] of K.packs.slice(K.WORD0))for(const [t,,x] of l){if(!all.some(y=>y[1].replace(/[.!]$/,'')===t))all.push(['r',t]);const s=PA.plain(x);if(!all.some(y=>y[1]===s))all.push(['r',s])}
+const themed=(from,to)=>{for(const [,l] of K.packs.slice(from,to))for(const [t,,x] of l){if(!all.some(y=>y[1].replace(/[.!]$/,'')===t))all.push(['r',t]);const s=PA.plain(x);if(!all.some(y=>y[1]===s))all.push(['r',s])}};
+themed(K.WORD0,K.WORD0+43);
 // The mock test, where a woman's and a man's voice have to be told apart, so the speaker matters.
 for(const [w,t] of require('./mock.js').lines)if(!all.some(l=>l[0]===w&&l[1]===t))all.push([w,t]);
 // The extra surprises, in the voice of whoever lives there.
@@ -65,5 +66,7 @@ for(const [k,t] of require('./describe.js').lines)if(!all.some(l=>l[0]===SCENES[
 for(const [k,t] of require('./guess.js').lines){const w=k==='r'?'r':SCENES[k].who;if(!all.some(l=>l[1]===t&&(k==='r'||l[0]===w)))all.push([w,t])}
 // The second mock test.
 for(const [w,t] of require('./mock.js').lines2)if(!all.some(l=>l[0]===w&&l[1]===t))all.push([w,t]);
+// The word packs added later.
+themed(K.WORD0+43);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

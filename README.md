@@ -28,7 +28,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 
 ## Also in the app
 - **TOPIK Levels 1 and 2:** fifteen units (six, then nine) that teach the grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
-- **Word packs:** 840 words in 70 packs, by theme. The 43 newer packs give every word an example sentence. Words you have played come back in Review
+- **Word packs:** 1,116 words in 93 packs, by theme. The 66 newer packs give every word an example sentence. Words you have played come back in Review
 - **Short scenes:** 35 more situations, such as a market, hotel, doctor, hair salon and skincare shop. Listen, then play a part.
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs

@@ -8,7 +8,7 @@ const DICT = (() => {
 
   // ---- entries: {word, en, ex, id} ----
   const nouns = new Map(), verbs = new Map(), whole = new Map();
-  const put = (m, word, en, x = {}) => { if (!m.has(word)) m.set(word, { word, en, ...x }); else if (x.ex && !m.get(word).ex) Object.assign(m.get(word), x); };
+  const put = (m, word, en, x = {}) => { if (!m.has(word)) m.set(word, { word, en, ...x }); else if (x.ex && !m.get(word).ex) Object.assign(m.get(word), x, m.get(word).yo && { yo: m.get(word).yo }); };
   for (const [w, en] of MORE.nouns) put(nouns, w, en);
   for (const [w, yo, en] of MORE.verbs) put(verbs, w, en, { yo });
   for (const [w, en] of MORE.whole) put(whole, w, en);

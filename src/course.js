@@ -70,6 +70,8 @@ COURSE.WORD0 = COURSE.packs.length;
 COURSE.packs.push(...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).PACKS);
 // The word packs page, group by group: [name, first pack, how many].
 COURSE.SHELVES = [['The basics', 0, PATH.PACK0], ...(typeof WORDS === 'undefined' ? require('./words.js') : WORDS).GROUPS.map(g => [g.name, COURSE.WORD0 + g.from, g.n]), ['From the TOPIK units', PATH.PACK0, PATH.UNITS.length]];
+// The everyday verbs and first opinions were written late but are needed early, so they are shown right after the basics.
+for (const n of ['Saying how it is', 'Everyday verbs']) COURSE.SHELVES.splice(1, 0, ...COURSE.SHELVES.splice(COURSE.SHELVES.findIndex(s => s[0] === n), 1));
 COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.slice(0, PATH.PACK0).flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
 COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', ...PATH.LEVELS.map(l => l.name)];
 if (typeof module !== 'undefined') module.exports = COURSE;
