@@ -37,8 +37,9 @@ async function once(body, key, said) {
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
       // Written to the site's own log: Google's reason, never what anyone said.
-      console.error('Gemini', r.status, d.error?.status, String(d.error?.message || '').slice(0, 200));
-      return r.status === 429 ? [429, { code: 'daily_limit' }] : [502, { code: 'upstream_error' }, r.status >= 500];
+      const quota = (d.error?.details || []).flatMap(x => x.violations || []).map(v => `${v.quotaId} ${v.quotaValue || ''}`).join(', ');
+      console.error('Gemini', r.status, d.error?.status, quota || String(d.error?.message || '').slice(0, 200));
+      return r.status === 429 ? [429, { code: /PerDay/i.test(quota) ? 'daily_limit' : 'minute_limit' }] : [502, { code: 'upstream_error' }, r.status >= 500];
     }
     const c = d.candidates?.[0];
     if (!c || /SAFETY|BLOCKLIST|PROHIBITED|SPII/.test(c.finishReason || '')) return [422, { code: 'refused' }];

@@ -19,7 +19,8 @@ const call = (body, head = {}, method = 'POST') => new Promise(ok => { const r =
   answer = gem('```json\n' + JSON.stringify(good) + '\n```'); const r = await call(ok); a.equal(r[0], 200); a.equal(r[1].reply.ko, good.ko); a(!r[2].includes('secret'));
   a.equal(sent.o.headers['x-goog-api-key'], 'secret-key'); a(!sent.u.includes('secret')); a.deepEqual(sent.b.contents.map(c => c.role), ['user', 'model', 'user']); a(sent.b.systemInstruction.parts[0].text.includes('beginner'));
   const log = console.error; console.error = () => { };
-  answer = { ok: false, status: 429, json: async () => ({}) }; a.equal((await call(ok))[1].code, 'daily_limit');
+  answer = { ok: false, status: 429, json: async () => ({}) }; a.equal((await call(ok))[1].code, 'minute_limit');
+  answer = { ...answer, json: async () => ({ error: { details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }) }; a.equal((await call(ok))[1].code, 'daily_limit');
   answer = { ok: false, status: 400, json: async () => ({ error: { message: 'API key not valid' } }) }; const bad = await call(ok); a.equal(bad[0], 502); a(!bad[2].includes('API key'));
   answer = gem('', { finishReason: 'SAFETY' }); a.equal((await call(ok))[1].code, 'refused'); for (const t of ['hello', '{"ko":"hi"}', '']) { answer = gem(t); a.equal((await call(ok))[0], 502); }
   const busy = { ok: false, status: 503, json: async () => ({}) }; answer = gem(JSON.stringify(good));
