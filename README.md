@@ -6,13 +6,20 @@ Learn Korean by using it. You move through a small Korean neighbourhood and get 
 
 To install it, use Chrome or Edge and choose "Install Dongne on this device". On an iPhone, open it in Safari and use Share, then Add to Home Screen.
 
-## How a mission works
+## Finding your way
+- **Learn:** one path from the basics to six conversations, with the next lesson at the top
+- **Practice:** review and games
+- **Look up:** phrasebook, grammar guide, printable sheet and manners
+
+Speed, pronunciation, voice, trip date and backup are under Settings.
+
+## How a conversation lesson works
 1. **Listen** to someone else do it.
-2. **Tools:** learn a few phrases and what each piece means.
+2. **Phrases:** learn a few phrases and what each piece means.
 3. **Build** your own sentences from the grammar.
-4. **Catch it:** understand the questions by ear.
-5. **Do it:** have the conversation by speaking, typing or tapping. Something will go wrong.
-6. **Replay:** see what worked and a more natural way to say it.
+4. **Quiz:** understand the questions by ear.
+5. **Talk:** have the conversation by speaking, typing or tapping. Something will go wrong.
+6. **Recap:** see what worked and a more natural way to say it.
 
 **Review** mixes sentences from every place and brings each one back after 1, 3, 7, 14 and then 30 days. Anything you miss comes back the next day.
 
