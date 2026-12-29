@@ -107,6 +107,8 @@ a.equal(j('taxi',SC.taxi.talk.newOrder('cash'),'dest','서올역으로 가 주�
 for(const t of['바나나','I want coffee please now','ㅋㅋ'])a(!j('cafe',{...o,drink:'am'},'temp',t).ok,t);
 a(!j('cafe',{...o,drink:'am'},'temp','작은 걸로 주세요').o.temp);const m=F.model(SC.cafe.talk,{...o,drink:'am'},'temp',j('cafe',{...o,drink:'am'},'temp','차가운 거 주세요'),'차가운 거 주세요',SC.cafe.talk.HINTS.temp);a.equal(m[0],'차가운 걸로 주세요');
 }
+{const B=require('./nabi.js'),g=B.read({ko:'네',grow:[{ko:'스킨케어',add:'x'},{ko:'스킨케어 제품을 샀어요.',en:'I bought skincare.',add:'Add the verb'},{ko:'스킨케어 제품을 샀어요',en:'same'},{ko:'hi'},null,{ko:'명동에서 스킨케어 제품을 샀어요.',en:'b',add:'Say where'}]},'스킨케어').grow;a.deepEqual(g.map(x=>x.add),['Add the verb','Say where']);
+a.equal(B.rung(g,'스킨케어 제품을 샀어요'),0);a.equal(B.rung(g,'명동에서 스킨케어 제품을 샀어요!'),1);for(const t of['스킨케어','네, 좋아요','옷을 샀어요','비싸요'])a.equal(B.rung(g,t),-1,t);a.equal(B.rung(undefined,'네'),-1);a.equal(B.rung([],'네'),-1);g[0].did=true;a.notEqual(B.rung(g,'스킨케어 제품을 샀어요'),0);a.deepEqual(B.read({ko:'네',grow:'x'},'네').grow,[]);}
 {const B=require('./nabi.js');for(const t of B.TOPICS)need(t[2]);const m=B.messages(0,'new',[{ko:'가',en:'a'},{me:true,text:'네'}]);a.deepEqual(m.map(x=>x.role),['user','assistant','user']);a(m[0].content.includes('beginner'));
 const long=[{ko:'가',en:'a'}];for(let i=0;i<12;i++)long.push({me:true,text:'네'},{ko:'가',en:'a'});long.pop();const l=B.messages(0,'some',long);a(l[0].content.includes('last message')&&l.at(-1).role==='user'&&l.length<=17);
 a.equal(B.early('{"ko":"좋아요! \\"네\\"","en'),'좋아요! "네"');a.equal(B.early('{"ko":"좋아'),'');a.equal(B.read({ko:'hi'},''),null);a.equal(B.read(null,''),null);a.equal(B.read({ko:'네',fix:'네, 좋아요.',why:'x'},'네 좋아요').why,'');a.deepEqual(B.read({ko:'네',try:[{ko:1},{ko:'네',en:3}]},'x').next,[['네','']]);}

@@ -27,8 +27,9 @@ function chat(b) {
 }
 
 const S = { type: 'STRING' }, pair = { type: 'OBJECT', properties: { ko: S, en: S }, required: ['ko', 'en'], propertyOrdering: ['ko', 'en'] };
-const KEYS = ['ko', 'en', 'understood', 'fix', 'why', 'try'];
-const SHAPE = { type: 'OBJECT', properties: { ko: S, en: S, understood: { type: 'BOOLEAN' }, fix: S, why: S, try: { type: 'ARRAY', items: pair } }, required: KEYS, propertyOrdering: KEYS };
+const step = { type: 'OBJECT', properties: { ko: S, en: S, add: S }, required: ['ko', 'en', 'add'], propertyOrdering: ['ko', 'en', 'add'] };
+const KEYS = ['ko', 'en', 'understood', 'fix', 'why', 'grow', 'try'];
+const SHAPE = { type: 'OBJECT', properties: { ko: S, en: S, understood: { type: 'BOOLEAN' }, fix: S, why: S, grow: { type: 'ARRAY', items: step }, try: { type: 'ARRAY', items: pair } }, required: KEYS, propertyOrdering: KEYS };
 
 // One request to Gemini: [status, answer for the page, worth another try].
 async function once(body, key, said) {
