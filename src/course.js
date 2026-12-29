@@ -64,7 +64,7 @@ const COURSE = {
 };
 // Each unit of the TOPIK path adds a word pack and a scene.
 if (typeof require !== 'undefined') var PATH = require('./path.js');
-for (const u of PATH.UNITS) { COURSE.packs.push([u.name, u.words]); COURSE.scenes.push({ in: 'TOPIK Level 1', ...u.scene }); }
+for (const l of PATH.LEVELS) for (const u of PATH.UNITS.slice(l.first, l.first + l.n)) { COURSE.packs.push([u.name, u.words]); COURSE.scenes.push({ in: l.name, ...u.scene }); }
 COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.slice(0, PATH.PACK0).flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
-COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', 'TOPIK Level 1'];
+COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', ...PATH.LEVELS.map(l => l.name)];
 if (typeof module !== 'undefined') module.exports = COURSE;

@@ -46,8 +46,12 @@ for(const x of K.scenes.slice(10,20).flatMap(s=>s.d))if(!all.some(l=>l[0]===x[0]
 // Nabi's first line in each scene you can act out.
 const RO=require('./roles.js');for(const r of RO.slice(0,20))if(!all.some(l=>l[0]===SCENES.river.who&&l[1]===r[1]))all.push([SCENES.river.who,r[1]]);
 // The TOPIK path: examples, sentences to say and listening questions, then its words.
-for(const [w,t] of require('./path.js').lines)if(!all.some(l=>l[1]===t&&(w==='r'||l[0]===w)))all.push([w,t]);
-for(const x of [...K.scenes.slice(20).flatMap(s=>s.d),...RO.slice(20).map(r=>[SCENES.river.who,r[1]])])if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
-for(const [,l] of K.packs.slice(12))for(const [t] of l)if(!all.some(x=>x[1].replace(/[.!]$/,'')===t))all.push(['r',t]);
+const PA=require('./path.js'),unitLines=(a,b)=>{
+for(const [w,t] of PA.linesOf(PA.UNITS.slice(a,b)))if(!all.some(l=>l[1]===t&&(w==='r'||l[0]===w)))all.push([w,t]);
+for(const x of [...K.scenes.slice(20+a,20+b).flatMap(s=>s.d),...RO.slice(20+a,20+b).map(r=>[SCENES.river.who,r[1]])])if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
+for(const [,l] of K.packs.slice(12+a,12+b))for(const [t] of l)if(!all.some(x=>x[1].replace(/[.!]$/,'')===t))all.push(['r',t]);
+};
+// One level at a time, so that earlier clips keep their numbers.
+for(const l of PA.LEVELS)unitLines(l.first,l.first+l.n);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

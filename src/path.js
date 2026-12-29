@@ -1,4 +1,4 @@
-// The TOPIK path: six units that teach the Level 1 grammar the six places don't. Content only, no page code.
+// The TOPIK path: units that teach the grammar the six places don't. Level 1 is here, Level 2 in path2.js. Content only, no page code.
 // Each unit adds its words to the word packs, its scene to the short scenes and its part to Nabi's scenes, so those keep working as usual.
 // grammar.d: [English, Korean with the point in [brackets], wrong, wrong, why].  say: [English, Korean], the [bracketed] parts must be said.
 // nabi: a part as in roles.js, then what each task must contain, so a task is never ticked before the pattern was used.
@@ -245,6 +245,7 @@ const PATH = (() => {
         { k: 'not', q: '박물관 안내<br>화요일~일요일 9:00~18:00<br>월요일은 쉽니다.<br>입장 무료', a: ['표를 사야 합니다.', '월요일에는 갈 수 없습니다.', '아홉 시에 문을 엽니다.', '여섯 시에 문을 닫습니다.'], why: '입장 무료 means entry is free.' },
         { k: 'read', q: '지금 박물관 앞에 도착했습니다. 한 시간 동안 구경하십시오. 세 시에 여기에서 다시 만납시다. 늦지 마십시오.', a: ['세 시에 박물관 앞에서 만납니다.', '세 시간 동안 구경합니다.', '세 시에 박물관에 도착합니다.', '박물관에 가지 않습니다.'], why: '여기 is in front of the museum, and they meet again at three.' }] },
   ];
+  UNITS.push(...(typeof PATH2 === 'undefined' ? require('./path2.js') : PATH2));
   // Every Level 1 grammar point: [form, meaning, where it is taught]. 'cafe1' is the café's second pattern, 'u3.0' is unit 4's first.
   const LEVEL1 = [
     ['이에요 / 예요', 'am, is, are', 'street0'], ['은 / 는', 'as for (topic)', 'river0'], ['이 / 가', 'subject', 'store1'], ['을 / 를', 'object', 'food0'], ['에', 'to, at, a time', 'street1'], ['에서', 'where it happens, from', 'taxi1'], ['(으)로', 'towards, by, choosing', 'cafe1'], ['하고', 'and, with', 'store2'],
@@ -256,19 +257,35 @@ const PATH = (() => {
     ['한테', 'to a person', 'u4.0'], ['에게', 'to a person (written)', 'u4.0'], ['보다', 'than', 'u4.1'], ['-(으)시-', 'respect', 'u4.2'], ['께서', 'respectful subject', 'u4.2'], ['-고 있어요', 'doing now', 'u4.3'],
     ['-ㅂ/습니다', 'formal statements', 'u5.0'], ['-ㅂ/습니까?', 'formal questions', 'u5.0'], ['-(으)십시오', 'formal requests', 'u5.1'], ['-(으)ㅂ시다', "let's, to a group", 'u5.2'], ['-지 않아요', "don't, isn't", 'u5.3'],
   ];
+  // Level 2, in the same form. Published lists differ here: this holds the patterns they usually place at this level.
+  const LEVEL2 = [
+    ['-(으)면', 'if, when', 'street2'], ['-(으)ㄹ게요', "I'll (a promise)", 'cafe2'], ['-아/어 주세요', 'please do it for me', 'taxi2'],
+    ['-아/어 보다', 'try', 'u6.0'], ['-(으)ㄴ 적이 있어요', 'have done before', 'u6.1'], ['-(으)ㄹ 때', 'when', 'u6.2'], ['-(으)ㄴ 지', 'since', 'u6.3'],
+    ['-네요', 'noticing', 'u7.0'], ['-군요', 'oh, I see', 'u7.0'], ['-는 + noun', 'that does', 'u7.1'], ['-(으)ㄴ + noun (past)', 'that did', 'u7.1'], ['-(으)ㄹ + noun', 'that will', 'u7.1'], ['-아/어 보여요', 'looks', 'u7.2'], ['-(으)ㄹ래요', 'feel like', 'u7.3'],
+    ['-아/어도 돼요', 'may', 'u8.0'], ['-(으)면 안 돼요', "mustn't", 'u8.1'], ['-지 마세요', "please don't", 'u8.2'], ['-(으)면 돼요', 'just need to', 'u8.3'],
+    ['-기 때문에', 'because', 'u9.0'], ['-는데 / -(으)ㄴ데', 'but, background', 'u9.1'], ['-는 것 같아요', 'I think, it seems', 'u9.2'], ['-아/어지다', 'become', 'u9.3'],
+    ['-(으)면서', 'while (same person)', 'u10.0'], ['-거나', 'or (verbs)', 'u10.1'], ['(이)나', 'or (nouns)', 'u10.1'], ['-다가', 'in the middle of', 'u10.2'], ['-는 동안', 'during, while', 'u10.3'],
+    ['-는 것', 'doing (as a thing)', 'u11.0'], ['-기', 'easy to, start to', 'u11.1'], ['-(으)ㄹ 줄 알아요', 'know how to', 'u11.2'], ['마다', 'every', 'u11.3'],
+    ['-기로 했어요', 'decided to', 'u12.0'], ['-게 됐어요', 'turned out', 'u12.1'], ['-(으)려면', 'if you want to', 'u12.2'], ['-(으)면 좋겠어요', 'I hope', 'u12.3'],
+    ['처럼', 'like', 'u13.0'], ['같이', 'like (after a noun)', 'u13.0'], ['밖에', 'nothing but', 'u13.1'], ['amount + (이)나', 'as much as', 'u13.2'], ['-지요?', "isn't it?", 'u13.3'],
+    ['-아/어', 'casual speech', 'u14.0'], ['(이)야', 'casual "is"', 'u14.1'], ['-자', "casual let's", 'u14.2'], ['-지 마', "casual don't", 'u14.3'],
+  ];
+  // first: the level's first unit. n: how many units.
+  const LEVELS = [{ name: 'TOPIK Level 1', first: 0, n: 6, points: LEVEL1 }, { name: 'TOPIK Level 2', first: 6, n: UNITS.length - 6, points: LEVEL2 }];
   const plain = s => s.replace(/[[\]]/g, ''), dot = s => /[.!?]$/.test(s) ? s : s + '.';
   const key = s => s.match(/\[(.+?)\]/)[1], swap = (s, w) => s.replace(/\[.+?\]/, w), must = s => [...s.matchAll(/\[(.+?)\]/g)].map(m => m[1]);
   const at = (u, i) => UNITS[u].grammar[i >> 2].d[i % 4]; // example i of a unit, 0 to 15
   // The word to build in Review, and one that doesn't belong.
   function card(u, i) { const x = at(u, i), t = x[1].split(/ (?![^[]*\])/), n = t.findIndex(w => w.includes('[')); return { en: x[0], ans: t.map(w => plain(w).replace(/[.!?]$/, '')), odd: swap(t[n], x[2]).replace(/[.!?]$/, ''), why: x[4] }; }
   // Everything the app must be able to say aloud, beyond the words, the scenes and Nabi's openers.
-  const lines = [...UNITS.flatMap(u => [...u.grammar.flatMap(g => g.d.map(d => ['r', dot(plain(d[1])), d[0]])), ...u.say.map(s => ['r', plain(s[1]), s[0]])]), ...UNITS.flatMap(u => u.exam.filter(q => q.who).map(q => [q.who, q.q, q.en]))];
+  const linesOf = us => [...us.flatMap(u => [...u.grammar.flatMap(g => g.d.map(d => ['r', dot(plain(d[1])), d[0]])), ...u.say.map(s => ['r', plain(s[1]), s[0]])]), ...us.flatMap(u => u.exam.filter(q => q.who).map(q => [q.who, q.q, q.en]))];
+  const lines = linesOf(UNITS);
   // Judge a spoken answer: 'yes', 'point' (close, but the grammar being practised is missing) or 'no'.
   function said(text, ko, near) {
     const p = s => s.replace(/[^가-힣a-z0-9]/gi, '');
     if (p(text) === p(ko)) return 'yes';
     return !near(text, plain(ko)) ? 'no' : must(ko).every(m => p(text).includes(p(m))) ? 'yes' : 'point';
   }
-  return { UNITS, LEVEL1, PACK0: 12, SCENE0: 20, plain, key, swap, must, at, card, dot, lines, said };
+  return { UNITS, LEVEL1, LEVEL2, LEVELS, linesOf, PACK0: 12, SCENE0: 20, plain, key, swap, must, at, card, dot, lines, said };
 })();
 if (typeof module !== 'undefined') module.exports = PATH;

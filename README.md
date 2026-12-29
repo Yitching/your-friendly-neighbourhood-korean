@@ -27,9 +27,9 @@ Speed, pronunciation, voice, trip date and backup are under Settings.
 Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
 
 ## Also in the app
-- **TOPIK Level 1:** six units that teach the Level 1 grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
-- **Word packs:** 216 everyday words in 18 packs, which then come back in Review
-- **Short scenes:** 26 more situations, such as a market, hotel, doctor, hair salon and skincare shop. Listen, then play a part.
+- **TOPIK Levels 1 and 2:** fifteen units (six, then nine) that teach the grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
+- **Word packs:** 324 everyday words in 27 packs, which then come back in Review
+- **Short scenes:** 35 more situations, such as a market, hotel, doctor, hair salon and skincare shop. Listen, then play a part.
 - **Real life mode:** any conversation again at real speed, with no text or hints
 - **Read Hangul:** six lessons, from first letters to street signs
 - **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)
@@ -40,7 +40,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 
 **Speak Korean well?** Please go through [the checking page](https://your-friendly-neighbourhood-korean.vercel.app/check.html) and tell us what sounds wrong.
 
-TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 points](https://koreanpath.com/grammar/topik-1/), plus "going to", which other lists include. Level 2 is not built yet. The TOPIK-style questions are our own, not from past papers. The Korean has not been reviewed by a native speaker yet.
+TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 points](https://koreanpath.com/grammar/topik-1/), plus "going to", which other lists include. Published Level 2 lists differ, so that map holds 44 patterns they usually place there, compared with the [Korea TOPIK Center list](https://www.ktc-center.com/grammar). It is not an official list. The TOPIK-style questions are our own, not from past papers. The Korean has not been reviewed by a native speaker yet.
 
 ## Working on it
 - `src/page.html`: the page, its artwork and styles
@@ -48,7 +48,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/logic.js`, `src/taxi.js`, `src/store.js`, `src/restaurant.js`, `src/street.js`, `src/river.js`: how each character understands you
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
-- `src/path.js`, `src/path-view.js`: the TOPIK units and the syllabus map
+- `src/path.js`, `src/path2.js`, `src/path-view.js`: the TOPIK units and the syllabus map
 - `src/particles.js`: the particle game
 - `src/longer.js`: the Longer answers game
 - `src/nabi.js`, `src/nabi-view.js`: free chat with Nabi, a trial. Claude plays Nabi in the artifact and Gemini on the website

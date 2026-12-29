@@ -93,7 +93,7 @@ for(const l of X.read){a(l.d.length>=5);a.equal(new Set(l.d.map(x=>x[l.signs?3:2
 const K=require('./course.js'),rm=require('./roman.js');
 for(const s of K.steps){a.equal(s.d.length,6);a.equal(new Set(s.d.map(x=>x[1])).size,6,s.name);for(const t of s.try){a.equal(new Set(t.slice(1,4)).size,3);for(const x of t.slice(1,4))a(s.d.some(y=>y[0]===x),x)}}
 for(const[n,d]of K.packs){a.equal(d.length,12,n);a.equal(new Set(d.map(x=>x[0])).size,12,n);a.equal(new Set(d.map(x=>x[1])).size,12,n)}
-for(const s of K.scenes){a(K.GROUPS.includes(s.in),s.name);a(s.d.some(x=>x[0]==='o'));s.d.forEach((x,i)=>{a.equal(x.length,3);if(i)a.notEqual(x[0],s.d[i-1][0],s.name)})}a.equal(K.scenes.length,26);for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
+for(const s of K.scenes){a(K.GROUPS.includes(s.in),s.name);a(s.d.some(x=>x[0]==='o'));s.d.forEach((x,i)=>{a.equal(x.length,3);if(i)a.notEqual(x[0],s.d[i-1][0],s.name)})}a.equal(K.scenes.length,35);for(const s of K.scenes)for(const q of s.ask)a.equal(new Set(q).size,4,q[0]);
 for(const l of K.lines){need(l[1]);a(/^[a-z ,.!?'\-]+$/i.test(rm(l[1])),l[1]+rm(l[1]))}
 for(const[k,v]of Object.entries({감사합니다:'gam-sa-ham-ni-da',못해요:'mo-tae-yo',읽어요:'il-geo-yo',괜찮아요:'gwaen-cha-na-yo',박물관:'bang-mul-gwan',같이:'ga-chi',없어요:'eop-sseo-yo',연락:'yeol-lak','할 수 있어요':'hal ssu i-sseo-yo'}))a.equal(rm(k),v);
 {globalThis.COURSE=K;const P=blank();for(let i=0;i<12;i++)V.learn(P,`pack2-w${i}`,i===3,100);a.equal(V.due(P,SC,101).length,12);const c=V.learned(P,SC)[3];a.equal(c.kind,'hear');a.equal(new Set([c.en,...c.wrong]).size,3);P.rev['pack2-w3'].b=2;a.equal(V.learned(P,SC)[3].kind,'build');delete globalThis.COURSE}
@@ -116,7 +116,7 @@ a.equal(B.rung(g,'스킨케어 제품을 샀어요'),0);a.equal(B.rung(g,'명동
 const go=[{ko:'명동에 갔어요.',en:'x',add:'y'}];a.equal(B.read({ko:'네',fix:'명동에 갔어요',grow:go},'명동').fix,'');a.equal(B.read({ko:'네',fix:'명동에 갔어요',grow:go},'명동을 갔어요').fix,'명동에 갔어요');
 const last=t=>B.messages(1,'some',[{ko:'뭐 샀어요?',en:''},{me:true,text:t}]).at(-1).content;for(const t of['스킨케어','치킨 먹었어요','네'])a(last(t).includes('뭐 샀어요?'),t);for(const t of['안녕하세요','나비 씨는요?','명동에서 친구하고 옷을 샀어요'])a(!last(t).includes('Note'),t);}
 {const B=require('./nabi.js');a.equal(B.ROLES.length,K.scenes.length);for(const[i,r]of B.ROLES.entries()){need(r[1]);a.equal(r[3].length,3);const m=B.messages('s'+i,'some',[{ko:r[1],en:r[2]},{me:true,text:'네'}]);a(m[0].content.includes(r[0])&&m[0].content.includes(r[3][2])&&m[0].content.includes('"done":[1]'));a(!/undefined|\$\{/.test(m[0].content));a(!m[2].content.includes('Note'))}
-for(const t of['s26','s','x1',5,-1,'0',null,'s1x','__proto__'])a.equal(B.topic(t),null,String(t));a.deepEqual(B.read({ko:'네',done:[1,1,3,9,'2',null]},'x').done,[1,3]);a.deepEqual(B.read({ko:'네',done:2},'x').done,[]);a(!B.messages(0,'new',[{ko:'가',en:''},{me:true,text:'네'}])[0].content.includes('"done"'))}
+for(const t of['s35','s','x1',5,-1,'0',null,'s1x','__proto__'])a.equal(B.topic(t),null,String(t));a.deepEqual(B.read({ko:'네',done:[1,1,3,9,'2',null]},'x').done,[1,3]);a.deepEqual(B.read({ko:'네',done:2},'x').done,[]);a(!B.messages(0,'new',[{ko:'가',en:''},{me:true,text:'네'}])[0].content.includes('"done"'))}
 {const B=require('./nabi.js');for(const t of B.TOPICS)need(t[2]);const m=B.messages(0,'new',[{ko:'가',en:'a'},{me:true,text:'네'}]);a.deepEqual(m.map(x=>x.role),['user','assistant','user']);a(m[0].content.includes('beginner'));
 const long=[{ko:'가',en:'a'}];for(let i=0;i<12;i++)long.push({me:true,text:'네'},{ko:'가',en:'a'});long.pop();const l=B.messages(0,'some',long);a(l[0].content.includes('last message')&&l.at(-1).role==='user'&&l.length<=17);
 a.equal(B.early('{"ko":"좋아요! \\"네\\"","en'),'좋아요! "네"');a.equal(B.early('{"ko":"좋아'),'');a.equal(B.read({ko:'hi'},''),null);a.equal(B.read(null,''),null);a.equal(B.read({ko:'네',fix:'네, 좋아요.',why:'x'},'네 좋아요').why,'');a.deepEqual(B.read({ko:'네',try:[{ko:1},{ko:'네',en:3}]},'x').next,[['네','']]);}
@@ -134,10 +134,11 @@ console.log('audio ok');
 const spoken=new Set(L.map(l=>l[1])),known=new Set(L.map(l=>l[1].replace(/[.!]$/,'')));
 // Clips are numbered by place, so earlier lines must never move.
 a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1038))).digest('hex'),'6b9d56065d3bcac35a55ee8d189d4921e5caeb6b');
-a.equal(PT.LEVEL1.length,46);a.equal(new Set(PT.LEVEL1.map(x=>x[0])).size,46);
-for(const[,,w]of PT.LEVEL1){const u=w.match(/^u(\d)\.(\d)$/),s=w.match(/^([a-z]+)(\d)$/);a(u?PT.UNITS[u[1]].grammar[u[2]]:require('./scenes.js').SCENES[s[1]].grammar[s[2]],w)}
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1288))).digest('hex'),'aa3d408bfe90005001ff6929610fe65bc7060dac');
+a.equal(PT.LEVEL1.length,46);a.equal(PT.LEVEL2.length,44);const PTS=[...PT.LEVEL1,...PT.LEVEL2];a.equal(new Set(PTS.map(x=>x[0])).size,PTS.length);
+for(const[,,w]of PTS){const u=w.match(/^u(\d+)\.(\d)$/),s=w.match(/^([a-z]+)(\d)$/);a(u?PT.UNITS[u[1]].grammar[u[2]]:require('./scenes.js').SCENES[s[1]].grammar[s[2]],w)}
 PT.UNITS.forEach((u,i)=>{a.equal(K.packs[PT.PACK0+i][0],u.name);a.equal(K.scenes[PT.SCENE0+i].name,u.scene.name);a.equal(u.grammar.length,4);
-for(let n=0;n<4;n++)a(PT.LEVEL1.some(x=>x[2]===`u${i}.${n}`),`u${i}.${n} missing from the map`);
+for(let n=0;n<4;n++)a(PTS.some(x=>x[2]===`u${i}.${n}`),`u${i}.${n} missing from the map`);
 for(let n=0;n<16;n++){const x=PT.at(i,n),c=PT.card(i,n),ko=PT.plain(x[1]);a.equal(new Set([PT.key(x[1]),x[2],x[3]]).size,3,ko);a.equal(c.ans.join(' '),ko.replace(/[.!?]/g,''));a(!c.ans.includes(c.odd));a(spoken.has(PT.dot(ko)),ko);a(RV.said(ko,c.ans),ko)}
 const near=()=>true;
 for(const s of u.say){a.equal(PT.said(PT.plain(s[1]),s[1],near),'yes');a(PT.must(s[1]).length);a.equal(PT.said(PT.swap(s[1],''),s[1],near),'point',s[1]);a(spoken.has(PT.plain(s[1])))}
@@ -145,6 +146,9 @@ a.equal(u.exam.length,6);for(const q of u.exam){a.equal(new Set(q.a).size,4,q.q)
 for(const w of u.words)a(known.has(w[0]),w[0])});
 a.equal(RV.spell('9시부터 6시까지'),'아홉 시부터 여섯 시까지');a.equal(RV.spell('2시간'),'2시간');
 const P={at:Object.fromEntries(Object.keys(require('./scenes.js').SCENES).map(k=>[k,{g:0,done:[]}])),rev:{'unit2-d5':{b:0,d:0}}};global.PATH=PT;a.deepEqual(RV.learned(P,require('./scenes.js').SCENES).map(c=>[c.id,c.ans.join(' ')]),[['unit2-d5','저녁 먹으러 갈까요']]);
+{const B=require('./nabi.js'),d=(i,t,x)=>B.did('s'+(20+i),[{ko:'해 본 적이 때 죠 자'},{me:true,text:t}],x);
+for(const[i,l]of[[6,['불고기 먹어 봤어요','낚시한 적이 없어요','심심할 때 자요']],[7,['편한 옷 찾아요','예쁘네요','작아 보여요']],[8,['먹어도 돼요?','몇 시까지 오면 돼요?','깨우지 마세요']],[9,['목이 아픈데 약 있어요?','감기 걸린 거 같아요','일 때문에 못 잤어요']],[10,['먹으면서 봐요','쉬거나 자요','보다가 잤어요']],[11,['요리하는 걸 좋아해요','수영할 줄 몰라요','주말마다 해요']],[12,['가기로 했어요','살게 됐어요','좋으면 좋겠어요']],[13,['춥죠?','하나밖에 없어요','겨울처럼 추워요']],[14,['나 쉬고 있어','영화 보자!','기다려 줘']]])l.forEach((t,n)=>{a.deepEqual(d(i,t,[n+1]),[n+1],t);a.deepEqual(d(i,'네, 좋아요',[n+1]),[],i+' '+n)});
+const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])[0].content;a(/반말, never/.test(p(34))&&!/polite 해요/.test(p(34)));a(!/반말/.test(p(33)))}
 console.log('path ok')}
 // ---- why a particle was wrong ----
 {const G=require('./particles.js');for(const q of G.rounds.slice(0,4).flatMap(r=>r.q))for(const w of q.wrong){const e=G.explain(q,w);a(e.no.length>20&&e.tell&&!/undefined/.test(e.no),q.ko)}
