@@ -477,7 +477,7 @@ const ACT={...EXTRAACT,...NABIACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:'',fb:null});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){

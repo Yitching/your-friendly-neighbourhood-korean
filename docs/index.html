@@ -1325,7 +1325,7 @@ Reply with only one JSON object, keys in this order:
   }
   // Nabi's line comes first in the reply, so it can be shown and spoken before the rest has arrived.
   function early(text) { const m = text.match(/"ko"\s*:\s*("(?:[^"\\]|\\.)*")/); try { return m ? JSON.parse(m[1]) : ''; } catch { return ''; } }
-  const trouble = c => ({ not_granted: "Claude wasn't allowed for this page, so Nabi can't chat freely. Reload the page if you'd like to be asked again.", sampling_disabled: "Claude isn't available on this account.", rate_limited: 'You have reached a limit on Claude for now. Try again later.', session_expired: 'Please sign in to Claude again, then try once more.', refused: "Nabi can't answer that one. Try saying something else." }[c] || "Nabi's answer didn't come through. Try again.");
+  const trouble = c => ({ not_granted: "Claude wasn't allowed for this page, so Nabi can't chat freely. Reload the page if you'd like to be asked again.", sampling_disabled: "Claude isn't available on this account.", rate_limited: 'You have reached a limit on Claude for now. Try again later.', session_expired: 'Please sign in to Claude again, then try once more.', daily_limit: "Nabi has used up today's free chats, or needs a short rest. Try again in a minute, or tomorrow.", slow_down: 'Too many tries. Wait a few minutes, then try again.', bad_code: "That code didn't work. Check it and try again.", region: "The free chat can't be used from your country.", refused: "Nabi can't answer that one. Try saying something else." }[c] || "Nabi's answer didn't come through. Try again.");
   return { TOPICS, MAX, messages, read, early, trouble };
 })();
 
@@ -1857,12 +1857,28 @@ function sounds(){if(!P.roman||P.mode==='read')return;for(const e of document.qu
   const s=document.createElement('small');s.className='rm';s.lang='en';s.textContent=roman(t.replace(/~/g,'').trim());e.append(s)}}
 
 // ---------- free chat with Nabi ---------- (inserted into page.html's script)
-let N=null,claudeAsk=null; // N: the chat on screen {topic,turns,next,busy,err,en,hint,done,ctl}. It is never saved.
-Promise.resolve(window.claude?.use?.('sample')).then(f=>{claudeAsk=f||null;if(f&&P.mode==='practice')render()}).catch(()=>{});
+let N=null,brain=null,ncode=''; // N: the chat on screen {topic,turns,next,busy,err,en,hint,done,ctl}. It is never saved.
+// Who plays Nabi: Claude inside the artifact, Gemini on the website. ask(chat, options) returns the reply as an object.
+const seated=b=>{brain=b;if(['practice','nabi'].includes(P.mode)&&!N)render()};
+if(window.claude?.use)Promise.resolve(window.claude.use('sample')).then(f=>{if(f)seated({ask:(x,o)=>f.json(NABI.messages(x.topic,x.level,x.turns),{cache:false,effort:'low',...o})})}).catch(()=>{});
+else if(location.protocol==='https:'||location.hostname==='localhost'){
+  try{ncode=localStorage.getItem('dongne-nabi')||''}catch{}
+  const post=(b,signal)=>fetch('api/nabi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:ncode,...b}),signal}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw{code:d.code||'upstream_error'};return d});
+  fetch('api/nabi',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.ready)seated({site:true,here:d.here,check:c=>post({code:c,check:true}),ask:(x,o)=>post({topic:x.topic,level:x.level,turns:x.turns.map(t=>t.me?{me:true,text:t.text}:{ko:t.ko,en:t.en})},o.signal).then(d=>d.reply)})}).catch(()=>{});
+}
+const nabiAbout=()=>brain.site?`<div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Google Gemini's free service. What you say goes to Google, may be read by people there, and may be used to improve its products. Never share private details. For ages 18 and over.</p><p>Each chat is up to ${NABI.MAX} answers, and everyone here shares one free daily limit. Corrections can be wrong.</p></div>`:`<div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Claude. What you say is sent to Claude and uses your own Claude allowance, up to ${NABI.MAX} answers a chat. Corrections are usually good but can be wrong. Leave out private details.</p></div>`;
+async function nabiCode(v){
+  v=v.trim();if(!v)return;note('Checking\u2026');
+  try{await brain.check(v);ncode=v;try{localStorage.setItem('dongne-nabi',v)}catch{}if(P.mode!=='nabi')return;note();render();scrollTo(0,0)}
+  catch(e){if(P.mode==='nabi')note(NABI.trouble(e?.code))}
+}
 const nabiFix=t=>t.fix?`<div class="fb"><b>${FIX.hangul(t.text)?'A better way to say it':'In Korean'}</b><p>${marked(t.fix,t.text)}</p>${t.why?`<p>${esc(t.why)}</p>`:''}<button data-a="nabihear" data-v="${esc(t.fix)}">Hear it</button></div>`:'';
 function nabiView(){
-  if(!claudeAsk)return `<h2>Chat with Nabi</h2><p>Free chat needs Claude, and it isn't available here. You can still make friends with Nabi on the Learn path.</p>`;
-  if(!N)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p><div class="path">${NABI.TOPICS.map((t,i)=>item('nabistart',i,['안','길','밥','토','말'][i],t[0],t[1])).join('')}</div><div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Claude. What you say is sent to Claude and uses your own Claude allowance, up to ${NABI.MAX} answers a chat. Corrections are usually good but can be wrong. Leave out private details.</p></div>`;
+  const sorry=t=>`<h2>Chat with Nabi</h2><p>${t} You can still make friends with Nabi on the Learn path.</p>`;
+  if(!brain)return sorry("Free chat isn't available right now.");
+  if(brain.site&&!brain.here)return sorry(NABI.trouble('region'));
+  if(brain.site&&!ncode)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p>${nabiAbout()}<p>Type the access code to start. This device will remember it.</p><form id="nform"><input id="ncode" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" aria-label="Access code" placeholder="Access code"><button>Start</button></form>`;
+  if(!N)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p><div class="path">${NABI.TOPICS.map((t,i)=>item('nabistart',i,['안','길','밥','토','말'][i],t[0],t[1])).join('')}</div>${nabiAbout()}`;
   const mine=N.turns.filter(t=>t.me),fixes=mine.filter(t=>t.fix);
   if(N.done)return `<h2>${mine.length?`You said ${mine.length} thing${mine.length>1?'s':''} in Korean`:'See you next time'}</h2>${mine.length?`<p>${fixes.length?`${mine.length-fixes.length} needed no correction. Here is the rest, one last time:`:'Nabi had nothing to correct. Try a harder topic next.'}</p>`:''}${fixes.map(t=>`<p>You said: <span lang="ko">${esc(t.text)}</span></p>${nabiFix(t)}`).join('')}<div class="row"><button class="go" data-a="nabiagain">Pick another topic</button></div>`;
   const mic=SR&&!micOff,last=N.turns.length-1,over=mine.length>=NABI.MAX&&!N.busy&&!N.err;
@@ -1877,10 +1893,10 @@ async function nabiAsk(){
   const n=N,me=n.turns.at(-1),ctl=n.ctl=new AbortController();let spoken='';n.busy=true;n.err='';n.live='';n.hint=false;face('idle');note();render();scrollEnd();
   const speak=ko=>{spoken=ko;hush();say(ko,C.who)};
   try{
-    const d=await claudeAsk.json(NABI.messages(n.topic,P.level,n.turns),{cache:false,effort:'low',signal:ctl.signal,onText:({text})=>{if(N!==n||n.live)return;const ko=NABI.early(text);if(ko){n.live=ko;render();scrollEnd();speak(ko)}}});
+    const d=await brain.ask({topic:n.topic,level:P.level,turns:n.turns},{signal:ctl.signal,onText:({text})=>{if(N!==n||n.live)return;const ko=NABI.early(text);if(ko){n.live=ko;render();scrollEnd();speak(ko)}}});
     if(N!==n)return;const r=NABI.read(d,me.text);if(!r)throw{code:'invalid_json'};
     Object.assign(me,{fix:r.fix,why:r.why});n.turns.push({ko:r.ko,en:r.en});n.next=r.next;n.busy=false;n.live='';if(r.ok)tick('talk');face(r.ok?'happy':'confused');render();scrollEnd();if(spoken!==r.ko)speak(r.ko);
-  }catch(e){if(N!==n)return;hush();n.busy=false;n.live='';n.gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code);n.err=NABI.trouble(e?.code);face('confused');render();scrollEnd()}
+  }catch(e){if(N!==n)return;hush();if(e?.code==='bad_code'){ncode='';try{localStorage.removeItem('dongne-nabi')}catch{}N=null;render();note('The access code has changed. Type the new one to go on.');return}n.busy=false;n.live='';n.gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','region'].includes(e?.code);n.err=NABI.trouble(e?.code);face('confused');render();scrollEnd()}
 }
 const scrollEnd=()=>{const a=$('body').querySelectorAll('.chat>*');a[a.length-1]?.scrollIntoView({block:'center'})};
 function nabiSay(text){text=text.trim().slice(0,300);if(!N||N.busy||N.done||N.gone||!text)return;
@@ -1928,7 +1944,7 @@ ${tripLine()}<section class="part"><h3>1. The basics</h3><p>New to Korean? Do th
 <section class="part"><h3>Today</h3>${P.days.length?`<div class="week" role="img" aria-label="Active on ${[...Array(7)].filter((_,i)=>P.days.includes(day()-6+i)).length} of the last 7 days">${[...Array(7)].map((_,i)=>`<span class="${P.days.includes(day()-6+i)?'got':''}">${names[(wd+1+i)%7]}</span>`).join('')}</div>`:''}<ul class="goals">${GOALS.map(([k,t,l])=>{const v=Math.min(d[k]||0,t);return `<li class="${v>=t?'done':''}">${bean(v>=t)}<span>${l}</span><b>${v}/${t}</b></li>`}).join('')}</ul></section>`},
 practice:()=>{const due=REVIEW.due(P,SCENES,day()).length,b=[0,1,2,3,4,5].filter(i=>P.best['part'+i]>=80).length;
 return `<h2>Practice</h2><div class="next"><span class="ko">Review</span><p>${due?`${due} sentence${due>1?'s are':' is'} ready to come back before you forget ${due>1?'them':'it'}.`:'Nothing is due right now. Sentences you learn come back here over the next days.'}</p><button class="${due?'go':''}" data-a="review">${due?`Review ${Math.min(due,10)} now`:'Open review'}</button></div>
-<section class="part"><h3>Speaking</h3><div class="path">${claudeAsk?tool('nabi',head('river',true),'Chat with Nabi','Say anything, get corrected. AI trial'):''}${tool('echo','따','Echo','Record yourself and compare')}${talked().length?item('surprise','','!','Surprise me','A real chat with no help'):''}</div></section>
+<section class="part"><h3>Speaking</h3><div class="path">${brain?tool('nabi',head('river',true),'Chat with Nabi','Say anything, get corrected. AI trial'):''}${tool('echo','따','Echo','Record yourself and compare')}${talked().length?item('surprise','','!','Surprise me','A real chat with no help'):''}</div></section>
 <section class="part"><h3>Games</h3><div class="path">${tool('parts','는','Particles',`은/는, 이/가, 을/를 and more. ${b} of 6 rounds`,{n:b,of:6})}${tool('ears','귀','Fast ears','Understand locals at real speed')}${tool('numbers','천','Numbers','Catch prices and times by ear')}</div></section>`},
 pocket:()=>`<h2>Look up</h2><p>For when you need something fast.</p><div class="path">${tool('book','책','Phrasebook','Search, play, or show a phrase to someone')}${tool('guide','법','Grammar guide','Every pattern with examples')}<a href="grammar.html" target="_blank" rel="noopener"><span class="tile" aria-hidden="true">글</span><span><b>Grammar sheet to print</b><small>Particles and common mistakes on paper</small></span><span class="chev" aria-hidden="true"></span></a>${tool('manners','절','Local manners','What to do, not only what to say')}</div><p>Do you speak Korean well? <a href="check.html">Help check our Korean</a>.</p>`,
 
@@ -2050,7 +2066,7 @@ const ACT={...EXTRAACT,...NABIACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:'',fb:null});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(P.mode==='talks'||P.mode==='parts')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){

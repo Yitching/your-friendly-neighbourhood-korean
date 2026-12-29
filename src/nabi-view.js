@@ -1,10 +1,26 @@
 // ---------- free chat with Nabi ---------- (inserted into page.html's script)
-let N=null,claudeAsk=null; // N: the chat on screen {topic,turns,next,busy,err,en,hint,done,ctl}. It is never saved.
-Promise.resolve(window.claude?.use?.('sample')).then(f=>{claudeAsk=f||null;if(f&&P.mode==='practice')render()}).catch(()=>{});
+let N=null,brain=null,ncode=''; // N: the chat on screen {topic,turns,next,busy,err,en,hint,done,ctl}. It is never saved.
+// Who plays Nabi: Claude inside the artifact, Gemini on the website. ask(chat, options) returns the reply as an object.
+const seated=b=>{brain=b;if(['practice','nabi'].includes(P.mode)&&!N)render()};
+if(window.claude?.use)Promise.resolve(window.claude.use('sample')).then(f=>{if(f)seated({ask:(x,o)=>f.json(NABI.messages(x.topic,x.level,x.turns),{cache:false,effort:'low',...o})})}).catch(()=>{});
+else if(location.protocol==='https:'||location.hostname==='localhost'){
+  try{ncode=localStorage.getItem('dongne-nabi')||''}catch{}
+  const post=(b,signal)=>fetch('api/nabi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:ncode,...b}),signal}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw{code:d.code||'upstream_error'};return d});
+  fetch('api/nabi',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.ready)seated({site:true,here:d.here,check:c=>post({code:c,check:true}),ask:(x,o)=>post({topic:x.topic,level:x.level,turns:x.turns.map(t=>t.me?{me:true,text:t.text}:{ko:t.ko,en:t.en})},o.signal).then(d=>d.reply)})}).catch(()=>{});
+}
+const nabiAbout=()=>brain.site?`<div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Google Gemini's free service. What you say goes to Google, may be read by people there, and may be used to improve its products. Never share private details. For ages 18 and over.</p><p>Each chat is up to ${NABI.MAX} answers, and everyone here shares one free daily limit. Corrections can be wrong.</p></div>`:`<div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Claude. What you say is sent to Claude and uses your own Claude allowance, up to ${NABI.MAX} answers a chat. Corrections are usually good but can be wrong. Leave out private details.</p></div>`;
+async function nabiCode(v){
+  v=v.trim();if(!v)return;note('Checking\u2026');
+  try{await brain.check(v);ncode=v;try{localStorage.setItem('dongne-nabi',v)}catch{}if(P.mode!=='nabi')return;note();render();scrollTo(0,0)}
+  catch(e){if(P.mode==='nabi')note(NABI.trouble(e?.code))}
+}
 const nabiFix=t=>t.fix?`<div class="fb"><b>${FIX.hangul(t.text)?'A better way to say it':'In Korean'}</b><p>${marked(t.fix,t.text)}</p>${t.why?`<p>${esc(t.why)}</p>`:''}<button data-a="nabihear" data-v="${esc(t.fix)}">Hear it</button></div>`:'';
 function nabiView(){
-  if(!claudeAsk)return `<h2>Chat with Nabi</h2><p>Free chat needs Claude, and it isn't available here. You can still make friends with Nabi on the Learn path.</p>`;
-  if(!N)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p><div class="path">${NABI.TOPICS.map((t,i)=>item('nabistart',i,['안','길','밥','토','말'][i],t[0],t[1])).join('')}</div><div class="goal"><b>This is a trial with AI</b><p>Nabi is played by Claude. What you say is sent to Claude and uses your own Claude allowance, up to ${NABI.MAX} answers a chat. Corrections are usually good but can be wrong. Leave out private details.</p></div>`;
+  const sorry=t=>`<h2>Chat with Nabi</h2><p>${t} You can still make friends with Nabi on the Learn path.</p>`;
+  if(!brain)return sorry("Free chat isn't available right now.");
+  if(brain.site&&!brain.here)return sorry(NABI.trouble('region'));
+  if(brain.site&&!ncode)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p>${nabiAbout()}<p>Type the access code to start. This device will remember it.</p><form id="nform"><input id="ncode" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" aria-label="Access code" placeholder="Access code"><button>Start</button></form>`;
+  if(!N)return `<h2>Chat with Nabi</h2><p>Say anything. Nabi answers what you really said, and shows you a better way when something is off.</p><div class="path">${NABI.TOPICS.map((t,i)=>item('nabistart',i,['안','길','밥','토','말'][i],t[0],t[1])).join('')}</div>${nabiAbout()}`;
   const mine=N.turns.filter(t=>t.me),fixes=mine.filter(t=>t.fix);
   if(N.done)return `<h2>${mine.length?`You said ${mine.length} thing${mine.length>1?'s':''} in Korean`:'See you next time'}</h2>${mine.length?`<p>${fixes.length?`${mine.length-fixes.length} needed no correction. Here is the rest, one last time:`:'Nabi had nothing to correct. Try a harder topic next.'}</p>`:''}${fixes.map(t=>`<p>You said: <span lang="ko">${esc(t.text)}</span></p>${nabiFix(t)}`).join('')}<div class="row"><button class="go" data-a="nabiagain">Pick another topic</button></div>`;
   const mic=SR&&!micOff,last=N.turns.length-1,over=mine.length>=NABI.MAX&&!N.busy&&!N.err;
@@ -19,10 +35,10 @@ async function nabiAsk(){
   const n=N,me=n.turns.at(-1),ctl=n.ctl=new AbortController();let spoken='';n.busy=true;n.err='';n.live='';n.hint=false;face('idle');note();render();scrollEnd();
   const speak=ko=>{spoken=ko;hush();say(ko,C.who)};
   try{
-    const d=await claudeAsk.json(NABI.messages(n.topic,P.level,n.turns),{cache:false,effort:'low',signal:ctl.signal,onText:({text})=>{if(N!==n||n.live)return;const ko=NABI.early(text);if(ko){n.live=ko;render();scrollEnd();speak(ko)}}});
+    const d=await brain.ask({topic:n.topic,level:P.level,turns:n.turns},{signal:ctl.signal,onText:({text})=>{if(N!==n||n.live)return;const ko=NABI.early(text);if(ko){n.live=ko;render();scrollEnd();speak(ko)}}});
     if(N!==n)return;const r=NABI.read(d,me.text);if(!r)throw{code:'invalid_json'};
     Object.assign(me,{fix:r.fix,why:r.why});n.turns.push({ko:r.ko,en:r.en});n.next=r.next;n.busy=false;n.live='';if(r.ok)tick('talk');face(r.ok?'happy':'confused');render();scrollEnd();if(spoken!==r.ko)speak(r.ko);
-  }catch(e){if(N!==n)return;hush();n.busy=false;n.live='';n.gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code);n.err=NABI.trouble(e?.code);face('confused');render();scrollEnd()}
+  }catch(e){if(N!==n)return;hush();if(e?.code==='bad_code'){ncode='';try{localStorage.removeItem('dongne-nabi')}catch{}N=null;render();note('The access code has changed. Type the new one to go on.');return}n.busy=false;n.live='';n.gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','region'].includes(e?.code);n.err=NABI.trouble(e?.code);face('confused');render();scrollEnd()}
 }
 const scrollEnd=()=>{const a=$('body').querySelectorAll('.chat>*');a[a.length-1]?.scrollIntoView({block:'center'})};
 function nabiSay(text){text=text.trim().slice(0,300);if(!N||N.busy||N.done||N.gone||!text)return;

@@ -111,6 +111,7 @@ a(!j('cafe',{...o,drink:'am'},'temp','작은 걸로 주세요').o.temp);const m=
 const long=[{ko:'가',en:'a'}];for(let i=0;i<12;i++)long.push({me:true,text:'네'},{ko:'가',en:'a'});long.pop();const l=B.messages(0,'some',long);a(l[0].content.includes('last message')&&l.at(-1).role==='user'&&l.length<=17);
 a.equal(B.early('{"ko":"좋아요! \\"네\\"","en'),'좋아요! "네"');a.equal(B.early('{"ko":"좋아'),'');a.equal(B.read({ko:'hi'},''),null);a.equal(B.read(null,''),null);a.equal(B.read({ko:'네',fix:'네, 좋아요.',why:'x'},'네 좋아요').why,'');a.deepEqual(B.read({ko:'네',try:[{ko:1},{ko:'네',en:3}]},'x').next,[['네','']]);}
 console.log('extras ok');
+require('./nabi.test.js');
 
 // ---- every line needs its three audio files, and every tile set needs unique tiles ----
 const fs=require('fs'),lines=require('./lines.js'),{SCENES}=require('./scenes.js');
