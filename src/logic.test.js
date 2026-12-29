@@ -158,6 +158,15 @@ for(const p of K.packs)for(const x of p[1]){a(!seen.has(x[0]),'twice: '+x[0]);se
 a.deepEqual(K.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)).sort((x,y)=>x-y),K.packs.map((_,i)=>i));
 for(const[n,d]of W.PACKS)for(const x of d){a.equal(x.length,5,x[0]);a(x[2].includes(`[${x[0]}]`)&&/[.!?]$/.test(x[2])&&x[3],x[0]);a.equal(/요$/.test(x[0]),/다$/.test(x[4]),x[0]);a(bare.has(x[0]),x[0]);a(spoken.has(x[2].replace(/[[\]]/g,'')),x[2])}
 globalThis.COURSE=K;const P=blank();RV.learn(P,'pack30-w0',true,1);const c=RV.learned(P,require('./scenes.js').SCENES)[0];a.equal(c.ko,K.packs[30][1][0][0]);a(!/[[\]]|undefined/.test(c.why)&&c.why);delete globalThis.COURSE;console.log('words ok')}
+// ---- the pop-up dictionary ----
+{const D=require('./dict.js'),L=require('./lines.js'),f=w=>D.find(w)[0],got=w=>{const h=f(w);return h?[h.word,...h.parts.map(p=>p[0])].join(' '):''};
+for(const l of L)for(const w of l[1].split(/[^가-힣]+/))if(w)a(f(w),'no meaning for '+w+' in '+l[1]);
+for(const[w,x]of Object.entries({먹었어요:'먹다 -았/었 -아/어요',갈게요:'가다 -(으)ㄹ게요',추워졌어요:'춥다 -아/어지다 -았/었 -아/어요',걸어서:'걷다 -아/어서',지으세요:'짓다 -(으)세요',서울에서는:'서울 에서 은/는',학생이에요:'학생 이다',친구예요:'친구 이다',나는:'나 은/는',하셨어요:'하다 -(으)시 -았/었 -아/어요',드셨어요:'드시다 -았/었 -아/어요',맛있었어요:'맛있다 -았/었 -아/어요',커피죠:'커피 이다 -죠?',하얀:'하얗다 -(으)ㄴ',만드는:'만들다 -는',몰라요:'모르다 -아/어요',오천:'오천',학교까지만:'학교 까지 만'}))a.equal(got(w),x);
+a.equal(f('오천').en,'the number 5,000');a.equal(f('스물다섯').en,'the number 25');a(D.find('들어요').some(h=>h.word==='듣다')&&D.find('들어요').some(h=>h.word==='들다'));a.deepEqual(D.find('쿠쿠쿠'),[]);a.deepEqual(D.look('  <b>!').words,[]);
+a.equal(D.search('eat')[0].word,'먹다');a.equal(D.search('먹었어요')[0].word,'먹다');a.deepEqual(D.search('((('),[]);a(D.find('베개가')[0].ex);
+// Every saved word can be found again by its name.
+for(const l of L)for(const w of l[1].split(/[^가-힣]+/))if(w)for(const h of D.find(w))a(h.ending||/^the number/.test(h.en)||D.get(h.word),h.word);
+console.log('dictionary ok')}
 // ---- why a particle was wrong ----
 {const G=require('./particles.js');for(const q of G.rounds.slice(0,4).flatMap(r=>r.q))for(const w of q.wrong){const e=G.explain(q,w);a(e.no.length>20&&e.tell&&!/undefined/.test(e.no),q.ko)}
 for(const q of G.rounds[4].q)a(q.why);
