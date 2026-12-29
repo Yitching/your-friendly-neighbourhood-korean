@@ -24,7 +24,7 @@ Speed, pronunciation, voice, trip date and backup are under Settings.
 **Review** mixes sentences from every place and brings each one back after 1, 3, 7, 14 and then 30 days. Anything you miss comes back the next day.
 
 ## New to Korean?
-Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
+Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs. Each ends with two things to say out loud, one after the voice and one from memory, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
 
 ## Also in the app
 - **TOPIK Levels 1 and 2:** fifteen units (six, then nine) that teach the grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
@@ -52,6 +52,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/twists.js`: the extra surprises and changing goals for the six places
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
+- `src/stepsay.js`: checks what was said at the end of a First steps lesson
 - `src/words.js`: the themed word packs
 - `src/mock.js`, `src/mock-view.js`: the two mock tests (questions and scoring, screens)
 - `src/dict.js`, `src/dict-words.js`, `src/dict-view.js`: the pop-up dictionary (word finding, extra words, screens)

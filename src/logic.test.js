@@ -282,3 +282,11 @@ const LO=require('./longer.js'),bus=LO.all.find(x=>x.d[0]==='지하철로');for(
 const GU=require('./guess.js'),hear=(r,ko,t)=>GU.hear(r,GU.rounds[r].items.findIndex(x=>x.ko===ko),t).kind;
 for(const[r,ko,t]of[[0,'떡볶이','쌀로 만들어요'],[0,'냉면','여름에 먹어요'],[0,'냉면','얼음이 있어요'],[0,'비빔밥','비벼 먹어요'],[0,'비빔밥','고추장을 넣어요'],[1,'딸기 주스','빨간색이에요'],[2,'휴지','코를 닦아요'],[2,'휴지','얼굴을 닦을 때 써요'],[2,'휴지','코 풀 때 써요'],[2,'칫솔','이를 닦아요'],[3,'은행','돈이 없어요'],[3,'약국','감기에 걸렸어요']])a(['got','more','same'].includes(hear(r,ko,t)),ko+': '+t+' '+hear(r,ko,t));
 console.log('normal replies ok')}
+
+// ---- speaking at the end of First steps ----
+{const Y=require('./stepsay.js'),K=require('./course.js'),rm=require('./roman.js'),ro=typeof rm==='function'?rm:rm.roman;
+K.steps.forEach((s,i)=>s.try.forEach(t=>{const good=t[1];a(Y.ALSO[good],good);for(const x of[good,ro(good),...Y.ALSO[good].split('|')])a(Y.check(i,good,x).ok,good+': '+x);
+  for(const d of s.d)if(d[0]!==good&&!Y.ALSO[good].split('|').includes(d[0]))for(const x of[d[0],ro(d[0])]){const r=Y.check(i,good,x);a(!r.ok&&r.other===d,`${good} took ${x}`)}}));
+for(const[i,g,t]of[[0,'안녕하세요','네, 안녕하세요!'],[5,'물 주세요','물 좀 주세요'],[1,'감사합니다','kamsahamnida'],[1,'죄송합니다','죄송함니다'],[8,'비싸요','너무 비싸요'],[9,'먹어요','점심 먹고 있어요'],[9,'봐요','영화를 봅니다'],[7,'없어요','아니요, 없어요'],[4,'얼마예요?','이거 얼마에요'],[6,'저는 학생이에요','저는 학생입니다'],[3,'다시 한번요','다시 한 번 말해 주세요']])a(Y.check(i,g,t).ok,g+': '+t);
+for(const[i,g,t]of[[8,'맛있어요','안 맛있어요'],[8,'맛있어요','맛없어요'],[9,'가요','안 가요'],[8,'매워요','안 매워요'],[0,'안녕하세요','바나나'],[9,'봐요','와요']])a(!Y.check(i,g,t).ok,g+' took '+t);
+a.equal(Y.check(5,'물 주세요','물').miss,'주세요');console.log('first steps speaking ok')}

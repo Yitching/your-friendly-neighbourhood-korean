@@ -53,6 +53,7 @@ const FIX = (() => {
     const a = hints.filter(same).map(h => [like(r.fixed || text, h[0]), h]).sort((x, y) => y[0] - x[0])[0];
     return a && a[0] >= .6 && plain(a[1][0]) !== plain(text) ? a[1] : null;
   }
-  return { judge, model, like, hangul, plain, readings };
+  const nearest = (text, list) => closest(text, list, hangul(text) ? jamo : x => sound(hangul(x) ? spell(x) : x));
+  return { nearest, NOT, judge, model, like, hangul, plain, readings };
 })();
 if (typeof module !== 'undefined') module.exports = FIX;
