@@ -48,6 +48,7 @@ TOPIK I guides which grammar comes next. The current order is a first draft and 
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
 - `src/particles.js`: the particle game
+- `src/nabi.js`, `src/nabi-view.js`: free chat with Nabi, played by Claude. A trial that only appears where the page can ask Claude, so not on the website yet
 - `src/fix.js`: understanding spelling slips and typed sounds
 - `src/roman.js`: writes Korean the way it sounds
 - `src/extras.js`, `src/extras-data.js`: the home screen, games, phrasebook and backup

@@ -1,7 +1,7 @@
 // Builds docs/ (the installable web app that gets deployed) and artifact/ (single-page version) from src/.
 const fs=require('fs'),p=f=>__dirname+'/'+f,rd=f=>fs.readFileSync(p(f),'utf8');
 const plain=f=>rd(f).replace(/^if \(typeof (module|require).*\n/gm,'');
-const base=rd('src/page.html').replace('/*LOGIC*/',()=>['src/logic.js','src/taxi.js','src/store.js','src/restaurant.js','src/street.js','src/river.js','src/scenes.js','src/roman.js','src/fix.js','src/course.js','src/particles.js','src/review.js','src/extras-data.js'].map(plain).join('\n')).replace('/*LESSONS*/',()=>rd('src/lessons.js')).replace('/*EXTRAS*/',()=>rd('src/extras.js')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
+const base=rd('src/page.html').replace('/*LOGIC*/',()=>['src/logic.js','src/taxi.js','src/store.js','src/restaurant.js','src/street.js','src/river.js','src/scenes.js','src/roman.js','src/fix.js','src/nabi.js','src/course.js','src/particles.js','src/review.js','src/extras-data.js'].map(plain).join('\n')).replace('/*LESSONS*/',()=>rd('src/lessons.js')).replace('/*NABI*/',()=>rd('src/nabi-view.js')).replace('/*EXTRAS*/',()=>rd('src/extras.js')).replace('/*CLIPS*/[]',()=>JSON.stringify(require('./src/lines.js')));
 const head='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffc4cc"><meta name="apple-mobile-web-app-title" content="Dongne">';
 const pwa=`let ask1;const ib=$('install');
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
