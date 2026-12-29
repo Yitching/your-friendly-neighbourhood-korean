@@ -8,7 +8,7 @@ const dsave=e=>`<button data-a="dsave" data-v="${esc(e.word)}" class="${P.words.
 const dentry=(h,ex=true)=>`<div class="dw"><div class="dh"><b class="ko" lang="ko">${esc(h.word)}</b>${canSay(dsay(h))?`<button data-a="dplay" data-v="${esc(dsay(h))}" aria-label="Hear ${esc(dsay(h))}">${play}</button>`:''}${DICT.get(h.word)?dsave(h):''}</div><p>${esc(h.en)}</p>${dparts(h)}${ex&&h.ex?`<p class="de"><span lang="ko">${esc(h.ex)}</span><small>${esc(h.exEn)}</small></p>`:''}</div>`;
 const naver=w=>`<a href="https://korean.dict.naver.com/koendict/#/search?query=${encodeURIComponent(w)}" target="_blank" rel="noopener">Look it up in Naver Dictionary</a>`;
 function dshow(text,y=0,bub=false){
-  const r=DICT.look(text);if(!r.words.length)return;asking=text;
+  const r=DICT.look(text);if(!r.words.length)return;if(testing()){note('The dictionary is closed until you finish this part.');return}asking=text;
   $('dictbody').innerHTML=(r.phrase?`<section><h3 lang="ko">${esc(r.phrase.word)}</h3>${dentry({...r.phrase,parts:[]},false)}</section>`:'')+r.words.map(({w,hits})=>`<section><h3 lang="ko">${esc(w)}</h3>${hits.length?`${hits.length>1?'<p>This could be:</p>':''}${hits.map(h=>dentry(h,hits.length<3)).join('')}`:`<p>This word isn't in the dictionary yet. ${naver(w)}</p>`}</section>`).join('');
   $('dict').hidden=false;$('dictbody').scrollTop=0;document.body.classList.add('looking');
   // On a wide screen it sits over the picture, away from the text. On a phone, move the page so the word stays in sight.

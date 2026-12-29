@@ -90,6 +90,6 @@ const LESSONACT={
   rolenext:()=>{T.turn++;T.show=false;T.said='';note();roleGo()},
 };
 // Pronunciation in English letters under any Korean on the page, when switched on.
-function sounds(){if(!P.roman||P.mode==='read')return;for(const e of document.querySelectorAll('#body [lang=ko],#bub [lang=ko],#postertext [lang=ko]')){
+function sounds(){if(!P.roman||P.mode==='read'||testing())return;for(const e of document.querySelectorAll('#body [lang=ko],#bub [lang=ko],#postertext [lang=ko]')){
   const t=e.textContent;if(!/[가-힣]/.test(t)||/[ㄱ-ㅎㅏ-ㅣ()\/+→]/.test(t)||e.querySelector('.rm')||e.matches('input,textarea,.dot')||e.closest('#live,.why,[data-a=phrase],.map,.parts,summary'))continue;
   const s=document.createElement('small');s.className='rm';s.lang='en';s.textContent=roman(t.replace(/~/g,'').trim());e.append(s)}}

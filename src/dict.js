@@ -27,6 +27,8 @@ const DICT = (() => {
     if (w === '말다') as.push(jamo('마'));
     if (w === '아니다') as.push(jamo('아니야'), jamo('아니어'), jamo('아녀'));
     if (/세요$/.test(yo) && stem.endsWith('시')) as.push(jamo(stem.slice(0, -1) + '셔'));
+    if (stem.endsWith('주')) as.push(jamo(stem + '어'));
+    if (stem.endsWith('보')) as.push(jamo(stem + '아'));
     if (stem.endsWith('하')) as.push(jamo(stem.slice(0, -1) + '하여'));
     if (stem.endsWith('되')) as.push(jamo(stem.slice(0, -1) + '되어'));
     if (f === 'ㄹ') { u = [J, cut]; s = [J, cut]; }
@@ -177,9 +179,9 @@ const DICT = (() => {
       if (J[0] !== jamo(v.word[0])[0] || v.word.includes(' ')) continue;
       for (const p of endings(J, shape(v))) add(v, p, 52 + (v.word.length - 1) * 4 - p.length);
     }
-    const best = out.sort((a, b) => b.score - a.score), top = best[0]?.score;
+    const best = out.sort((a, b) => b.score - a.score), top = best[0]?.score || 1;
     // A weaker reading is only worth showing when it is about as likely.
-    if (!(top >= 80)) { const j = JOSA.find(x => x[0] === J) || MORE.particles.find(x => x[0] === w), e = j || [...AFTER_S, ...AFTER_U, ...AFTER_A].find(x => x[0] && x[0] === J); if (e) best.unshift({ word: e[1], en: e[2], ending: true, parts: [], score: top || 1 }); }
+    if (!(top >= 80)) { const j = JOSA.find(x => x[0] === J) || MORE.particles.find(x => x[0] === w), e = j || [...AFTER_S, ...AFTER_U, ...AFTER_A].find(x => x[0] && x[0] === J); if (e) best.unshift({ word: e[1], en: e[2], ending: true, parts: [], score: top }); }
     return best.filter(x => x.score >= top - (top >= 100 ? 10 : top >= 90 ? 60 : 3) && (top < 90 || x.parts.length < 3)).slice(0, 3);
   }
   // A few words at once: the whole phrase if the app knows it, then each word.

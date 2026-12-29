@@ -34,6 +34,7 @@ Choose "I'm new to Korean" on the first screen. **First steps** has ten short le
 - **Read Hangul:** six lessons, from first letters to street signs
 - **Numbers, Fast ears, Echo:** listening games, and recording yourself to compare (recordings are never uploaded or saved)
 - **Particles:** six rounds on 은/는, 이/가, 을/를, 에/에서 and common mistakes, with the reason after every answer and a round to say them out loud
+- **Mini TOPIK I test:** 15 listening and 20 reading questions, half the paper test, with a clock, a score out of 200, a rough level and an explanation for every question
 - **Dictionary:** tap a Korean word to see its meaning and what each ending does. Press and hold a word on a button, or highlight a few words. Also has a search page and saved words, and works offline
 - **Phrasebook:** search, play, save, or show a phrase in large type. Includes urgent phrases.
 - **[Grammar sheet](https://your-friendly-neighbourhood-korean.vercel.app/grammar.html):** a printable page of every pattern, the particles people mix up and common mistakes
@@ -50,6 +51,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
 - `src/words.js`: the themed word packs
+- `src/mock.js`, `src/mock-view.js`: the mock test (questions and scoring, screens)
 - `src/dict.js`, `src/dict-words.js`, `src/dict-view.js`: the pop-up dictionary (word finding, extra words, screens)
 - `src/path.js`, `src/path2.js`, `src/path-view.js`: the TOPIK units and the syllabus map
 - `src/particles.js`: the particle game

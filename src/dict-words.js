@@ -324,6 +324,26 @@ const DICTWORDS = (() => {
 팀|team
 때문|because of: -기 때문에
 동안|during, for
+벌|pair, set (counting clothes); bee
+상자|box
+이용|use
+영화표|film ticket
+극장|cinema, theatre
+어린이|child
+민수|Minsu (a name)
+지수|Jisu (a name)
+민호|Minho (a name)
+한옥마을|hanok village, old Korean houses
+한옥|traditional Korean house
+마을|village
+중심|centre, main point
+빈칸|blank, gap
+내용|content, what it says
+순서|order
+글|piece of writing
+문장|sentence
+곳|place
+지갑|wallet
 낚싯대|fishing rod
 휴게소|rest stop on a motorway
 인형|doll, soft toy
@@ -635,6 +655,13 @@ const DICTWORDS = (() => {
 시원하다||cool, refreshing
 생각하다||think
 시작되다|시작돼요|start (by itself)
+이어지다|이어져요|continue, follow on
+대하다||with 에: about (대해, 대한)
+위하다||with 을/를: for the sake of (위해서)
+알맞다|알맞아요|right, suitable
+나열하다||line up, list
+가져다주다|가져다줘요|bring to someone
+도와주시다|도와주세요|help (respectful)
 잠들다|잠들어요|fall asleep
 `).map(([w, yo, en]) => [w, yo || w.slice(0, -2) + '해요', en]);
   const whole = rows(`
@@ -683,6 +710,9 @@ const DICTWORDS = (() => {
 그럼|then, in that case
 그래|OK, yeah (casual)
 진짜|really
+겁니다|will, going to (거예요, formal)
+이제는|now, these days
+순서대로|in order
 정말|really
 조심히|carefully, safely
 편히|comfortably
