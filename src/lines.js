@@ -42,8 +42,12 @@ for(const l of require('./particles.js').lines){const k=l[1].replace(/[.!]$/,'')
 // The Longer answers game: Nabi asks in Nabi's own voice, and the answers reuse any recording.
 const LA=require('./longer.js');for(const l of [...LA.asked.map(t=>[SCENES.river.who,t]),...LA.lines.map(t=>['r',t])]){const k=l[1].replace(/[.!]$/,''),q=l[0]==='r'?have.has(k):by.has(l[0]+'|'+k)||all.some(x=>x[0]===l[0]&&x[1]===l[1]);if(!q){have.add(k);by.add(l[0]+'|'+k);all.push(l)}}
 // Short scenes added later. They go last so that earlier clips keep their numbers.
-for(const x of K.scenes.slice(10).flatMap(s=>s.d))if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
+for(const x of K.scenes.slice(10,20).flatMap(s=>s.d))if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
 // Nabi's first line in each scene you can act out.
-for(const r of require('./roles.js'))if(!all.some(l=>l[0]===SCENES.river.who&&l[1]===r[1]))all.push([SCENES.river.who,r[1]]);
+const RO=require('./roles.js');for(const r of RO.slice(0,20))if(!all.some(l=>l[0]===SCENES.river.who&&l[1]===r[1]))all.push([SCENES.river.who,r[1]]);
+// The TOPIK path: examples, sentences to say and listening questions, then its words.
+for(const [w,t] of require('./path.js').lines)if(!all.some(l=>l[1]===t&&(w==='r'||l[0]===w)))all.push([w,t]);
+for(const x of [...K.scenes.slice(20).flatMap(s=>s.d),...RO.slice(20).map(r=>[SCENES.river.who,r[1]])])if(!all.some(l=>l[0]===x[0]&&l[1]===x[1]))all.push([x[0],x[1]]);
+for(const [,l] of K.packs.slice(12))for(const [t] of l)if(!all.some(x=>x[1].replace(/[.!]$/,'')===t))all.push(['r',t]);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

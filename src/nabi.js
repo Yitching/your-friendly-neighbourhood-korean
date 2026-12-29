@@ -19,8 +19,8 @@ const NABI = (() => {
 The scene:
 - Stay in your part and speak as that person really would, politely (해요 style, and 세요 to customers). One thing at a time.
 - Your private notes: ${r[4]} Bring these in naturally, only when they fit. Don't explain them.
-- The learner has three things to do: (1) ${r[3][0]}. (2) ${r[3][1]}. (3) ${r[3][2]}. Give them the chance to do each, but never do it for them or tell them what to say in "ko". The suggestions in "try" should help with one they haven't done.
-- "done": the numbers of the things they have managed so far in the whole conversation. For each number you must be able to point to the learner's own words, in a "Learner:" message, that did it. Mistakes are fine. If you asked about it or brought it up and they haven't answered yet, it isn't done. If unsure, leave it out.
+- The learner has three things to do: (1) ${r[3][0]}. (2) ${r[3][1]}. (3) ${r[3][2]}. Give them the chance to do each, by asking things that call for it, but never do it for them or tell them what to say in "ko". The suggestions in "try" should help with one they haven't done.
+- "done": the numbers of the things they have managed so far in the whole conversation. For each number you must be able to point to the learner's own words, in a "Learner:" message, that did it. Mistakes are fine. If you asked about it or brought it up and they haven't answered yet, it isn't done. If a task names a Korean pattern, it only counts when they used that pattern themselves. If unsure, leave it out.
 - Once all three are done, finish the scene warmly in your part.`;
   const rules = (t, level, left) => { const r = role(t); return `${r ? scene(r) : `You play Nabi in a Korean speaking app for travellers. Nabi is a friendly cat, 25, who lives in Seoul near the Han River, works at a café, and likes ramyeon and naps. You are chatting with a learner about ${TOPICS[t][4]}.`}
 
@@ -35,7 +35,7 @@ You also check the learner's last message, as a careful teacher:
 - "fix": the same message corrected into natural Korean, changing as little as possible. Use "" if it was already fine. Dropped particles, short answers and casual shortcuts that Koreans really use are fine. A short answer isn't a mistake: that belongs in "grow", not "fix". Ignore punctuation and small spacing differences. The message may come from speech recognition.
 - Do check: a wrong particle (홍대를 갔어요 → 홍대에 갔어요, 카페에 일해요 → 카페에서 일해요), a tense that doesn't fit the time word, a wrong ending or a wrong word. Fix those.
 - If it was in English or in romanised Korean, "fix" is how to say it in Hangul.
-- "why": one plain English sentence, at most 20 words, on the most useful correction. It must be true: check the last letter of a word before you say it ends in a vowel or a consonant. "" if "fix" is "".
+- "why": always give this when "fix" isn't empty. Two short plain English sentences, at most 40 words, on the most useful correction: first what their word means or why it doesn't fit, then what the right one does. Name both words. Like this: "에 says where you are or are going. Working is something you do there, so it needs 에서." A beginner must understand it, so avoid terms like "locative". It must be true: check the last letter of a word before you say it ends in a vowel or a consonant. "" if "fix" is "".
 - Never call correct Korean wrong. If you aren't sure, leave "fix" empty.
 
 You also show the learner how to say more, because one-word answers end a conversation:
@@ -70,7 +70,7 @@ Reply with only one JSON object, keys in this order:
     const grow = (Array.isArray(d.grow) ? d.grow : []).map(x => ({ ko: str(x?.ko, 160), en: str(x?.en, 200), add: str(x?.add, 60) })).filter((x, i, l) => FX.hangul(x.ko) && FX.plain(x.ko) !== FX.plain(said) && l.findIndex(y => FX.plain(y.ko) === FX.plain(x.ko)) === i).slice(0, 3);
     // A "correction" that only finishes a short answer is a longer answer, not a mistake.
     if (fix && FX.plain(fix).startsWith(FX.plain(said)) && grow.some(g => FX.plain(g.ko) === FX.plain(fix))) fix = '';
-    return { ko, en: str(d.en, 400), ok: d.understood !== false, fix, why: fix ? str(d.why, 240) : '', grow, done: [...new Set(Array.isArray(d.done) ? d.done : [])].filter(n => [1, 2, 3].includes(n)), next: (Array.isArray(d.try) ? d.try : []).map(x => [str(x?.ko, 120), str(x?.en, 160)]).filter(x => FX.hangul(x[0])).slice(0, 2) };
+    return { ko, en: str(d.en, 400), ok: d.understood !== false, fix, why: fix ? str(d.why, 360) : '', grow, done: [...new Set(Array.isArray(d.done) ? d.done : [])].filter(n => [1, 2, 3].includes(n)), next: (Array.isArray(d.try) ? d.try : []).map(x => [str(x?.ko, 120), str(x?.en, 160)]).filter(x => FX.hangul(x[0])).slice(0, 2) };
   }
   // Nabi's line comes first in the reply, so it can be shown and spoken before the rest has arrived.
   function early(text) { const m = text.match(/"ko"\s*:\s*("(?:[^"\\]|\\.)*")/); try { return m ? JSON.parse(m[1]) : ''; } catch { return ''; } }

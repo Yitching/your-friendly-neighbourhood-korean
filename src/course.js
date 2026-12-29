@@ -62,6 +62,9 @@ const COURSE = {
     { name: 'Singing room night', in: 'People', art: 'river', about: 'Nabi wants to sing. Otter is shy.', d: [['c', '우리 노래방 갈래요?', 'Do you want to go to a singing room?'], ['o', '좋아요! 그런데 저는 노래를 잘 못해요.', "Sounds good! But I can't sing well."], ['c', '괜찮아요! 무슨 노래 부를래요?', "That's okay! What song do you want to sing?"], ['o', '케이팝 부르고 싶어요. 같이 불러요!', 'I want to sing K-pop. Sing with me!'], ['c', '좋아요! 한 시간 할까요?', 'Sure! Shall we do an hour?'], ['o', '네, 한 시간만 해요.', "Yes, let's do just an hour."], ['c', '와, 노래 잘하는데요?', 'Wow, you sing well!'], ['o', '아니에요. 한 곡 더 할까요?', 'Not at all. Shall we do one more song?']], ask: [['What is Otter worried about?', "They can't sing well", 'They have no money', 'They know no songs'], ['How long will they sing?', 'One hour', 'Two hours', 'Half an hour']], tip: '<b lang="ko">-(으)ㄹ래요?</b> asks a friend "do you want to?". Try <b lang="ko">커피 마실래요?</b> or <b lang="ko">같이 갈래요?</b>' },
   ],
 };
-COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
-COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People'];
+// Each unit of the TOPIK path adds a word pack and a scene.
+if (typeof require !== 'undefined') var PATH = require('./path.js');
+for (const u of PATH.UNITS) { COURSE.packs.push([u.name, u.words]); COURSE.scenes.push({ in: 'TOPIK Level 1', ...u.scene }); }
+COURSE.lines = [...COURSE.steps.flatMap(s => s.d.map(x => ['r', x[0]])), ...COURSE.packs.slice(0, PATH.PACK0).flatMap(p => p[1].map(x => ['r', x[0]])), ...COURSE.scenes.slice(0, 10).flatMap(s => s.d.map(x => [x[0], x[1]]))];
+COURSE.GROUPS = ['Getting around', 'Eating', 'Shopping', 'Help and services', 'People', 'TOPIK Level 1'];
 if (typeof module !== 'undefined') module.exports = COURSE;

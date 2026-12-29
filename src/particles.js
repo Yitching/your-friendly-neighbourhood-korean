@@ -21,7 +21,7 @@ const PARTICLES = (() => {
       ['저[는] 싱가포르 사람이에요', "I'm Singaporean", ['가'], 'Introducing yourself: "as for me..."', 'You introduce yourself.'],
       ['차[는] 안 좋아해요', "I don't like tea", ['가'], 'Contrast with coffee. 는 also replaces 를 here.', 'You just said you like coffee. But tea...'],
       ['시간[이] 없어요', "I don't have time", ['은'], 'You are simply saying what is missing. 있어요 and 없어요 normally take 이/가.', 'A friend wants to meet. You are busy.'],
-      ['고기[가] 아니에요', "It isn't meat", ['는'], 'The thing it is not takes 이/가 before 아니에요.', 'Someone thinks your tofu is meat.'],
+      ['고기[가] 아니에요', "It isn't meat", ['는'], 'Before 아니에요, the thing it is not takes 이/가.', 'Someone thinks your tofu is meat.'],
       ['머리[가] 아파요', 'I have a headache', ['는'], 'You are pointing out what hurts, and it is new information.', "At the pharmacy: what's wrong?"],
       ['비[가] 와요', "It's raining", ['는'], 'You have just noticed it, so it is news.', 'You look out of the window. Oh!'],
       ['이 카페[가] 좋아요', 'This café is good', ['는'], 'It answers "which one?", so 가 points it out.', 'Someone asks: which café is good?'],
@@ -62,6 +62,31 @@ const PARTICLES = (() => {
     const slip = q.wrong.some(w => t.includes(plain(stem + w)) && !plain(q.ko).includes(plain(stem + w)));
     return t.includes(plain(stem + q.ans)) && !slip ? 'yes' : 'particle';
   }
-  return { rounds, pick, said, lines: rounds.slice(0, 5).flatMap(r => r.q.map(q => ['r', q.ko])) };
+  // Why the choice they made doesn't work, and a question to ask themselves next time.
+  const TELL = [
+    'Look at the bottom of the last block. A consonant there, as in 물 or 빵? Use 은, 이, 을, 과. Nothing there, as in 저 or 커피? Use 는, 가, 를, 와.',
+    'Ask yourself: where is the news? If it comes before the particle ("Who came? <b>Minji</b> came"), use 이/가. If it comes after ("What is Minji doing? She is <b>sleeping</b>"), use 은/는.',
+    'Ask yourself: is something being done to it? If so, use 을/를. If it does the action, or you only describe it, use 이/가.',
+    'Ask yourself: does someone do something in that place, or come from it? Then use 에서. If you only say where it is, where you are going, or when, use 에.',
+  ];
+  function explain(q, w) {
+    const r = +q.id.match(/^part(\d)/)[1], word = (q.s.match(/([가-힣]+)\[/) || [])[1];
+    if (r > 3) return { no: '', tell: '' };
+    const no = r === 0 ? `${w} means the same as ${q.ans}, so your idea was right. Only the shape is wrong.`
+      : r === 1 ? (word === '누' ? 'A question word is the unknown part, so it can\'t be the topic. 는 never follows it here.' : /[은는]/.test(w) ? `${w} would mean "as for ${word}...", as if you were already talking about it or comparing it.` : `${w} would point ${word} out, as if someone had asked "who?" or "which one?".`)
+      : r === 2 ? (/[이가]/.test(w) ? `${w} would make ${word} the one doing the action.` : `${w} would mean that something is being done to ${word}.`)
+      : w === '에서' ? (/시$|요일$/.test(word) ? '에서 is for places, not for times.' : '에서 would mean that an action happens there, or starts from there.') : '에 only says where something is, or where it is going.';
+    return { no, tell: r === 1 && /^누|없어요|있어요|아니에요/.test(q.s) ? 'Some words simply go with 이/가: 있어요, 없어요, 아니에요 and 누가. Learn them as pairs, like 시간이 없어요.' : TELL[r] };
+  }
+  // The same for free speech: if only the particle changed, say what each one does.
+  const JOBS = [['은', '는', 'says what you are talking about'], ['이', '가', 'points out who or what'], ['을', '를', 'marks what the action is done to'], ['에서', '에서', 'is where an action happens, or where it starts'], ['한테', '한테', 'means "to" a person'], ['으로', '로', 'means "towards", "by" or "with"'], ['이랑', '랑', 'means "with" or "and"'], ['에', '에', 'is where something is, where it is going, or when'], ['도', '도', 'means "too"']];
+  const split = w => { const j = JOBS.findIndex(x => [x[0], x[1]].some(p => w.length > p.length && w.endsWith(p))); if (j < 0) return null; const p = [JOBS[j][0], JOBS[j][1]].find(p => w.length > p.length && w.endsWith(p)); return { stem: w.slice(0, -p.length), p, j }; };
+  function compare(said, fix) {
+    const words = s => s.replace(/[.,!?]/g, '').trim().split(/\s+/), mine = words(said).map(split).filter(Boolean);
+    for (const w of words(fix)) { const b = split(w), a = b && mine.find(m => m.stem === b.stem && m.p !== b.p); if (!a) continue;
+      return a.j === b.j ? `${a.p} and ${b.p} mean the same. After ${b.stem}, the shape is ${b.p}.` : `${a.p} ${JOBS[a.j][2]}. ${b.p} ${JOBS[b.j][2]}, and that is what fits here.`; }
+    return '';
+  }
+  return { rounds, pick, said, explain, compare, lines: rounds.slice(0, 5).flatMap(r => r.q.map(q => ['r', q.ko])) };
 })();
 if (typeof module !== 'undefined') module.exports = PARTICLES;

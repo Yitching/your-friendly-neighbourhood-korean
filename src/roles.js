@@ -21,5 +21,7 @@ const ROLES = [
   ['a doctor at a small clinic', '안녕하세요. 어떻게 오셨어요?', 'Hello. What brings you here?', ["Say what's wrong", 'Say since when', 'Mention an allergy, or ask a question'], 'This is only language practice: never name a real medicine or give real medical advice. Decide it is a light cold, then send them to a pharmacy.'],
   ['a post office clerk', '어서 오세요. 뭐 보내실 거예요?', 'Welcome. What are you sending?', ["Say what's in it, and where it is going", 'Choose plane or ship', 'Ask the price, or how long it takes'], 'By plane it takes a week and costs 35,000 won. By ship it takes six weeks and costs 20,000 won. Never ask for a real address.'],
   ['yourself, at a singing room with a friend', '우리 뭐 부를까요?', 'What shall we sing?', ['Say a song or singer you like', 'Say something about your singing', 'Decide: one more song, or go home?'], 'You love old ballads and sing loudly. There are ten minutes left.'],
+  // The scenes of the TOPIK path.
+  ...(typeof PATH === 'undefined' ? require('./path.js') : PATH).UNITS.map(u => u.nabi),
 ];
 if (typeof module !== 'undefined') module.exports = ROLES;

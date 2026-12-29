@@ -26,7 +26,7 @@ dialog{border:3px solid var(--ink);border-radius:28px;background:var(--milk);col
 .next{background:var(--butter);border-radius:24px;padding:18px;display:grid;gap:10px;justify-items:start}.next .ko{font-size:26px;line-height:1.15}
 .path{display:grid;gap:10px}.path button,.path a{display:grid;grid-template-columns:56px minmax(0,1fr) 12px;gap:14px;align-items:center;text-align:left;padding:10px 14px 10px 10px;border-radius:22px;width:100%}.path a{border:2.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none}.path a:hover{background:var(--butter)}.path a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .path b{font:400 19px/1.25 Jua,sans-serif;display:block}.path small{display:block}.path .face{width:56px;height:56px}.path .now{background:var(--butter)}.path .chev{width:10px;height:10px;border:solid var(--ink);border-width:3px 3px 0 0;transform:rotate(45deg)}
-.path .gold .face{background:#ffc83d;border-radius:16px}.tile{width:56px;height:56px;border-radius:16px;background:var(--pink);display:grid;place-items:center;font:28px/1 Jua,sans-serif}.meter{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.now .meter{background:#fff}.meter i{display:block;height:100%;background:var(--red)}
+.path .gold .face{background:#ffc83d;border-radius:16px}.why{display:grid;gap:4px}.why b{margin-top:6px}.pts{padding-bottom:12px}.pts li{grid-template-columns:32px minmax(0,1fr)}.acts>button{margin-bottom:14px}.ex u,.goal u{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--red)}.tile{width:56px;height:56px;border-radius:16px;background:var(--pink);display:grid;place-items:center;font:28px/1 Jua,sans-serif}.meter{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}.now .meter{background:#fff}.meter i{display:block;height:100%;background:var(--red)}
 .part h3{margin:0}.part{display:grid;gap:10px;margin-top:8px}.num{width:34px;height:34px;border-radius:50%;border:2.5px solid #c98a97;display:grid;place-items:center;font-size:16px}.card .cur .num{background:var(--ink);border-color:var(--ink);color:#fff}
 #prefs{text-align:left}#prefs form{display:grid;gap:20px}#prefs h2{margin:0}#prefs fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}#prefs .row{justify-content:start;margin:0}#prefs legend{padding:0 0 8px;font-weight:700}#prefs label{display:grid;gap:8px;font-weight:700}#prefs input{width:100%}#prefs label[hidden]{display:none}
 #bub{position:absolute;left:16px;right:16px;bottom:22px;margin:auto;max-width:440px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:12px 18px;text-align:center}
@@ -282,12 +282,12 @@ const bean=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="
 function save(){try{localStorage.setItem('dongne-progress',JSON.stringify(P))}catch{}}
 // Every screen belongs to one of three tabs, and shows one way back.
 const TABS=[['home','Learn','<path d="M6 21V4h12l-3 4 3 4H6"/>'],['practice','Practice','<path d="M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10"/>'],['pocket','Look up','<path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/>']];
-const UNDER={review:'practice',parts:'practice',longer:'practice',numbers:'practice',ears:'practice',echo:'practice',nabi:'practice',book:'pocket',guide:'pocket',manners:'pocket'},INSIDE={steps:['First steps','All lessons'],read:['Read Hangul','All lessons'],words:['Word packs','All packs'],talks:['Scenes','All scenes'],parts:['Particles','All rounds'],longer:['Answers','All rounds']};
+const UNDER={review:'practice',parts:'practice',longer:'practice',numbers:'practice',ears:'practice',echo:'practice',nabi:'practice',book:'pocket',guide:'pocket',manners:'pocket'},INSIDE={steps:['First steps','All lessons'],read:['Read Hangul','All lessons'],words:['Word packs','All packs'],talks:['Scenes','All scenes'],parts:['Particles','All rounds'],longer:['Answers','All rounds'],unit:['TOPIK 1','All units']};
 const tabOf=()=>TABS.some(t=>t[0]===P.mode)?P.mode:UNDER[P.mode]||'home';
 function chrome(){
   const hub=tabOf()===P.mode,tab=tabOf(),deep=lesson>=0&&INSIDE[P.mode],due=REVIEW.due(P,SCENES,REVIEW.today()).length,back=(a,v,t)=>`<button data-a="${a}" data-v="${v}"><span aria-hidden="true">\u2039 </span>${t}</button>`;
   $('tabs').innerHTML=TABS.map(([k,n,d])=>`<button data-a="mode" data-v="${k}" class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${n}${k==='practice'&&due?` <b class="due" aria-label="${due} to review">${due}</b>`:''}</span></button>`).join('');
-  $('crumb').innerHTML=hub?'':P.mode==='nabi'&&N?back('nabiagain','','All topics'):Q?back('quizoff','',Q.i<Q.q.length?'Stop':'Back'):deep?back('lesson',-1,deep[1]):back('mode',tab,TABS.find(t=>t[0]===tab)[1]);
+  $('crumb').innerHTML=hub?'':P.mode==='nabi'&&unitAt>=0&&!Q?back('unit',unitAt,`Unit ${unitAt+1}`):P.mode==='nabi'&&N?back('nabiagain','','All topics'):Q?back('quizoff','',Q.i<Q.q.length?'Stop':'Back'):P.mode==='unit'&&leaf?back('unit',lesson,`Unit ${lesson+1}`):deep&&unitAt>=0?back('unit',unitAt,`Unit ${unitAt+1}`):deep?back('lesson',-1,deep[1]):back('mode',tab,TABS.find(t=>t[0]===tab)[1]);
   $('where').textContent=!P.mode?C.name:deep?deep[0]:hub?'Dongne':P.mode==='nabi'&&N?'Nabi':'';
   $('card').hidden=!!P.mode;
   $('card').innerHTML=ORDER.map((i,n)=>`<button data-a="step" data-v="${i}" class="${i===S.step?'cur':''}" ${i===S.step?'aria-current="step"':''} aria-label="Step ${n+1}, ${STEPS[i]}${S.done.includes(i)?', done':''}">${S.done.includes(i)&&i!==S.step?bean(true):`<span class="num">${n+1}</span>`}${STEPS[i]}</button>`).join('');
@@ -429,11 +429,11 @@ async function respond(text,via){
 function listen(){
   if(listening){rec?.stop();return}
   hush();note();const c=S.conv,mode=P.mode,q=P.run?.q[0],turn=T?.turn,chat=N;let sent=false,err='';
-  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='nabi'?N===chat&&!N?.busy:mode==='talks'||mode==='parts'||mode==='longer'?T?.turn===turn:S.step===3&&S.conv===c);
+  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='nabi'?N===chat&&!N?.busy:['talks','parts','longer','unit'].includes(mode)?T?.turn===turn:S.step===3&&S.conv===c);
   rec=new SR();Object.assign(rec,{lang:'ko-KR',interimResults:true,maxAlternatives:5,continuous:false});
   rec.onresult=e=>{const x=e.results[e.results.length-1],alts=[...x].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)return;
     if($('live'))$('live').textContent=alts[0];
-    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='nabi')nabiSay(alts[0]);else if(mode==='talks'||mode==='parts'||mode==='longer')playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts.find(a=>judge(c,a).ok)||alts[0],'voice')}};
+    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='nabi')nabiSay(alts[0]);else if(['talks','parts','longer','unit'].includes(mode))playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts.find(a=>judge(c,a).ok)||alts[0],'voice')}};
   rec.onerror=e=>err=e.error;
   rec.onend=()=>{listening=false;if(sent)return;
     if(err==='not-allowed'||err==='service-not-allowed'){micOff=true;note('The microphone is blocked here. If you just allowed it, reload the page.')}
@@ -477,7 +477,7 @@ const ACT={...EXTRAACT,...NABIACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:'',fb:null});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(P.mode==='talks'||P.mode==='parts'||P.mode==='longer')playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(['talks','parts','longer','unit'].includes(P.mode))playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){
