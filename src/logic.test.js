@@ -290,3 +290,14 @@ K.steps.forEach((s,i)=>s.try.forEach(t=>{const good=t[1];a(Y.ALSO[good],good);fo
 for(const[i,g,t]of[[0,'안녕하세요','네, 안녕하세요!'],[5,'물 주세요','물 좀 주세요'],[1,'감사합니다','kamsahamnida'],[1,'죄송합니다','죄송함니다'],[8,'비싸요','너무 비싸요'],[9,'먹어요','점심 먹고 있어요'],[9,'봐요','영화를 봅니다'],[7,'없어요','아니요, 없어요'],[4,'얼마예요?','이거 얼마에요'],[6,'저는 학생이에요','저는 학생입니다'],[3,'다시 한번요','다시 한 번 말해 주세요']])a(Y.check(i,g,t).ok,g+': '+t);
 for(const[i,g,t]of[[8,'맛있어요','안 맛있어요'],[8,'맛있어요','맛없어요'],[9,'가요','안 가요'],[8,'매워요','안 매워요'],[0,'안녕하세요','바나나'],[9,'봐요','와요']])a(!Y.check(i,g,t).ok,g+' took '+t);
 a.equal(Y.check(5,'물 주세요','물').miss,'주세요');console.log('first steps speaking ok')}
+
+// ---- numbers and dates ----
+{const N=require('./numbers.js'),R=require('./roman.js'),L=require('./lines.js');a.equal(N.lessons.length,10);
+N.lessons.forEach((l,i)=>{a(l.d.length>=10);a.equal(new Set(l.d.map(x=>x[1])).size,l.d.length,l.name);for(const t of l.try){a.equal(new Set(t.slice(1,4)).size,3);for(const x of t.slice(1,4))a(l.d.some(y=>y[0]===x),x)}
+  for(const p of l.d){a(L.some(x=>x[1].replace(/[.!]$/,'')===p[0]),'not recorded: '+p[0]);
+    for(const t of[p[0],R(p[0]),p[0].replace(/ /g,'')])a(N.check(i,p[0],t).ok,`${p[0]} refused ${t}`);
+    for(const q of l.d)if(q!==p)for(const t of[q[0],R(q[0])]){const r=N.check(i,p[0],t);a(!r.ok&&r.other===q,`${p[0]} took ${t}`)}}});
+for(const[i,g,...t]of[[0,'삼 층','3층이요','3층'],[1,'삼십오 번','35번 버스요'],[2,'만 이천 원','12,000원이에요','만2천원','1만 2천 원'],[3,'두 잔','2잔 주세요','커피 두 잔이요'],[4,'스물다섯 살','25살이에요'],[4,'두 명','둘이요','2명'],[5,'세 시 반','3시 반','3시 30분에 만나요','3:30'],[7,'시월','10월이에요'],[8,'십이월 이십오 일','12월 25일이에요'],[9,'내일 저녁 일곱 시요','내일 저녁 7시'],[9,'토요일 여섯 시에 네 명이요','토요일 6시 4명이요'],[9,'공일공 일이삼사 오육칠팔이에요','010-1234-5678']])for(const x of t)a(N.check(i,g,x).ok,g+': '+x);
+for(const[i,g,x,re]of[[0,'삼 층','세 층',/wrong set/],[0,'일 층','셋 층',/3rd floor.*삼 층/],[5,'세 시 반','삼 시 반',/wrong set/],[4,'스물다섯 살','이십오 살',/wrong set/],[3,'두 잔','둘 잔',/shorter/],[7,'유월','육월',/유월/],[7,'시월','십월',/시월/],[8,'팔월 삼십일 일','8월 30일',/30.*31/],[4,'두 명','두 분',/polite/]]){const r=N.check(i,g,x);a(!r.ok&&re.test(r.why),`${g} < ${x}: ${JSON.stringify(r)}`)}
+a.equal(N.check(0,'삼 층','삼').miss,'층');a.equal(N.check(5,'오후 네 시','네 시').miss,'오후');a(!N.check(4,'두 명','두 명 아니에요').ok);a(N.dates.length>=18);
+console.log('numbers and dates ok')}

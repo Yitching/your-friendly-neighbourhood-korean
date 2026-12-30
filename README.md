@@ -26,6 +26,8 @@ Speed, pronunciation, voice, trip date and backup are under Settings.
 ## New to Korean?
 Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs. Each ends with two things to say out loud, one after the voice and one from memory, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
 
+**Numbers and dates** has ten more: both sets of numbers, prices, counting, ages, the time, days, months, dates and making a booking. If you use the wrong set, it tells you why. **Catch numbers** is the listening game for prices, times and dates.
+
 ## Also in the app
 - **TOPIK Levels 1 and 2:** fifteen units (six, then nine) that teach the grammar the six places don't, each built around a real situation: words, four patterns, a scene, speaking from memory, an optional role-play with Nabi, and TOPIK-style questions. A syllabus map shows what is learned and what is left.
 - **Word packs:** 1,116 words in 93 packs, by theme. The 66 newer packs give every word an example sentence. Words you have played come back in Review
@@ -52,6 +54,7 @@ TOPIK I guides the grammar. The Level 1 map follows a [published list of 45 poin
 - `src/twists.js`: the extra surprises and changing goals for the six places
 - `src/review.js`: which sentences come back for review, and when
 - `src/course.js`, `src/lessons.js`: first steps, word packs and short scenes
+- `src/numbers.js`: the number lessons, and the check that reads numbers in either set or in digits
 - `src/stepsay.js`: checks what was said at the end of a First steps lesson
 - `src/words.js`: the themed word packs
 - `src/mock.js`, `src/mock-view.js`: the two mock tests (questions and scoring, screens)

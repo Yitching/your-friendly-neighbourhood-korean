@@ -3,10 +3,15 @@ let T=null; // the short scene being played: {turn,said,tries}
 const chatOf=(d,n)=>`<div class="chat">${d.slice(0,n).map(x=>`<p class="${x[0]==='o'?'me':''}"><span class="ko" lang="ko">${x[1]}</span><small>${x[2]}</small></p>`).join('')}</div>`;
 // The next pack not finished yet, in the order of the word packs page: after the given pack if there is one, else from the top.
 const nextPack=from=>{const l=COURSE.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)),at=l.indexOf(from)+1;return [...l.slice(at),...l.slice(0,at)].find(i=>!(P.best['pack'+i]>=80))};
+// First steps and Numbers and dates are taught the same way: listen, a quiz, then two things to say.
+const SETS={steps:{key:'step',l:COURSE.steps,name:'First steps',about:'Ten short lessons for complete beginners. No reading needed: the sounds are written in English letters.'},
+  nums:{key:'num',l:NUMBERS.lessons,name:'Numbers and dates',about:'Prices, times, ages, days and bookings. Korean has two sets of numbers, and these ten lessons show you when to use each one.'}};
+const set=()=>SETS[P.mode]||SETS.steps;
+function courseView(){if(Q)return quizView();if(T)return stepSayView();const C=set(),l=C.l[lesson];
+if(!l)return `<h2>${C.name}</h2><p>${C.about}</p><div class="list">${C.l.map((x,i)=>`<button data-a="lesson" data-v="${i}">${bean(P.best[C.key+i]>=80)}<span><span class="ko">${i+1}. ${x.name}</span><small>${x.sub||x.d.slice(0,2).map(y=>y[1].replace(/ \(.*/,'')).join(', ')}</small>${P.best[C.key+'say'+i]?'<small>Speaking done</small>':''}</span></button>`).join('')}</div>${C.key==='num'?'<button data-a="mode" data-v="numbers">Catch numbers by ear</button>':''}`;
+return `<h2>${lesson+1}. ${l.name}</h2><div class="goal"><p>${l.tip}</p></div>${l.hear?`<p>First, hear the numbers on their own.</p><div class="list">${l.hear.map(i=>`<button data-a="count" data-v="${i}">${play}<span><span class="ko" lang="ko">${EXTRA.counting[i][0]}</span><small>${EXTRA.counting[i][1].match(/^\d+ to \d+/)[0]}</small></span></button>`).join('')}</div>`:''}<p>${l.hear?'Now with a word after them. ':''}Tap each one, listen, then say it out loud twice.</p><div class="book">${l.d.map(x=>`<button data-a="speak" data-v="${x[0]}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}${x[2]?`. ${x[2]}`:''}</small></span></button>`).join('')}</div><button class="go" data-a="quizgo" data-v="${C.key}">Try it out</button>${P.best[C.key+lesson]>=80?'<button data-a="stepsay">Say two out loud</button>':''}`}
 const LESSONS={
-steps:()=>{if(Q)return quizView();if(T)return stepSayView();const l=COURSE.steps[lesson];
-if(!l)return `<h2>First steps</h2><p>Ten short lessons for complete beginners. No reading needed: the sounds are written in English letters.</p><div class="list">${COURSE.steps.map((x,i)=>`<button data-a="lesson" data-v="${i}">${bean(P.best['step'+i]>=80)}<span><span class="ko">${i+1}. ${x.name}</span><small>${x.d.slice(0,2).map(y=>y[1].replace(/ \(.*/,'')).join(', ')}</small>${P.best['stepsay'+i]?'<small>Speaking done</small>':''}</span></button>`).join('')}</div>`;
-return `<h2>${lesson+1}. ${l.name}</h2><div class="goal"><p>${l.tip}</p></div><p>Tap each one, listen, then say it out loud twice.</p><div class="book">${l.d.map(x=>`<button data-a="speak" data-v="${x[0]}" class="ex">${play}<span><span class="ko" lang="ko">${x[0]}</span><small>${x[1]}${x[2]?`. ${x[2]}`:''}</small></span></button>`).join('')}</div><button class="go" data-a="quizgo" data-v="step">Try it out</button>${P.best['step'+lesson]>=80?'<button data-a="stepsay">Say two out loud</button>':''}`},
+steps:()=>courseView(),nums:()=>courseView(),
 words:()=>{if(Q)return quizView();const l=COURSE.packs[lesson];
 if(!l){const got=i=>P.best['pack'+i]>=80,nx=nextPack(),known=COURSE.packs.reduce((s,p,i)=>s+p[1].filter((_,j)=>P.rev[`pack${i}-w${j}`]).length,0),all=COURSE.packs.length*12;
 return `<h2>Word packs</h2><p>Twelve words at a time. Once you've played a pack, its words join your Review.</p><p>${known} of ${all} words met.</p>${meter(known,all)}${nx===undefined?'':`<div class="next"><small>Up next</small><span class="ko">${COURSE.packs[nx][0]}</span><p>${COURSE.packs[nx][1].slice(0,4).map(x=>`<span lang="ko">${x[0]}</span>`).join(', ')} and more</p><button class="go" data-a="lesson" data-v="${nx}">Open</button></div>`}${COURSE.SHELVES.map(([name,f,n])=>`<details class="acts" ${nx>=f&&nx<f+n?'open':''}><summary>${name}<small>${[...Array(n)].filter((_,j)=>got(f+j)).length} of ${n} packs done</small></summary><div class="list">${COURSE.packs.slice(f,f+n).map((x,j)=>`<button data-a="lesson" data-v="${f+j}">${bean(got(f+j))}<span><span class="ko">${x[0]}</span><small>${P.best['pack'+(f+j)]===undefined?x[1].slice(0,3).map(y=>y[1].replace(/ \(.*/,'')).join(', '):`${x[1].filter((_,k)=>P.rev[`pack${f+j}-w${k}`]?.b>=2).length} of 12 sticking`}</small></span></button>`).join('')}</div></details>`).join('')}`}
@@ -30,8 +35,9 @@ let shownTalk=0;
 // Why it was wrong: what their choice would mean, why the right one fits, and how to tell next time.
 const whyCard=(q,no,mine)=>{const tell=PARTICLES.explain(q,q.wrong?.[0]).tell;return `<div class="fb why">${no?`<b>Why not <span lang="ko">${mine}</span>?</b><p>${no}</p>`:''}<b>Why <span lang="ko">${q.ans}</span>?</b><p>${q.why}</p>${tell?`<b>How to tell next time</b><p>${tell}</p>`:''}</div>`};
 const wrongs=(a,x,k,n=3)=>mix(a.filter(y=>y!==x&&y[k]!==x[k])).slice(0,n).map(y=>y[k]);
+const setQuiz=()=>{const {l:L,key}=set(),l=L[lesson];return[...mix(l.d.map((x,i)=>({id:`${key}${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l.d,x,1),after:x[0],from:l.d}))),...l.try.map(t=>({say:t[1],who:'r',title:'What do you say?',ask:t[0],ans:t[1],opts:[t[2],t[3]],ko:1,after:t[1],why:t[4],from:l.d}))]};
 const LESSONKINDS={
-  step:()=>{const l=COURSE.steps[lesson];return[...mix(l.d.map((x,i)=>({id:`step${lesson}-w${i}`,say:x[0],who:'r',title:'What does it mean?',ans:x[1],opts:wrongs(l.d,x,1),after:x[0],from:l.d}))),...l.try.map(t=>({say:t[1],who:'r',title:'What do you say?',ask:t[0],ans:t[1],opts:[t[2],t[3]],ko:1,after:t[1],why:t[4],from:l.d}))]},
+  step:()=>setQuiz(),num:()=>setQuiz(),
   pack:()=>{const l=COURSE.packs[lesson][1];
     // Themed packs: hear it, choose it, and use it in a sentence. Which word gets which question changes each time.
     if(l[0][3]){const t=Math.random()*3|0;return mix(l.map((x,i)=>{const id=`pack${lesson}-w${i}`,ex=PATH.plain(x[2]),o={id,who:'r',again:1,from:l,en:x[1],why:`means "${x[1]}". <span lang="ko">${ex}</span> ${x[3]}`};
@@ -71,26 +77,26 @@ function longCheck(alts){const x=longX();if(!x||T.n<5||T.done||T.show)return;con
   if(i>=0){tick('talk');T.done=true;T.said='';face('happy');render();EXTRAACT.speak(LONGER.at(x,5));return}
   const j=Math.max(0,r.findIndex(y=>y.missing));T.said=alts[j];T.miss=r[j].missing;face('confused');render()}
 const longAsk=()=>{hush();say(longX().q[0],SCENES.river.who)};
-const playCheck=alts=>P.mode==='steps'?stepCheck(alts):P.mode==='guess'?guessCheck(alts):P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
+const playCheck=alts=>['steps','nums'].includes(P.mode)?stepCheck(alts):P.mode==='guess'?guessCheck(alts):P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
 // ---------- two things to say at the end of a First steps lesson: one after the voice, one from memory ----------
-const STEPN=2,stepRow=ko=>COURSE.steps[lesson].d.find(x=>x[0]===ko);
+const STEPN=2,stepRow=ko=>set().l[lesson].d.find(x=>x[0]===ko);
 function stepSayView(){
-  const q=T.list?.[T.turn],mic=SR&&!micOff,last=!COURSE.steps[lesson+1],row=ko=>`<button data-a="speak" data-v="${esc(ko)}" class="ex">${play}<span><span class="ko" lang="ko">${ko}</span><small>${stepRow(ko)[1]}</small></span></button>`;
+  const q=T.list?.[T.turn],mic=SR&&!micOff,last=!set().l[lesson+1],row=ko=>`<button data-a="speak" data-v="${esc(ko)}" class="ex">${play}<span><span class="ko" lang="ko">${ko}</span><small>${stepRow(ko)[1]}</small></span></button>`;
   if(!T.list)return '';
   if(!q)return `<h2>${T.ok?'You said it in Korean':'That is the speaking done'}</h2><p>${T.ok===STEPN?`${STEPN} of ${STEPN} understood.`:'Come back to these whenever you like. Out loud is what makes them stick.'}</p><div class="book">${T.list.map(x=>row(x[1])).join('')}</div><div class="row">${last?'<button class="go" data-a="mode" data-v="home">Back to the path</button>':`<button class="go" data-a="stepgo" data-v="${lesson+1}">Next lesson</button>`}<button data-a="stepsay">Say two more</button></div>`;
   const lead=!T.turn,open=T.done||T.show||lead,r=T.res,ko=t=>`<span class="ko" lang="ko">${t}</span>`;
-  const back=!T.said?'':r.other?`<p>That was <span lang="ko">${r.other[0]}</span>, which means <b>${r.other[1]}</b>.</p>`:r.miss?`<p>Nearly. Add <span lang="ko">${r.miss}</span>.</p>`:`<p>${lead||T.show?'Not quite the same. Listen once more, then copy the voice.':'Not quite the same. Try again, or tap Show me.'}</p>`;
+  const back=!T.said?'':r.other?`<p>That was <span lang="ko">${r.other[0]}</span>, which means <b>${r.other[1]}</b>.</p>`:r.why?`<p>${r.why}</p>`:r.miss?`<p>Nearly. Add <span lang="ko">${r.miss}</span>.</p>`:`<p>${lead||T.show?'Not quite the same. Listen once more, then copy the voice.':'Not quite the same. Try again, or tap Show me.'}</p>`;
   return `<h2>${lead?'Say it after the voice':'Now from memory'}</h2><p>${T.turn+1} of ${STEPN}</p><div class="goal"><p>${q[0]}</p><b>Say: ${stepRow(q[1])[1]}</b></div>${open?`<div class="book">${row(q[1])}</div>`:''}${T.done?`<p role="status"><b>Yes, that's it.</b>${T.as?` ${ko(T.as)} works here too.`:''}${q[4]?` ${q[4]}`:''}</p><button class="go" data-a="stepnext">Next</button>`
   :`<div class="talk">${mic?micBtn():''}<p id="live">${listening?'Listening\u2026':T.said?`Heard: ${ko(esc(T.said))}`:mic?'Tap the mic and say it':'Voice input isn\'t available here. Say it out loud anyway, or type it.'}</p></div>${back?`<div class="fb no" role="status">${back}</div>`:''}<form id="f"><input id="say" lang="ko" autocomplete="off" aria-label="Type it in Korean or in English letters" placeholder="Or type: juseyo or 주세요"><button>Check</button></form>${open?'<button data-a="stepnext" style="justify-self:start">I said it, go on</button>':'<button data-a="stepshow" style="justify-self:start">Show me</button>'}`}`;
 }
 function stepCheck(alts){const q=T?.list?.[T.turn];if(!q||T.done)return;
-  const r=alts.map(a=>STEPSAY.check(lesson,q[1],a)),i=r.findIndex(x=>x.ok);
+  const r=alts.map(a=>(P.mode==='nums'?NUMBERS:STEPSAY).check(lesson,q[1],a)),i=r.findIndex(x=>x.ok);
   if(i>=0){tick('talk');Object.assign(T,{done:true,as:r[i].as,said:''});if(!T.show)T.ok++;face('happy');render();EXTRAACT.speak(q[1]);return}
-  const j=Math.max(0,r.findIndex(x=>x.other||x.miss));T.said=alts[j];T.res=r[j];face('confused');render()}
+  const j=Math.max(0,r.findIndex(x=>x.other||x.why||x.miss));T.said=alts[j];T.res=r[j];face('confused');render()}
 const LESSONACT={
-  stepsay:()=>{hush();if(listening)rec?.abort();note();Q=null;T={list:mix(COURSE.steps[lesson].try).slice(0,STEPN),turn:0,ok:0,said:'',res:null,as:'',show:false,done:false};face('idle');render();scrollTo(0,0);EXTRAACT.speak(T.list[0][1])},
+  stepsay:()=>{hush();if(listening)rec?.abort();note();Q=null;T={list:mix(set().l[lesson].try).slice(0,STEPN),turn:0,ok:0,said:'',res:null,as:'',show:false,done:false};face('idle');render();scrollTo(0,0);EXTRAACT.speak(T.list[0][1])},
   stepshow:()=>{T.show=true;T.said='';if(listening)rec?.abort();render();EXTRAACT.speak(T.list[T.turn][1])},
-  stepnext:()=>{hush();if(listening)rec?.abort();note();Object.assign(T,{turn:T.turn+1,said:'',res:null,as:'',show:false,done:false});const end=T.turn>=STEPN;if(end)P.best['stepsay'+lesson]=100;face(end?'happy':'idle');render();scrollTo(0,0)},
+  stepnext:()=>{hush();if(listening)rec?.abort();note();Object.assign(T,{turn:T.turn+1,said:'',res:null,as:'',show:false,done:false});const end=T.turn>=STEPN;if(end)P.best[set().key+'say'+lesson]=100;face(end?'happy':'idle');render();scrollTo(0,0)},
   longgo:()=>{go('river');note();T={turn:0,n:0,right:0,opts:[],bad:[],said:'',miss:'',show:false,done:false};longDeal();face('idle');render();scrollTo(0,0);longAsk()},
   longpick:v=>{const x=longX();if(!x||T.n>4)return;const o=T.opts[v];if(o!==LONGER.step(lesson,T.turn,T.n).ans){if(!T.bad.includes(o))T.bad.push(o);face('confused');render();return}
     if(!T.bad.length)T.right++;tick('learn');T.n++;if(T.n<5)longDeal();face('happy');render();if(T.n!==1&&T.n!==4)EXTRAACT.speak(LONGER.at(x,T.n))},
@@ -100,7 +106,7 @@ const LESSONACT={
   partshow:()=>{T.show=true;render();EXTRAACT.speak(T.list[T.turn].ko)},
   partnext:()=>{hush();if(listening)rec?.abort();Object.assign(T,{turn:T.turn+1,said:'',show:false,done:false});face(T.turn<T.list.length?'idle':'happy');render()},
   level:v=>{P.level=v;if(v==='new'){P.roman=true;EXTRAACT.mode('steps');ACT.lesson(0)}else ACT.stop('cafe')},
-  stepgo:v=>{EXTRAACT.mode('steps');ACT.lesson(v)},
+  stepgo:v=>{EXTRAACT.mode(P.mode==='nums'?'nums':'steps');ACT.lesson(v)},
   roman:v=>{P.roman=!!v;render()},
   talkplay:async()=>{hush();T=null;const me=run,d=COURSE.scenes[lesson].d;shownTalk=0;for(const x of d){shownTalk++;render();await say(x[1],x[0]);if(me!==run)return;await wait(250);if(me!==run)return}render()},
   role:()=>{Q=null;note();T={turn:0,said:'',show:false,miss:0};scrollTo(0,0);roleGo()},

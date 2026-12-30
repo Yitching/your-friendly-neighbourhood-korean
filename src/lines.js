@@ -75,5 +75,7 @@ for(const [k,l] of [['cafe',B.TEN],['cafe',B.BROWSE],['food',B.TEN],['food',requ
 for(const [w,t] of require('./guess.js').lines2)if(!all.some(l=>l[1]===t))all.push([w,t]);
 // Reworded sentences. The old recording keeps its place, so saved clips stay right, and the new one goes at the end.
 for(const [was,now] of [['못 가요. 왜냐하면 일이 많아요.','못 가요. 왜냐하면 일이 많거든요.'],['입을 크게 여세요.','입을 크게 벌리세요.']]){const i=all.findIndex(l=>l[1]===now);all[i]=['r',was];all.push(['r',now])}
+// Numbers and dates.
+for(const [w,t] of require('./numbers.js').lines)if(!all.some(l=>l[1].replace(/[.!]$/,'')===t))all.push([w,t]);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;

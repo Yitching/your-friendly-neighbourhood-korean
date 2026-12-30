@@ -435,7 +435,7 @@ const DICTWORDS = (() => {
 그분|that person (respectful)
 인도|pavement; India
 벌레|insect
-공|ball
+공|ball; zero, in phone numbers
 안내원|guide (person)
 로봇|robot
 통로|aisle, passage
@@ -445,6 +445,21 @@ const DICTWORDS = (() => {
 영상|video
 대학로|Daehangno, a theatre district in Seoul
 오월|May
+일월|January
+이월|February
+삼월|March
+사월|April
+칠월|July
+팔월|August
+구월|September
+십일월|November
+십이월|December
+박|night: counts nights away
+삼박|three nights
+사일|four days
+공일공|010, the start of a mobile number
+일이삼사|1234
+오육칠팔|5678
 오일|the fifth (of the month)
 복|good fortune
 쿠키|cookie
