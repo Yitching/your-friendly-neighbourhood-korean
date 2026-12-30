@@ -49,7 +49,7 @@ const PATH2 = [
         ['Your Korean is good!', '한국어 [잘하시네요]!', '잘하세네요', '잘해시네요', 'Stem + 시 + 네요, to be respectful.'],
         ["It's cold today!", '오늘 [춥네요]!', '추워네요', '추우네요', 'Stem + 네요. The ㅂ stays: 춥네요.'],
         ['Ah, so you work here', '아, 여기에서 [일하는군요]', '일하군요', '일해군요', 'Action verbs take 는군요.']] },
-      { form: '-는 / -(으)ㄴ / -(으)ㄹ + noun', name: 'The one that...', watch: '먹는: eating now. 먹은: ate. 먹을: will eat.', why: 'The description goes in front of the noun. For now or in general, add 는. For the past, add (으)ㄴ. For something still to come, add (으)ㄹ.', d: [
+      { form: '-는 / -(으)ㄴ / -(으)ㄹ + noun', name: 'The one that...', watch: '먹는: eating now. 먹은: ate. 먹을: will eat.', why: 'The description goes in front of the noun. For now or in general, add 는. For the past, add (으)ㄴ. For something still to come, add (으)ㄹ. This is for action verbs. Describing words take (으)ㄴ for now: 작은 컵, a small cup.', d: [
         ["What's your favourite colour?", '[좋아하는] 색이 뭐예요?', '좋아할', '좋아해는', 'In general, so 는: a colour that you like.'],
         ['These are the clothes I bought yesterday', '어제 [산] 옷이에요', '사는', '살', 'It is in the past, so ㄴ: 산.'],
         ['Please show me the one over there', '저기 [있는] 거 보여 주세요', '있은', '있을', '있다 takes 는 for now.'],
@@ -106,7 +106,7 @@ const PATH2 = [
         ['What should I do?', '어떻게 [하면] 돼요?', '해면', '하으면', '하 ends in a vowel, so 면.']] }],
     scene: { name: 'Guesthouse rules', art: 'street', about: 'Jindo runs a small guesthouse.', d: [
       ['j', '여기 열쇠예요. 궁금한 거 있으세요?', "Here's your key. Do you have any questions?"], ['o', '네, 방에서 음식을 먹어도 돼요?', 'Yes, may I eat in the room?'],
-      ['j', '방에서는 먹으면 안 돼요. 일 층에서 드시면 돼요.', "You can't eat in the room. Just eat on the first floor."], ['o', '알겠어요. 와이파이 비밀번호는 뭐예요?', "OK. What's the Wi-Fi password?"],
+      ['j', '방에서는 드시면 안 돼요. 일 층에서 드시면 돼요.', "You can't eat in the room. Just eat on the first floor."], ['o', '알겠어요. 와이파이 비밀번호는 뭐예요?', "OK. What's the Wi-Fi password?"],
       ['j', '열쇠에 있어요. 걱정하지 마세요.', "It's on the key. Don't worry."], ['o', '아침은 몇 시까지 오면 돼요?', 'By what time should I come for breakfast?'],
       ['j', '열 시까지 오시면 돼요. 밤에는 크게 말하지 마세요.', "Just come by ten. Please don't talk loudly at night."], ['o', '네. 친구가 와도 돼요?', 'OK. May a friend come over?']],
       ask: [['Where may Otter eat?', 'On the first floor', 'In the room', 'Outside'], ['Until when is breakfast?', 'Ten', 'Nine', 'Eleven']],
@@ -252,7 +252,7 @@ const PATH2 = [
       { form: '-게 됐어요', name: 'It turned out that', watch: 'Not your choice. For a choice, use -기로 했어요.', why: 'Stem + 게 됐어요. Things turned out this way, or changed over time. If it was your own choice, use -기로 했어요.', d: [
         ["I've ended up living in Seoul", '서울에서 [살게] 됐어요', '사게', '살아', 'Stem + 게 됐어요.'],
         ["I've come to like kimchi", '김치를 [좋아하게] 됐어요', '좋아해게', '좋아하기', 'Stem + 게 됐어요.'],
-        ['I got into learning Korean because of a friend', '친구 때문에 한국어를 [배우게] 됐어요', '배워게', '배우기', 'Stem + 게 됐어요.'],
+        ['I got into learning Korean thanks to a friend', '친구 덕분에 한국어를 [배우게] 됐어요', '배워게', '배우기', 'Stem + 게 됐어요.'],
         ["It turns out I'm leaving early", '일찍 [떠나게] 됐어요', '떠난게', '떠나기', 'Stem + 게 됐어요.']] },
       { form: '-(으)려면', name: 'If you want to', watch: 'Followed by advice: -아/어야 돼요, -(으)세요.', why: 'Add 려면 after a vowel or ㄹ and 으려면 after a consonant. What follows is advice: what you need to do to manage it.', d: [
         ['What do I need to do to get to Myeongdong?', '명동에 [가려면] 어떻게 해야 돼요?', '가러면', '갈려면은', '가 ends in a vowel, so 려면.'],
@@ -339,7 +339,7 @@ const PATH2 = [
         ["Let's eat (casual)", '밥 [먹자]', '먹으자', '먹자요', 'Stem + 자, with no 요.'],
         ["Let's meet tomorrow (casual)", '내일 [만나자]', '만날자', '만나자요', 'Stem + 자, with no 요.'],
         ["Let's not go out today (casual)", '오늘은 [나가지] 말자', '나가', '나가기', '"Let\'s not" is stem + 지 말자.']] },
-      { form: '-아/어 줘, -지 마, 응', name: 'Casual requests and answers', watch: '네 → 응. 아니요 → 아니.', why: 'Drop 세요: 기다려 주세요 → 기다려 줘, 가지 마세요 → 가지 마. 네 becomes 응, and 아니요 becomes 아니.', d: [
+      { form: '-아/어 줘, -지 마, 응', name: 'Casual requests and answers', watch: '네 → 응. 아니요 → 아니.', why: '주세요 becomes 줘: 기다려 주세요 → 기다려 줘. 지 마세요 becomes 지 마: 가지 마세요 → 가지 마. 네 becomes 응, and 아니요 becomes 아니.', d: [
         ['Wait a moment (casual)', '잠깐만 [기다려]', '기다려요', '기다리', 'Take 요 off 기다려요.'],
         ['Take a photo for me (casual)', '사진 좀 [찍어] 줘', '찍', '찍어요', '찍어 주세요 becomes 찍어 줘.'],
         ["Don't worry (casual)", '[걱정하지] 마', '걱정해지', '걱정하기', 'Stem + 지 마.'],
@@ -351,7 +351,7 @@ const PATH2 = [
       ['c', '한강에서 만나자. 늦지 마!', "Let's meet at the Han River. Don't be late!"], ['o', '알았어. 이따 봐!', 'Got it. See you later!']],
       ask: [['Why can they speak casually?', "They're the same age, and agreed to", "They're family", 'They work together'], ['What will they eat?', 'Chicken', 'Ramyeon', 'Pizza']],
       tip: 'Before you drop 요, ask: <b>말 놓아도 돼요?</b> (May I speak casually?)' },
-    say: [['What are you doing now? (casual)', '지금 뭐 [해]?'], ["Let's go and have dinner together. (casual)", '같이 저녁 먹으러 [가자].'], ['This is my younger brother. (casual)', '내 [동생이야].'], ["Don't worry. (casual)", '[걱정하지 마].'], ['I went to Busan yesterday. It was really fun. (casual)', '어제 부산에 [갔어]. 정말 [재미있었어].']],
+    say: [['What are you doing now? (casual)', '지금 뭐 [해]?'], ["Let's go and have dinner together. (casual)", '같이 저녁 먹으러 [가자].'], ['This is my younger brother or sister. (casual)', '내 [동생이야].'], ["Don't worry. (casual)", '[걱정하지 마].'], ['I went to Busan yesterday. It was really fun. (casual)', '어제 부산에 [갔어]. 정말 [재미있었어].']],
     nabi: ['yourself, a close friend the same age', '우리 이제 반말하자! 지금 뭐 해?', "Let's speak casually now! What are you doing?", ['Say what you are doing or did, without 요', "Suggest something with -자", 'Ask them to do something, or not to, with -아/어 줘 or -지 마'], 'You are bored and want to go out. First suggest something silly, like swimming in the Han River in winter. If they use 요, tease them kindly once.', [/[^요다까\s.!?~][.!?~\s]*$/, /자([\s.!?~]|$)/, /줘|지 ?마/], 'casual'],
     exam: [
       { k: 'hear', who: 'c', q: '뭐 먹을래?', en: 'What do you feel like eating?', a: ['나는 치킨 먹을래.', '응, 먹었어.', '아니, 식당이야.', '치킨이 귀여워.'], why: 'I feel like chicken.' },

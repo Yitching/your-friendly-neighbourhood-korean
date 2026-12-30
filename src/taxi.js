@@ -21,7 +21,7 @@ const TAXI = (() => {
       : ['안녕하세요. 어디로 가세요?', 'Hello. Where are you going?'],
     exit: ['몇 번 출구로 갈까요?', 'Which exit shall I go to?'],
     from: ['어느 나라에서 오셨어요?', 'Which country are you from?'],
-    first: ['한국에는 처음이세요?', 'Is this your first time in Korea?'],
+    first: ['한국은 처음이세요?', 'Is this your first time in Korea?'],
     detour: ['앞에 사고가 났어요. 좀 돌아서 가도 괜찮으세요?', "There's been an accident ahead. Is it okay if I take a detour?"],
     uturn: ['어, 지나쳤네요. 유턴할까요?', "Oh, I've driven past it. Shall I make a U-turn?"],
     stop: ['거의 다 왔어요. 어디에서 세워 드릴까요?', "We're almost there. Where should I stop?"],

@@ -31,7 +31,7 @@ function won(n) {
   let out = '';
   for (const [v, u] of [[10000, '만'], [1000, '천'], [100, '백']]) {
     const d = Math.floor(n / v); n %= v;
-    if (d) out += (d === 1 ? '' : D[d]) + u;
+    if (d) out += (d === 1 ? '' : D[d]) + u + (v === 10000 && n ? ' ' : '');
   }
   return out + ' 원';
 }
@@ -73,7 +73,7 @@ function line(o, st) {
     temp: ['따뜻한 걸로 드릴까요, 차가운 걸로 드릴까요?', 'Would you like it hot or cold?'],
     size: ['사이즈는 어떻게 해 드릴까요?', 'What size would you like?'],
     place: ['드시고 가세요?', 'Is that for here?'],
-    ice: o.nudge ? ['따뜻한 걸로 드릴까요?', 'Shall I make it a hot one?'] : ['죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?', "Sorry, we've run out of ice. What shall we do?"],
+    ice: o.nudge ? ['따뜻한 걸로 드릴까요?', 'Shall I make it a hot one?'] : ['죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 해 드릴까요?', "Sorry, we've run out of ice. What would you like to do?"],
     small: ['죄송한데, 작은 컵이 다 떨어졌어요. 큰 걸로 괜찮으세요?', "Sorry, we're out of small cups. Is a large okay?"],
     wait: ['지금 주문이 많아서 십 분 정도 걸려요. 괜찮으세요?', "We're busy, so it'll take about ten minutes. Is that okay?"],
     pay: [`네, ${won(price(o))}입니다.`, `Okay, that's ${price(o).toLocaleString('en')} won.`],

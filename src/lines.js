@@ -7,6 +7,25 @@ function stop(c,extra){
   extra.slice(2).forEach(x=>host.add(x));
   return [...[...host].map(t=>[c.who,t]),...[...otter].map(t=>['o',t])];
 }
+const REWORDED=[['못 가요. 왜냐하면 일이 많아요.','못 가요. 왜냐하면 일이 많거든요.'],['입을 크게 여세요.','입을 크게 벌리세요.'],
+  ['죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 할까요?','죄송한데, 지금 얼음이 다 떨어졌어요. 어떻게 해 드릴까요?'],
+  ['한국에는 처음이세요?','한국은 처음이세요?'],
+  ['아, 근데 오늘은 문을 닫았어요. 내일 가야 돼요. 괜찮으세요?','아, 근데 오늘은 문을 닫았어요. 내일 가셔야 돼요. 괜찮으세요?'],
+  ['근데 걸어서 가면 멀어요. 버스를 타야 돼요. 교통카드 있으세요?','근데 걸어서 가면 멀어요. 버스를 타셔야 돼요. 교통카드 있으세요?'],
+  ['영어 하는 사람 있어요?','영어 하시는 분 계세요?'],
+  ['여기는 제 친구예요','이쪽은 제 친구예요'],
+  ['어서 와요! 신발은 여기 벗으세요.','어서 와요! 신발은 여기에 벗으세요.'],
+  ['언제부터 아팠어요?','언제부터 아프셨어요?'],
+  ['친구 때문에 한국어를 배우게 됐어요.','친구 덕분에 한국어를 배우게 됐어요.'],
+  ['방에서는 먹으면 안 돼요. 일 층에서 드시면 돼요.','방에서는 드시면 안 돼요. 일 층에서 드시면 돼요.'],
+  ['직원을 불러 주세요.','직원 좀 불러 주세요.'],
+  ['저는 주말에 게을러요.','저는 주말에는 게을러요.'],
+  ['빵을 친구하고 나눠요.','친구하고 일을 나눠요.'],
+  ['손님 네 분 오셨어요.','손님이 네 분 오셨어요.'],
+  ['머리가 어지러워요.','갑자기 어지러워요.'],
+  ['칠월은 장마예요.','칠월에는 장마가 와요.'],
+  ['서울역에서 공항 기차를 탈 수 있어요. 서울역으로 갈까요?','서울역에서 공항철도를 탈 수 있어요. 서울역으로 갈까요?'],
+];
 const cafe=['안녕하세요. 주문하시겠어요?','네? 다시 한번 말씀해 주세요.'];
 for(const x of[{},{other:1},{temp:'ice'},{nudge:1},{left:1},{place:'go'},{place:'here'}])for(const st of['drink','temp','size','place','ice','small','wait','receipt','end'])cafe.push(L.line(x,st)[0]);
 for(const drink of['am','la'])for(const size of['S','L'])for(const qty of[1,2,3,4])cafe.push(L.line({drink,size,qty},'pay')[0]);
@@ -74,8 +93,11 @@ for(const [k,l] of [['cafe',B.TEN],['cafe',B.BROWSE],['food',B.TEN],['food',requ
   if(!all.some(x=>x[0]===SCENES[k].who&&x[1]===l[0]))all.push([SCENES[k].who,l[0]]);
 for(const [w,t] of require('./guess.js').lines2)if(!all.some(l=>l[1]===t))all.push([w,t]);
 // Reworded sentences. The old recording keeps its place, so saved clips stay right, and the new one goes at the end.
-for(const [was,now] of [['못 가요. 왜냐하면 일이 많아요.','못 가요. 왜냐하면 일이 많거든요.'],['입을 크게 여세요.','입을 크게 벌리세요.']]){const i=all.findIndex(l=>l[1]===now);all[i]=['r',was];all.push(['r',now])}
-// Numbers and dates.
-for(const [w,t] of require('./numbers.js').lines)if(!all.some(l=>l[1].replace(/[.!]$/,'')===t))all.push([w,t]);
+const reword=l=>{for(const [was,now] of l){const i=all.findIndex(x=>x[1]===now),w=all[i][0];all[i]=[w,was];all.push([w,now])}};
+reword(REWORDED.slice(0,2));
+// Numbers and dates. 만 이천 원 was recorded twice, and both keep their place.
+for(const [w,t] of require('./numbers.js').lines)if(t==='만 이천 원'||!all.some(l=>l[1].replace(/[.!]$/,'')===t))all.push([w,t]);
+reword(REWORDED.slice(2));
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;
+all.REWORDED=REWORDED;

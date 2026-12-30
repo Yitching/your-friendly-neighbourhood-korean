@@ -24,7 +24,7 @@ const WORDS = (() => {
 변호사|lawyer|언니는 [변호사]예요.|My older sister is a lawyer.
 화가|painter|이 그림의 [화가]가 누구예요?|Who is the painter of this picture?
 미용사|hairdresser|[미용사]가 머리를 잘라 줬어요.|The hairdresser cut my hair.
-직원|staff member|[직원]을 불러 주세요.|Please call a member of staff.
+직원|staff member|[직원] 좀 불러 주세요.|Please call a member of staff.
 사장님|boss, shop owner|[사장님], 여기 물 좀 주세요.|Excuse me (to the owner), some water here, please.
 군인|soldier|오빠는 지금 [군인]이에요.|My older brother is a soldier now.
 작가|writer|이 책의 [작가]를 좋아해요.|I like the writer of this book.
@@ -39,7 +39,7 @@ const WORDS = (() => {
 멋있어요|cool, good-looking|그 배우는 [멋있어요].|That actor is cool.|멋있다
 귀여워요|cute|강아지가 너무 [귀여워요].|The puppy is so cute.|귀엽다
 부지런해요|hard-working|엄마는 [부지런해요].|My mum is hard-working.
-게을러요|lazy|저는 주말에 [게을러요].|I'm lazy at the weekend.|게으르다
+게을러요|lazy|저는 주말에는 [게을러요].|I'm lazy at the weekend.|게으르다
 키가 커요|tall|형은 [키가 커요].|My older brother is tall.|키가 크다
 날씬해요|slim|언니는 [날씬해요].|My older sister is slim.
 젊어요|young|사장님이 [젊어요].|The owner is young.|젊다
@@ -81,7 +81,7 @@ const WORDS = (() => {
 벽|wall|[벽]에 그림이 있어요.|There's a picture on the wall.
 바닥|floor (the surface)|[바닥]이 따뜻해요.|The floor is warm.
 아파트|flat, apartment block|저는 [아파트]에 살아요.|I live in a flat.
-층|floor (storey)|몇 [층]이에요?|Which floor is it?
+층|floor (일 층 is the ground floor)|몇 [층]이에요?|Which floor is it?
 마당|yard|[마당]에 나무가 있어요.|There's a tree in the yard.
 = Furniture and machines
 책상|desk|책이 [책상] 위에 있어요.|The book is on the desk.
@@ -198,7 +198,7 @@ const WORDS = (() => {
 섞어요|mix|밥하고 고추장을 [섞어요].|I mix the rice and chilli paste.|섞다
 시켜요|order (food)|치킨을 [시켜요].|We're ordering chicken.|시키다
 골라요|choose|디저트를 [골라요].|I choose a dessert.|고르다
-나눠요|share, divide|빵을 친구하고 [나눠요].|I share the bread with a friend.|나누다
+나눠요|share, divide|친구하고 일을 [나눠요].|I share the work with a friend.|나누다
 남겼어요|left over|배불러서 밥을 [남겼어요].|I was full, so I left some rice.|남기다
 준비해요|prepare|저녁을 [준비해요].|I'm preparing dinner.
 # Out and about
@@ -416,7 +416,7 @@ const WORDS = (() => {
 시작해요|start|수업이 아홉 시에 [시작해요].|Class starts at nine.
 끝나요|finish, end|회의가 네 시에 [끝나요].|The meeting ends at four.|끝나다
 다녀요|go regularly, attend|한국 회사에 [다녀요].|I work at a Korean company.|다니다
-결정해요|decide|내일까지 [결정해요].|I'll decide by tomorrow.
+결정해요|decide|내일까지 [결정해요].|We're deciding by tomorrow.
 신청해요|apply, sign up|태권도 수업을 [신청해요].|I sign up for a taekwondo class.
 그만뒀어요|quit|지난달에 회사를 [그만뒀어요].|I quit my job last month.|그만두다
 취소해요|cancel|예약을 [취소해요].|I cancel the booking.
@@ -482,7 +482,7 @@ const WORDS = (() => {
 그리고|and|커피 주세요. [그리고] 케이크도 주세요.|Coffee, please. And cake too, please.
 하지만|but|비싸요. [하지만] 맛있어요.|It's expensive. But it's good.
 그래서|so|늦었어요. [그래서] 택시를 탔어요.|I was late. So I took a taxi.
-그런데|by the way|[그런데] 이름이 뭐예요?|By the way, what's your name?
+그런데|by the way, but then|[그런데] 이름이 뭐예요?|By the way, what's your name?
 그러면|then, in that case|추워요? [그러면] 문을 닫을게요.|Are you cold? Then I'll close the door.
 왜냐하면|that's because|못 가요. [왜냐하면] 일이 많거든요.|I can't go. That's because I have a lot of work.
 그래도|even so|힘들어요. [그래도] 재미있어요.|It's hard. Even so, it's fun.
@@ -506,7 +506,7 @@ const WORDS = (() => {
 얼마|how much (money)|이 모자 [얼마]예요?|How much is this hat?
 = Counting things
 명|counting people|친구가 세 [명] 왔어요.|Three friends came.
-분|counting people (polite)|손님 네 [분] 오셨어요.|Four guests have come.
+분|counting people (polite)|손님이 네 [분] 오셨어요.|Four guests have come.
 개|counting things|귤 다섯 [개] 주세요.|Five tangerines, please.
 잔|counting cups, glasses|커피 두 [잔] 주세요.|Two cups of coffee, please.
 병|counting bottles|맥주 한 [병] 주세요.|One bottle of beer, please.
@@ -536,7 +536,7 @@ const WORDS = (() => {
 나았어요|got better|감기가 다 [나았어요].|My cold is completely better.|낫다
 부러졌어요|broke (a bone)|다리가 [부러졌어요].|I broke my leg.|부러지다
 부었어요|swollen|손가락이 [부었어요].|My finger is swollen.|붓다
-어지러워요|dizzy|머리가 [어지러워요].|I feel dizzy.|어지럽다
+어지러워요|dizzy|갑자기 [어지러워요].|I suddenly feel dizzy.|어지럽다
 치과|dentist's|이가 아파서 [치과]에 가요.|My tooth hurts, so I'm going to the dentist.
 안과|eye clinic|눈이 아파서 [안과]에 갔어요.|My eyes hurt, so I went to an eye clinic.
 입원|staying in hospital|친구가 병원에 [입원]했어요.|My friend is in hospital.
@@ -565,7 +565,7 @@ const WORDS = (() => {
 기온|air temperature|내일은 [기온]이 낮아요.|The temperature is low tomorrow.
 영하|below zero|오늘은 [영하] 십 도예요.|It's ten below zero today.
 계절|season|어떤 [계절]을 좋아해요?|Which season do you like?
-장마|rainy season|칠월은 [장마]예요.|July is the rainy season.
+장마|rainy season|칠월에는 [장마]가 와요.|The rainy season comes in July.
 햇빛|sunlight|[햇빛]이 너무 강해요.|The sunlight is too strong.
 건조해요|dry|겨울에는 피부가 [건조해요].|My skin is dry in winter.
 습해요|humid|여름은 덥고 [습해요].|Summer is hot and humid.

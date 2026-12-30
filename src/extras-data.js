@@ -17,7 +17,7 @@ const EXTRA = {
   times: [['지금 세 시예요.', '3:00'], ['네 시 반에 만나요.', '4:30'], ['일곱 시 십 분에 출발해요.', '7:10'], ['열 시에 문을 열어요.', '10:00'], ['열한 시 반에 문을 닫아요.', '11:30'], ['여섯 시 이십 분 기차예요.', '6:20'], ['여덟 시 오십 분에 도착해요.', '8:50'], ['두 시 사십오 분이에요.', '2:45'], ['다섯 시 오 분에 와요.', '5:05'], ['열두 시 반에 점심을 먹어요.', '12:30']],
   // The phrasebook's urgent page.
   urgent: [
-    ['도와주세요!', 'Help me!'], ['영어 하는 사람 있어요?', 'Is there anyone who speaks English?'], ['병원에 가야 돼요', 'I have to go to a hospital'], ['여기가 아파요', 'It hurts here'], ['구급차를 불러 주세요', 'Please call an ambulance (119)'], ['경찰을 불러 주세요', 'Please call the police (112)'],
+    ['도와주세요!', 'Help me!'], ['영어 하시는 분 계세요?', 'Is there anyone who speaks English?'], ['병원에 가야 돼요', 'I have to go to a hospital'], ['여기가 아파요', 'It hurts here'], ['구급차를 불러 주세요', 'Please call an ambulance (119)'], ['경찰을 불러 주세요', 'Please call the police (112)'],
     ['여권을 잃어버렸어요', "I've lost my passport"], ['휴대폰을 잃어버렸어요', "I've lost my phone"], ['땅콩 알레르기가 있어요', "I'm allergic to peanuts"], ['해산물 알레르기가 있어요', "I'm allergic to seafood"], ['저는 고기를 안 먹어요', "I don't eat meat"], ['이거 뭐가 들어 있어요?', "What's in this?"],
     ['와이파이 비밀번호가 뭐예요?', "What's the Wi-Fi password?"], ['사진 좀 찍어 주세요', 'Please take a photo for me'], ['여기에 써 주세요', 'Please write it here'], ['핸드폰 충전할 수 있어요?', 'Can I charge my phone?'],
   ],

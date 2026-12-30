@@ -21,7 +21,7 @@ const PARTICLES = (() => {
       ['저[는] 싱가포르 사람이에요', "I'm Singaporean", ['가'], 'Introducing yourself: "as for me..."', 'You introduce yourself.'],
       ['차[는] 안 좋아해요', "I don't like tea", ['가'], 'Contrast with coffee. 는 also replaces 를 here.', 'You just said you like coffee. But tea...'],
       ['시간[이] 없어요', "I don't have time", ['은'], 'You are simply saying what is missing. 있어요 and 없어요 normally take 이/가.', 'A friend wants to meet. You are busy.'],
-      ['고기[가] 아니에요', "It isn't meat", ['는'], 'Before 아니에요, the thing it is not takes 이/가.', 'Someone thinks your tofu is meat.'],
+      ['고기[가] 아니에요', "It isn't meat", ['는'], 'Before 아니에요, the thing it is not takes 이/가. With 는 it would hint at "not meat, at least".', 'Someone thinks your tofu is meat.'],
       ['머리[가] 아파요', 'I have a headache', ['는'], 'You are pointing out what hurts, and it is new information.', "At the pharmacy: what's wrong?"],
       ['비[가] 와요', "It's raining", ['는'], 'You have just noticed it, so it is news.', 'You look out of the window. Oh!'],
       ['이 카페[가] 좋아요', 'This café is good', ['는'], 'It answers "which one?", so 가 points it out.', 'Someone asks: which café is good?'],

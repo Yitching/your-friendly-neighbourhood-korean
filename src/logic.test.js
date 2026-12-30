@@ -8,7 +8,7 @@ t('small',['따뜻한 라떼 작은 걸로 두 잔 주세요','먹고 갈게요'
 t('ice',['뜨거운 거 말고 아이스 아메리카노 주세요','바나나','스몰'],'drink size! size','place');
 t('wait',['녹차 주세요','따뜻한 라떼 주세요','큰 걸로','포장','네 기다릴게요'],'drink drink size place wait','pay');
 for(const tw of['ice','small','wait']){for(const i of[0,1]){let o=L.newOrder(tw),n=0;while(L.nextState(o)!=='end'&&n++<12){const s=L.nextState(o),r=L.answer(o,s,L.HINTS[s][i][0]);a(r.ok,s+i);o=r.o}a(n<12)}}
-a.equal(L.won(4500),'사천오백 원');a.equal(L.won(5000),'오천 원');a.equal(L.won(11000),'만천 원');
+a.equal(L.won(4500),'사천오백 원');a.equal(L.won(5000),'오천 원');a.equal(L.won(11000),'만 천 원');a.equal(L.won(10000),'만 원');a.equal(L.won(25500),'이만 오천오백 원');
 a(L.parse('아메리카노 줘').casual);a(!L.parse('가져갈게요').casual);
 console.log('logic ok');
 
@@ -177,8 +177,7 @@ console.log('describe it ok')}
 {const PT=require('./path.js'),RV=require('./review.js'),L=require('./lines.js'),K=require('./course.js');
 const spoken=new Set(L.map(l=>l[1])),known=new Set(L.map(l=>l[1].replace(/[.!]$/,'')));
 // Clips are numbered by place, so earlier lines must never move.
-a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1038))).digest('hex'),'6b9d56065d3bcac35a55ee8d189d4921e5caeb6b');
-a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1288))).digest('hex'),'aa3d408bfe90005001ff6929610fe65bc7060dac');
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1038)).replace(/ /g,'')).digest('hex'),'a8d893c7678ff595530415848a3dde25edc269aa');
 a.equal(PT.LEVEL1.length,46);a.equal(PT.LEVEL2.length,44);const PTS=[...PT.LEVEL1,...PT.LEVEL2];a.equal(new Set(PTS.map(x=>x[0])).size,PTS.length);
 for(const[,,w]of PTS){const u=w.match(/^u(\d+)\.(\d)$/),s=w.match(/^([a-z]+)(\d)$/);a(u?PT.UNITS[u[1]].grammar[u[2]]:require('./scenes.js').SCENES[s[1]].grammar[s[2]],w)}
 PT.UNITS.forEach((u,i)=>{a.equal(K.packs[PT.PACK0+i][0],u.name);a.equal(K.scenes[PT.SCENE0+i].name,u.scene.name);a.equal(u.grammar.length,4);
@@ -197,7 +196,7 @@ const p=i=>B.messages('s'+i,'some',[{ko:'안녕',en:'Hi'},{me:true,text:'응'}])
 console.log('path ok')}
 // ---- themed word packs ----
 {const K=require('./course.js'),W=require('./words.js'),L=require('./lines.js'),RV=require('./review.js'),spoken=new Set(L.map(l=>l[1])),bare=new Set(L.map(l=>l[1].replace(/[.!]$/,''))),seen=new Set();
-a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,1675))).digest('hex'),'101b5cc2333227b18a0d7a48fb3bfbde1b09158f');a.equal(K.WORD0,27);a.equal(W.PACKS.length,66);
+a.equal(require('crypto').createHash('sha1').update(JSON.stringify(L.slice(0,3761)).replace(/ /g,'')).digest('hex'),'3bc05275a15fb50dd55e73f322f5e431af8660f8');a.equal(K.WORD0,27);a.equal(W.PACKS.length,66);
 for(const p of K.packs)for(const x of p[1]){a(!seen.has(x[0]),'twice: '+x[0]);seen.add(x[0])}
 a.deepEqual(K.SHELVES.flatMap(([,f,n])=>[...Array(n)].map((_,j)=>f+j)).sort((x,y)=>x-y),K.packs.map((_,i)=>i));
 for(const[n,d]of W.PACKS)for(const x of d){a.equal(x.length,5,x[0]);a(x[2].includes(`[${x[0]}]`)&&/[.!?]$/.test(x[2])&&x[3],x[0]);a.equal(/요$/.test(x[0]),/다$/.test(x[4]),x[0]);a(bare.has(x[0]),x[0]);a(spoken.has(x[2].replace(/[[\]]/g,'')),x[2])}

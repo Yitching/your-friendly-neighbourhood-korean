@@ -52,7 +52,7 @@ const DESCRIBE = (() => {
   const RIDES = {
     명동: [['그럼 명동은 어떠세요? 쇼핑하기 좋아요.', "Then how about Myeongdong? It's good for shopping."]], 홍대: [['그럼 홍대는 어떠세요? 젊은 사람이 많아요.', 'Then how about Hongdae? There are lots of young people.']],
     강남: [['그럼 강남은 어떠세요? 맛있는 식당이 많아요.', 'Then how about Gangnam? There are lots of good restaurants.']], 서울역: [['그럼 서울역으로 갈까요? 거기에서 기차를 탈 수 있어요.', 'Then shall we go to Seoul Station? You can take a train there.']],
-    air: [['서울역에서 공항 기차를 탈 수 있어요. 서울역으로 갈까요?', 'You can take the airport train from Seoul Station. Shall we go there?'], '서울역'], tower: [['남산은 명동에서 가까워요. 명동으로 갈까요?', 'Namsan is close to Myeongdong. Shall we go to Myeongdong?'], '명동'],
+    air: [['서울역에서 공항철도를 탈 수 있어요. 서울역으로 갈까요?', 'You can take the airport train from Seoul Station. Shall we go there?'], '서울역'], tower: [['남산은 명동에서 가까워요. 명동으로 갈까요?', 'Namsan is close to Myeongdong. Shall we go to Myeongdong?'], '명동'],
     note: [['아, 여기는 명동이네요. 명동으로 갈까요?', "Ah, this is in Myeongdong. Shall we go to Myeongdong?"], '명동'],
   };
   const R = {

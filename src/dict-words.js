@@ -457,6 +457,8 @@ const DICTWORDS = (() => {
 박|night: counts nights away
 삼박|three nights
 사일|four days
+공항철도|airport railway, AREX
+덕분|thanks to: 덕분에
 공일공|010, the start of a mobile number
 일이삼사|1234
 오육칠팔|5678

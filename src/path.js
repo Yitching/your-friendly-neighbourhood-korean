@@ -170,7 +170,7 @@ const PATH = (() => {
       grammar: [
         { form: '한테 / 에게 / 께', name: 'To a person', why: 'For giving, calling or writing to someone. 한테 is for speaking, 에게 is for writing, and 께 is for people you look up to. For places, use 에.', d: [
           ['I gave my friend a present', '친구[한테] 선물을 줬어요', '에', '를', 'For people, use 한테. 에 is for places and times.'],
-          ["I'm going to call my younger brother", '동생[한테] 전화할 거예요', '에서', '을', 'You call "to" someone: 한테.'],
+          ["I'm going to call my younger sibling", '동생[한테] 전화할 거예요', '에서', '을', 'You call "to" someone: 한테.'],
           ['I wrote a letter to a friend', '친구[에게] 편지를 썼어요', '에', '에서', '에게 means the same as 한테, in writing.'],
           ['I gave my parents flowers', '부모님[께] 꽃을 드렸어요', '에', '을', 'For people you look up to, use 께 with 드리다.']] },
         { form: 'noun + 보다', name: 'Than', why: 'Put 보다 after the thing you compare with: 커피보다 is "than coffee". The order is free, and 더, "more", often goes with it.', d: [
@@ -192,14 +192,14 @@ const PATH = (() => {
         ['p', '어서 오세요. 뭐 찾고 계세요?', 'Welcome. What are you looking for?'], ['o', '할머니 선물을 찾고 있어요.', "I'm looking for a present for my grandmother."],
         ['p', '할머니께서 꽃을 좋아하세요?', 'Does your grandmother like flowers?'], ['o', '네, 그런데 꽃보다 따뜻한 옷을 더 좋아하세요.', 'Yes, but she likes warm clothes more than flowers.'],
         ['p', '그럼 이 장갑은 어떠세요? 저것보다 따뜻해요.', 'Then how about these gloves? They are warmer than those.'], ['o', '예쁘네요. 할머니께 드릴 거예요. 포장해 주세요.', "They're pretty. They're for my grandmother. Please wrap them."],
-        ['p', '네. 할머니께서 좋아하시겠어요!', 'Sure. Your grandmother will love them!'], ['o', '동생한테도 하나 줄 거예요. 두 개 주세요.', "I'm going to give one to my younger brother too. Two, please."]],
-        ask: [['What does Grandmother like more than flowers?', 'Warm clothes', 'Jewellery', 'Sweets'], ['Who else gets a present?', "Otter's younger brother", "Otter's teacher", "Otter's friend"]],
+        ['p', '네. 할머니께서 좋아하시겠어요!', 'Sure. Your grandmother will love them!'], ['o', '동생한테도 하나 줄 거예요. 두 개 주세요.', "I'm going to give one to my younger sibling too. Two, please."]],
+        ask: [['What does Grandmother like more than flowers?', 'Warm clothes', 'Jewellery', 'Sweets'], ['Who else gets a present?', "Otter's younger sibling", "Otter's teacher", "Otter's friend"]],
         tip: 'Choose who it is for: <b>친구</b>한테 줄 거예요, or <b>부모님</b>께 드릴 거예요.' },
-      say: [["I'm looking for a present for my parents.", '부모님 선물을 [찾고 있어요].'], ['I gave my younger brother gloves.', '동생[한테] 장갑을 줬어요.'], ['This is prettier than that.', '이게 그거[보다] 예뻐요.'], ['My grandmother lives in Busan. (with respect)', '할머니께서 부산에 [사세요].'], ['Grandmother likes tea more than coffee.', '할머니께서 커피[보다] 차를 더 [좋아하세요].']],
+      say: [["I'm looking for a present for my parents.", '부모님 선물을 [찾고 있어요].'], ['I gave my younger sibling gloves.', '동생[한테] 장갑을 줬어요.'], ['This is prettier than that.', '이게 그거[보다] 예뻐요.'], ['My grandmother lives in Busan. (with respect)', '할머니께서 부산에 [사세요].'], ['Grandmother likes tea more than coffee.', '할머니께서 커피[보다] 차를 더 [좋아하세요].']],
       nabi: ['a gift shop assistant', '어서 오세요. 누구 선물 찾으세요?', 'Welcome. Who are you buying a present for?', ['Say who it is for, with 한테 or 께', 'Compare two things with 보다', 'Say something about an older person, with -(으)세요'], 'You have gloves for 15,000 won, a scarf for 20,000 won and a necklace for 30,000 won. Ask what the person likes. If the gift is for someone young, ask whether they also need one for their parents.', [/한테|에게|께/, /보다/, /세요|셨|셔|[으하가오]시|계/]],
       exam: [
         { k: 'hear', who: 'p', q: '지금 뭐 하고 있어요?', en: 'What are you doing now?', a: ['편지를 쓰고 있어요.', '어제 편지를 썼어요.', '편지가 없어요.', '네, 편지예요.'], why: "I'm writing a letter." },
-        { k: 'hear', who: 'p', q: '누구한테 선물할 거예요?', en: 'Who are you going to give it to?', a: ['동생한테 줄 거예요.', '동생이 줬어요.', '선물이 비싸요.', '백화점에서 샀어요.'], why: "I'm going to give it to my younger brother." },
+        { k: 'hear', who: 'p', q: '누구한테 선물할 거예요?', en: 'Who are you going to give it to?', a: ['동생한테 줄 거예요.', '동생이 줬어요.', '선물이 비싸요.', '백화점에서 샀어요.'], why: "I'm going to give it to my younger sibling." },
         { k: 'topic', q: '할머니와 부모님이 계세요. 동생도 한 명 있어요.', a: ['가족', '선물', '직업', '나라'], why: '가족 is "family".' },
         { k: 'gap', q: '오늘은 어제( ) 따뜻해요.', a: ['보다', '한테', '까지', '에게'], why: 'Today is warmer than yesterday.' },
         { k: 'not', q: '행복 꽃집<br>장미 한 송이 3,000원<br>열 송이를 사면 선물을 드립니다.<br>월요일은 쉽니다.', a: ['월요일에 꽃을 살 수 있어요.', '한 송이는 삼천 원이에요.', '열 송이를 사면 선물이 있어요.', '여기에서 꽃을 팔아요.'], why: '월요일은 쉽니다 means it is closed on Mondays.' },
@@ -223,7 +223,7 @@ const PATH = (() => {
           ["Let's eat together", '같이 [먹읍시다]', '먹습시다', '먹합시다', '먹 ends in a consonant, so 읍시다.'],
           ["Let's rest for just ten minutes", '십 분만 [쉽시다]', '쉬읍시다', '쉬습시다', '쉬 ends in a vowel, so ㅂ시다.'],
           ["Let's meet here at three", '세 시에 여기에서 [만납시다]', '만나읍시다', '만나습시다', '만나 ends in a vowel, so ㅂ시다.']] },
-        { form: 'verb + -지 않아요', name: "Don't, isn't (long form)", why: 'Stem + 지 않아요 means the same as 안, and works with every verb. It sounds a little softer and is common in writing. The past goes on 않다: 않았어요.', d: [
+        { form: 'verb + -지 않아요', name: "Don't, isn't (long form)", why: 'Stem + 지 않아요 means the same as 안, and works with almost every verb. A few have their own opposite: 있다 → 없다, 알다 → 모르다, 이다 → 아니다. It sounds a little softer and is common in writing. The past goes on 않다: 않았어요.', d: [
           ["It isn't far from here", '여기에서 [멀지] 않아요', '멀', '멀어', 'Stem + 지 않아요.'],
           ["I don't eat meat", '고기를 [먹지] 않아요', '먹기', '먹어', 'Stem + 지 않아요.'],
           ["It isn't very expensive (formal)", '별로 [비싸지] 않습니다', '비싸고', '비싼', 'Stem + 지 않습니다.'],

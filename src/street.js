@@ -22,8 +22,8 @@ const STREET = (() => {
   const line = (o, st) => ({
     place: o.lost ? ['아, 그러세요? 어디 가세요?', 'Oh, are you? Where are you going?'] : ['안녕하세요. 뭐 도와드릴까요?', 'Hello. How can I help you?'],
     way: WAYS[o.way || 0].say, check: WAYS[o.way || 0].ask,
-    closed: ['아, 근데 오늘은 문을 닫았어요. 내일 가야 돼요. 괜찮으세요?', "Oh, but it's closed today. You have to go tomorrow. Is that okay?"],
-    far: ['근데 걸어서 가면 멀어요. 버스를 타야 돼요. 교통카드 있으세요?', "But it's far on foot. You have to take the bus. Do you have a transit card?"],
+    closed: ['아, 근데 오늘은 문을 닫았어요. 내일 가셔야 돼요. 괜찮으세요?', "Oh, but it's closed today. You have to go tomorrow. Is that okay?"],
+    far: ['근데 걸어서 가면 멀어요. 버스를 타셔야 돼요. 교통카드 있으세요?', "But it's far on foot. You have to take the bus. Do you have a transit card?"],
     together: ['저도 그쪽으로 가요. 같이 갈까요?', "I'm going that way too. Shall we go together?"],
     praise: ['한국말 잘하시네요! 어디에서 배우셨어요?', 'Your Korean is good! Where did you learn it?'],
     more: ['더 궁금한 거 있으세요?', 'Is there anything else you want to know?'],
