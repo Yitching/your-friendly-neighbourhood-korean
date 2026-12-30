@@ -6,8 +6,6 @@ const unitNext=()=>PATH.UNITS.findIndex((_,i)=>unitDid(i)<5);
 const knows=w=>{const u=w.match(/^u(\d+)\.(\d)$/),s=u||w.match(/^([a-z]+)(\d)$/);return u?P.best['unit'+u[1]]>=80:P.at[s[1]].g>=(+s[2]+1)*4};
 const mapDone=l=>l.points.filter(x=>knows(x[2])).length;
 const unitsOf=l=>PATH.UNITS.map((u,i)=>[u,i]).slice(l.first,l.first+l.n);
-// A level on the home page. Only the one you are on is open, so the page stays short.
-const levelPart=(l,no,now)=>`<section class="part"><h3>${no}. ${l.name}</h3><p>${mapDone(l)} of ${l.points.length} grammar points learned.</p><details class="acts" ${Math.max(0,PATH.LEVELS.findIndex(x=>unitsOf(x).some(([,i])=>unitDid(i)<5)))===PATH.LEVELS.indexOf(l)?'open':''}><summary>${l.n} units<small>${unitsOf(l).filter(([,i])=>unitDid(i)===5).length} finished</small></summary><div class="path">${unitsOf(l).map(([,i])=>unitTool(i,now&&i===unitNext())).join('')}</div></details></section>`;
 const unitTool=(i,now)=>item('unit',i,String(i+1),PATH.UNITS[i].name,unitDid(i)?`${unitDid(i)} of 5 steps`:PATH.UNITS[i].goal,{n:unitDid(i),of:5,now,gold:unitDid(i)===5});
 function unitMap(L){
   const row=x=>`<li class="${knows(x[2])?'done':''}">${bean(knows(x[2]))}<span><span class="ko" lang="ko">${x[0]}</span> <small>${x[1]}</small>${knows(x[2])?'<span class="sr"> (learned)</span>':''}</span></li>`;

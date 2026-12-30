@@ -24,6 +24,8 @@ Speed, pronunciation, voice, trip date and backup are under Settings.
 **Review** mixes sentences from every place and brings each one back after 1, 3, 7, 14 and then 30 days. Anything you miss comes back the next day.
 
 ## New to Korean?
+The home page shows your next step and opens only the part you are on. Tap any other part to unfold it.
+
 Choose "I'm new to Korean" on the first screen. **First steps** has ten short lessons, from hello to everyday verbs. Each ends with two things to say out loud, one after the voice and one from memory, and the **Sounds** button writes any Korean the way it's pronounced, in English letters.
 
 **Numbers and dates** has ten more: both sets of numbers, prices, counting, ages, the time, days, months, dates and making a booking. If you use the wrong set, it tells you why. **Catch numbers** is the listening game for prices, times and dates.
