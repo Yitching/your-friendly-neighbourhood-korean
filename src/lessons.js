@@ -90,7 +90,7 @@ function longCheck(alts){const x=longX();if(!x||T.n<5||T.done||T.show)return;con
   if(i>=0){tick('talk');T.done=true;T.said='';face('happy');render();EXTRAACT.speak(LONGER.at(x,5));return}
   const j=Math.max(0,r.findIndex(y=>y.missing));T.said=alts[j];T.miss=r[j].missing;face('confused');render()}
 const longAsk=()=>{hush();say(longX().q[0],SCENES.river.who)};
-const playCheck=alts=>['steps','nums'].includes(P.mode)?stepCheck(alts):P.mode==='guess'?guessCheck(alts):P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='verbs'?verbCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
+const playCheck=alts=>['steps','nums'].includes(P.mode)?stepCheck(alts):P.mode==='guess'?guessCheck(alts):P.mode==='chats'?chatCheck(alts):P.mode==='longer'?longCheck(alts):P.mode==='parts'?partCheck(alts):P.mode==='verbs'?verbCheck(alts):P.mode==='unit'?sayCheck(alts):roleCheck(alts);
 // ---------- two things to say at the end of a First steps lesson: one after the voice, one from memory ----------
 const STEPN=2,stepRow=ko=>set().l[lesson].d.find(x=>x[0]===ko);
 function stepSayView(){

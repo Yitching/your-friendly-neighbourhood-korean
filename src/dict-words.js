@@ -460,6 +460,17 @@ const DICTWORDS = (() => {
 오래|for a long time
 안내문|notice, information sign
 벨|bell, buzzer
+최고|the best
+입맛|taste, appetite
+파스타|pasta
+펭귄|penguin
+캔|can, tin
+종일|all day (하루 종일)
+방송|broadcast, TV show
+팝콘|popcorn
+맛집|a place known for good food
+진돗개|Jindo dog, a Korean breed
+진도|Jindo (name)
 공항철도|airport railway, AREX
 덕분|thanks to: 덕분에
 공일공|010, the start of a mobile number
@@ -706,6 +717,12 @@ const DICTWORDS = (() => {
 빌려드리다|빌려드려요|lend (humble)
 잃다|잃어요|lose
 돕다|도와요|help
+용감하다|용감해요|brave
+참다|참아요|hold back, resist
+고생하다|고생해요|have a hard time, work hard
+풀리다|풀려요|come loose, ease (stress)
+응원하다|응원해요|cheer for, support
+챙기다|챙겨요|take care of, make sure to have
 도와드리다|도와드려요|help (humble)
 도와주다|도와줘요|help
 개다|개요|clear up (weather)
@@ -886,6 +903,19 @@ const DICTWORDS = (() => {
 말 놓을까요|shall we speak casually?
 그렇구나|ah, I see (casual)
 그렇군요|ah, I see
+참|really, truly
+에이|oh come on (friendly)
+우와|wow
+푹|deeply (rest or sleep)
+없이는|without
+보|steps: 만 보, ten thousand steps
+최고죠|is the best, isn't it
+최고예요|is the best
+입맛이시네요|you have the taste of (respectful)
+펭귄이라서|because I'm a penguin
+진돗개라서|because I'm a Jindo dog
+고양이니까요|because I'm a cat, you see
+팝콘이죠|it has to be popcorn
 `);
   // Word pack verbs that are shown in the past there, or with another word.
   const yo = { 넘어지다: '넘어져요', 남기다: '남겨요', 잃어버리다: '잃어버려요', 잊어버리다: '잊어버려요', 늦다: '늦어요', 틀리다: '틀려요', 그만두다: '그만둬요', 다치다: '다쳐요', 낫다: '나아요', 부러지다: '부러져요', 붓다: '부어요', 이기다: '이겨요', 지다: '져요', 오래되다: '오래돼요' };

@@ -311,3 +311,15 @@ for(const v of V.all){a(v.f.includes(V.key(v)),v.d);a.equal(v.no.length,2,v.d);a
 const v=d=>V.all.find(x=>x.d===d);a(V.check(v('낫다'),0,'낳아요').ok);a(V.check(v('맵다'),1,'매웠습니다').ok);a(V.check(v('예쁘다'),0,'이뻐요').ok);a(/turns into/.test(V.check(v('맵다'),1,'맵었어요').why));a(/everyday/.test(V.check(v('살다'),0,'살아요').why));a(!V.check(v('춥다'),0,'더워요').ok);
 const P={at:Object.fromEntries(Object.keys(require('./scenes.js').SCENES).map(k=>[k,{g:0,done:[]}])),rev:{'verb3-v0':{b:0,d:0}}};a.deepEqual(RV.learned(P,require('./scenes.js').SCENES).map(c=>[c.id,c.ans.join(' ')]),[['verb3-v0','이 김치는 너무 매워요']]);
 console.log('verbs ok')}
+
+// ---- off script chats ----
+{const C=require('./chats.js'),RO=require('./roman.js'),L=require('./lines.js'),{SCENES}=require('./scenes.js'),said=new Set(L.map(l=>l[0]+l[1])),Q=(r,i)=>C.rounds[r].qs[i],h=(r,i,t)=>C.hear(Q(r,i),t);
+a.equal(C.rounds.length,6);a.equal(new Set(C.rounds.map(r=>r.host)).size,6);
+for(const r of C.rounds){a.equal(r.qs.length,5);for(const x of r.qs){const y=C.hear(x,x.long[0]);a.equal(y.kind,'yes',x.long[0]);a(C.more(x,x.long[0]),x.long[0]);a.equal(C.slip(x,x.long[0]),null,x.long[0]);const z=C.hear(x,RO(x.long[0]));a(z.kind==='yes'&&z.got===y.got,'romanised: '+x.long[0]);
+ a.equal(C.hear(x,r.ask).kind,'back');a(C.hear(x,x.long[0]+' '+r.ask).ask);a.equal(C.hear(x,'다시 한번 말해 주세요').kind,'again');a.equal(C.hear(x,'천천히 말해 주세요').kind,'slow');a.equal(C.hear(x,'무슨 뜻이에요?').kind,'mean');a.equal(C.hear(x,'hello').kind,'lost');
+ for(const l of [x.q,x.easy,x.me,...x.kinds.map(k=>k.slice(1,3))])a(said.has(SCENES[r.host].who+l[0]),l[0]+' '+l[1])}}
+for(const [r,i,t,g] of [[0,0,'말레이시아 사람이에요','the country you come from'],[0,1,'안 좋아해요',"coffee isn't your thing"],[0,3,'첫 번째예요',"it's your first visit"],[0,3,'아니요',"you've been before"],[2,0,'진짜 맛있어요','you like it'],[2,0,'안 매워요',"it isn't spicy"],[2,1,'아니요, 못 먹어요',"you can't eat spicy food"],[4,1,'안 어려워요','you manage fine'],[4,3,'집에서 쉬어요. 가끔 자요','you stay in'],[5,3,'못 지내요',"it's been hard"],[5,1,'5월 3일이에요','the date']])a.equal(h(r,i,t).got,g,t);
+a.equal(h(1,1,'피자').kind,'any');a.equal(h(0,2,'모르겠어요').kind,'pass');a.equal(h(5,4,'사장님은 친절해요').ask,false);a(h(0,0,'미국에서 왔어요. 사장님은요?').ask);
+const s=(r,i,t)=>C.slip(Q(r,i),t)?.[0];a.equal(s(0,0,'싱가포르에 왔어요'),'싱가포르에서 왔어요');a.equal(s(0,1,'커피를 맛있어요'),'커피가 맛있어요');a.equal(s(0,2,'홍대에 갔어요'),'갈 거예요');a.equal(s(3,3,'집에 쉬었어요'),'집에서 쉬었어요');a.equal(s(3,3,'아침에 먹었어요'),undefined);a.equal(s(5,2,'펭귄를 좋아해요'),'펭귄을');a.equal(s(1,2,'재미있어'),'재미있어요');
+a(!C.more(Q(0,1),'네 맛있어요'));a.equal(C.deal(0,[1,2]).length,4);a.equal(C.deal(0,[1,2])[0],0);a(C.deal(0,[1,2]).includes(3)&&C.deal(0,[1,2]).includes(4));
+a.equal(C.score([{ok:1},{ok:1,more:1},{ok:1,ask:1},{ok:1}]),100);a.equal(C.score([{ok:1},{},{ok:1},{ok:1}]),60);console.log('chats ok')}

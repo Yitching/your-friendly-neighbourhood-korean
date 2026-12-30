@@ -100,6 +100,8 @@ for(const [w,t] of require('./numbers.js').lines)if(t==='만 이천 원'||!all.s
 reword(REWORDED.slice(2));
 // Verb changes: both forms of each verb and its sentence.
 for(const [w,t] of require('./verbs.js').lines)if(!all.some(l=>l[1].replace(/[.!]$/,'')===t.replace(/[.!]$/,'')))all.push([w,t]);
+// The Off script chats: the locals in their own voices, then words and model answers by the reader.
+for(const [k,t] of require('./chats.js').lines){const w=k==='r'?'r':SCENES[k].who,s=x=>x.replace(/[.!]$/,'');if(!all.some(l=>s(l[1])===s(t)&&(k==='r'||l[0]===w&&l[1]===t)))all.push([w,t])}
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;
 all.REWORDED=REWORDED;
