@@ -457,6 +457,9 @@ const DICTWORDS = (() => {
 박|night: counts nights away
 삼박|three nights
 사일|four days
+오래|for a long time
+안내문|notice, information sign
+벨|bell, buzzer
 공항철도|airport railway, AREX
 덕분|thanks to: 덕분에
 공일공|010, the start of a mobile number
@@ -702,6 +705,7 @@ const DICTWORDS = (() => {
 들어보다|들어봐요|have a listen; have heard of
 빌려드리다|빌려드려요|lend (humble)
 잃다|잃어요|lose
+돕다|도와요|help
 도와드리다|도와드려요|help (humble)
 도와주다|도와줘요|help
 개다|개요|clear up (weather)

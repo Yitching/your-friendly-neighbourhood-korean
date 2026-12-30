@@ -98,6 +98,8 @@ reword(REWORDED.slice(0,2));
 // Numbers and dates. 만 이천 원 was recorded twice, and both keep their place.
 for(const [w,t] of require('./numbers.js').lines)if(t==='만 이천 원'||!all.some(l=>l[1].replace(/[.!]$/,'')===t))all.push([w,t]);
 reword(REWORDED.slice(2));
+// Verb changes: both forms of each verb and its sentence.
+for(const [w,t] of require('./verbs.js').lines)if(!all.some(l=>l[1].replace(/[.!]$/,'')===t.replace(/[.!]$/,'')))all.push([w,t]);
 if(require.main===module)console.log(JSON.stringify(all));
 module.exports=all;
 all.REWORDED=REWORDED;

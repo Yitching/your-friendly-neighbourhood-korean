@@ -77,6 +77,7 @@ button:disabled{opacity:.4;cursor:default}.list button.good:disabled{opacity:1}h
 .otter,.cup{display:none}.with .otter,.served .cup{display:block}
 @media(max-width:760px){#tabs{position:fixed;inset:auto 0 0;border-radius:0;border-top:2.5px solid var(--ink);background:var(--milk);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}#tabs button{flex-direction:column;gap:1px;font-size:14px;min-height:52px;border-radius:14px}#app{padding-bottom:78px;align-content:start}#panel{gap:14px;padding-top:12px;width:100%;margin:0 auto}#app{grid-template-columns:minmax(0,1fr)}#scene{height:300px;position:relative}#app.tool #scene{height:170px}#app.tool #bub{display:none}#bub{bottom:12px}#bub .ko{font-size:18px}h2{font-size:28px}.card button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{display:grid;gap:0;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden}.vt>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4px;padding:4px 12px}.vt>div+div{border-top:2px solid var(--soft)}.vt b,.vt .ko{font-weight:400;font-size:19px;display:block}.vt button{border:0;background:none;box-shadow:none;padding:8px 0;min-height:44px;text-align:left;font-size:19px}.vt small{display:block}.vchain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:22px}.vchain b{font-weight:400;background:var(--butter);border-radius:12px;padding:2px 10px}
 </style></head><body>
 <div id="app"><section id="scene" aria-label="Barista Rabbit's café">
 <svg id="art-cafe" class="art idle" viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -286,7 +287,7 @@ const bean=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="
 function save(){try{localStorage.setItem('dongne-progress',JSON.stringify(P))}catch{}}
 // Every screen belongs to one of three tabs, and shows one way back.
 const TABS=[['home','Learn','<path d="M6 21V4h12l-3 4 3 4H6"/>'],['practice','Practice','<path d="M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10"/>'],['pocket','Look up','<path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/>']];
-const UNDER={review:'practice',parts:'practice',longer:'practice',guess:'practice',numbers:'practice',ears:'practice',echo:'practice',nabi:'practice',book:'pocket',dict:'pocket',mock:'practice',guide:'pocket',manners:'pocket'},INSIDE={steps:['First steps','All lessons'],nums:['Numbers','All lessons'],read:['Read Hangul','All lessons'],words:['Word packs','All packs'],talks:['Scenes','All scenes'],parts:['Particles','All rounds'],longer:['Answers','All rounds'],guess:['Describe it','All rounds'],unit:['TOPIK','All units']};
+const UNDER={review:'practice',parts:'practice',verbs:'practice',longer:'practice',guess:'practice',numbers:'practice',ears:'practice',echo:'practice',nabi:'practice',book:'pocket',dict:'pocket',mock:'practice',guide:'pocket',manners:'pocket'},INSIDE={steps:['First steps','All lessons'],nums:['Numbers','All lessons'],read:['Read Hangul','All lessons'],words:['Word packs','All packs'],talks:['Scenes','All scenes'],parts:['Particles','All rounds'],verbs:['Verbs','All rounds'],longer:['Answers','All rounds'],guess:['Describe it','All rounds'],unit:['TOPIK','All units']};
 const tabOf=()=>TABS.some(t=>t[0]===P.mode)?P.mode:UNDER[P.mode]||'home';
 function chrome(){
   const hub=tabOf()===P.mode,tab=tabOf(),deep=lesson>=0&&INSIDE[P.mode],due=REVIEW.due(P,SCENES,REVIEW.today()).length,back=(a,v,t)=>`<button data-a="${a}" data-v="${v}"><span aria-hidden="true">\u2039 </span>${t}</button>`;
@@ -444,11 +445,11 @@ async function respond(text,via){
 function listen(){
   if(listening){rec?.stop();return}
   hush();note();const c=S.conv,mode=P.mode,q=P.run?.q[0],turn=T?.turn,chat=N;let sent=false,err='';
-  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='nabi'?N===chat&&!N?.busy:['steps','nums','talks','parts','longer','guess','unit'].includes(mode)?T?.turn===turn:S.step===3&&S.conv===c);
+  const here=()=>P.mode===mode&&(mode==='review'?P.run?.q[0]===q:mode==='nabi'?N===chat&&!N?.busy:['steps','nums','talks','parts','verbs','longer','guess','unit'].includes(mode)?T?.turn===turn:S.step===3&&S.conv===c);
   rec=new SR();Object.assign(rec,{lang:'ko-KR',interimResults:true,maxAlternatives:5,continuous:false});
   rec.onresult=e=>{const x=e.results[e.results.length-1],alts=[...x].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)return;
     if($('live'))$('live').textContent=alts[0];
-    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='nabi')nabiSay(alts[0]);else if(['steps','nums','talks','parts','longer','guess','unit'].includes(mode))playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts.find(a=>judge(c,a).ok)||alts[0],'voice')}};
+    if(x.isFinal&&!sent&&here()){sent=true;listening=false;if(mode==='review')rcheck(alts);else if(mode==='nabi')nabiSay(alts[0]);else if(['steps','nums','talks','parts','verbs','longer','guess','unit'].includes(mode))playCheck(alts);else respond(alts.find(a=>C.talk.answer(c.o,c.st,a).ok)||alts.find(a=>judge(c,a).ok)||alts[0],'voice')}};
   rec.onerror=e=>err=e.error;
   rec.onend=()=>{listening=false;if(sent)return;
     if(err==='not-allowed'||err==='service-not-allowed'){micOff=true;note('The microphone is blocked here. If you just allowed it, reload the page.')}
@@ -493,7 +494,7 @@ const ACT={...EXTRAACT,...DICTACT,...MOCKACT,...NABIACT,
   undo:()=>{const c=S.conv;Object.assign(c,c.prev,{prev:null,last:'',fb:null});c.log[c.log.length-1].wrong=true;hush();note('Undone. Try saying it again.');ask()},
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(['steps','nums','talks','parts','longer','guess','unit'].includes(P.mode))playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
+document.addEventListener('submit',e=>{if(e.target.method==='dialog')return;e.preventDefault();if(e.target.id==='nform'){nabiCode($('ncode').value);return}const v=$('say')?.value;if(!v)return;if(P.mode==='nabi'){if(!N||N.busy)return;$('say').value='';nabiSay(v);return}$('say').value='';if(['steps','nums','talks','parts','verbs','longer','guess','unit'].includes(P.mode))playCheck([v]);else if(P.mode!=='review')respond(v,'typed');else if(v.trim())rcheck([v])});
 $('voice').addEventListener('change',e=>{choice=e.target.value;try{localStorage.setItem('dongne-voice2',choice)}catch{}hush();say(C.talk.line(C.talk.newOrder(''),C.talk.nextState(C.talk.newOrder('')))[0])});
 voices();ttsReady.then(voices);window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
 function boot(d){

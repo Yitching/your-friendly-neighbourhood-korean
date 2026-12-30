@@ -21,6 +21,9 @@ const REVIEW = (() => {
     }));
     // Sentences from the TOPIK path, once met in a drill.
     if (typeof PATH !== 'undefined') PATH.UNITS.forEach((u, i) => { for (let n = 0; n < 16; n++) if (P.rev[`unit${i}-d${n}`]) out.push({ id: `unit${i}-d${n}`, scene: u.scene.art, kind: 'build', ...PATH.card(i, n) }); });
+    // Verbs met in the verb practice.
+    const V = typeof VERBS === 'undefined' ? require('./verbs.js') : VERBS;
+    for (const v of V.all) if (P.rev[v.id]) out.push({ id: v.id, scene: 'store', kind: 'build', ...V.card(v) });
     return out;
   }
   const state = (P, id) => P.rev[id] || { b: 1, d: 0 };

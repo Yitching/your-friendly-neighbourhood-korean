@@ -300,3 +300,14 @@ for(const[i,g,...t]of[[0,'삼 층','3층이요','3층'],[1,'삼십오 번','35�
 for(const[i,g,x,re]of[[0,'삼 층','세 층',/wrong set/],[0,'일 층','셋 층',/3rd floor.*삼 층/],[5,'세 시 반','삼 시 반',/wrong set/],[4,'스물다섯 살','이십오 살',/wrong set/],[3,'두 잔','둘 잔',/shorter/],[7,'유월','육월',/유월/],[7,'시월','십월',/시월/],[8,'팔월 삼십일 일','8월 30일',/30.*31/],[4,'두 명','두 분',/polite/]]){const r=N.check(i,g,x);a(!r.ok&&re.test(r.why),`${g} < ${x}: ${JSON.stringify(r)}`)}
 a.equal(N.check(0,'삼 층','삼').miss,'층');a.equal(N.check(5,'오후 네 시','네 시').miss,'오후');a(!N.check(4,'두 명','두 명 아니에요').ok);a(N.dates.length>=18);
 console.log('numbers and dates ok')}
+
+// ---- verb changes ----
+{const V=require('./verbs.js'),RO=require('./roman.js'),D=require('./dict.js'),RV=require('./review.js'),L=require('./lines.js'),said=new Set(L.map(l=>l[1].replace(/[.!]$/,'')));
+a.equal(V.rounds.length,9);a(V.all.length>=59);a.equal(new Set(V.all.map(v=>v.d)).size,V.all.length-2);
+for(const v of V.all){a(v.f.includes(V.key(v)),v.d);a.equal(v.no.length,2,v.d);a(D.find(v.d).some(e=>e.word===v.d),'not in the dictionary: '+v.d);
+ for(const t of [v.f[0],v.f[1],V.full(v).replace(/[.!]$/,'')])a(said.has(t),'not recorded: '+t);
+ for(const i of [0,1]){for(const t of [v.f[i],RO(v.f[i]),V.full(v).replace(/\S+$/,'')+v.f[i]+'.'])a(V.check(v,i,t).ok,v.d+' '+t);for(const t of [v.f[1-i],RO(v.f[1-i]),v.d,...v.no.map(x=>x[0])]){const r=V.check(v,i,t);a(!r.ok&&r.why,v.d+' '+i+' '+t)}}
+ for(const [w] of v.no){a(!v.f.includes(w));a(V.why(v,w)&&!/undefined/.test(V.why(v,w)),v.d+' '+w)}}
+const v=d=>V.all.find(x=>x.d===d);a(V.check(v('낫다'),0,'낳아요').ok);a(V.check(v('맵다'),1,'매웠습니다').ok);a(V.check(v('예쁘다'),0,'이뻐요').ok);a(/turns into/.test(V.check(v('맵다'),1,'맵었어요').why));a(/everyday/.test(V.check(v('살다'),0,'살아요').why));a(!V.check(v('춥다'),0,'더워요').ok);
+const P={at:Object.fromEntries(Object.keys(require('./scenes.js').SCENES).map(k=>[k,{g:0,done:[]}])),rev:{'verb3-v0':{b:0,d:0}}};a.deepEqual(RV.learned(P,require('./scenes.js').SCENES).map(c=>[c.id,c.ans.join(' ')]),[['verb3-v0','이 김치는 너무 매워요']]);
+console.log('verbs ok')}
